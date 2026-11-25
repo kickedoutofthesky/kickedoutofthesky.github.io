@@ -435,7 +435,7 @@ function updateShippingToLine() {
   const select = document.getElementById("shipping-country");
   const shippingToEl = document.getElementById("shipping-to-line");
 
-  if (!shippingToEl || !select || !select.value) {
+  if (!shippingToEl || !select || !select.value || showingCountryLine) {
     if (shippingToEl) shippingToEl.style.display = "none";
     return;
   }
