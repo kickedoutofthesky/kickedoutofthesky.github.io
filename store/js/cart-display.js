@@ -14,6 +14,8 @@ let shippingCalculationTimeout = null;
 let shippingRequestId = 0;
 // True only when the backend says it can't ship to the selected country
 let shippingUnavailable = false;
+// Track whether the one-line view is currently shown
+let showingCountryLine = false;
 
 // Make sure cart is ready before displaying
 function waitForCart(callback) {
@@ -177,6 +179,16 @@ function getShippingErrorMessage(apiError) {
 
 function setShippingUnavailable(value) {
   shippingUnavailable = value;
+  if (value) {
+    // If shipping is unavailable, show dropdown with error message
+    hideCountryLine();
+  } else if (showingCountryLine) {
+    // If it was unavailable but now it's available, show line if we were showing it before
+    const select = document.getElementById("shipping-country");
+    if (select && select.value) {
+      showCountryLine(select.value);
+    }
+  }
   updateShippingToLine();
   updateCheckoutButtonState();
 }
@@ -296,46 +308,80 @@ function debouncedCalculateShipping() {
 function setupCountrySelector() {
   const select = document.getElementById("shipping-country");
   const termsCheckbox = document.getElementById("terms-checkbox");
+  const changeBtn = document.getElementById("shipping-country-change-btn");
 
   if (select) {
-    // Restore previously selected country from localStorage with try/catch for private browsing
+    // Determine initial country: saved choice first, then locale
+    let initialCountry = null;
+
     try {
-      const savedCountry = localStorage.getItem("selectedShippingCountry");
-      if (savedCountry && select.querySelector(`option[value="${savedCountry}"]`)) {
-        select.value = savedCountry;
-        console.log(`✓ Cart: Restored country from storage: ${savedCountry}`);
-        updateShippingToLine();
-        // Calculate shipping for restored country
-        calculateShippingEstimate(savedCountry);
-      } else {
-        // No saved country, try to preselect based on browser locale
-        preselectCountryByLocale(select);
+      const savedCountry = localStorage.getItem("kots_ship_country");
+      // Only use saved country if it's still in the list
+      if (savedCountry && countryCodes.includes(savedCountry)) {
+        initialCountry = savedCountry;
+        console.log(`✓ Cart: Using saved country: ${savedCountry}`);
       }
     } catch {
-      // Private browsing or localStorage disabled - silently continue
-      console.warn("localStorage unavailable, proceeding without saved country");
-      preselectCountryByLocale(select);
+      console.warn("localStorage unavailable");
     }
 
+    // If no saved country, try locale detection
+    if (!initialCountry) {
+      const locale = navigator.language || navigator.userLanguage || "";
+      const localeCountry = locale.split("-")[1]?.toUpperCase();
+      if (localeCountry && countryCodes.includes(localeCountry)) {
+        initialCountry = localeCountry;
+        console.log(`✓ Cart: Detected country from locale: ${localeCountry}`);
+      }
+    }
+
+    // Set the value and determine whether to show line or dropdown
+    if (initialCountry) {
+      select.value = initialCountry;
+      showCountryLine(initialCountry);
+      calculateShippingEstimate(initialCountry);
+    } else {
+      hideCountryLine();
+    }
+
+    // Change button click handler
+    if (changeBtn) {
+      changeBtn.addEventListener("click", e => {
+        e.preventDefault();
+        hideCountryLine();
+        select.focus();
+      });
+    }
+
+    // Dropdown change handler
     select.addEventListener("change", () => {
       if (!isCheckingOut) {
-        // Save customer's chosen country to localStorage with try/catch for private browsing
+        const selectedCountry = select.value;
+
+        // Save choice to localStorage
         try {
-          if (select.value) {
-            localStorage.setItem("selectedShippingCountry", select.value);
-            console.log(`✓ Cart: Updated shipping country to ${select.value}`);
+          if (selectedCountry) {
+            localStorage.setItem("kots_ship_country", selectedCountry);
+            console.log(`✓ Cart: Saved country choice: ${selectedCountry}`);
           }
         } catch {
-          // Private browsing or localStorage disabled - silently continue
           console.warn("localStorage unavailable, country not persisted");
         }
 
-        // Clear notices that belonged to the previous country until the new estimate arrives
+        // Clear notices and recalculate
         hideCheckoutError();
         currentShippingCost = null;
-        updateShippingEstimateDisplay(null, select.value ? "Calculating..." : null);
         setShippingUnavailable(false);
-        debouncedCalculateShipping();
+
+        if (selectedCountry) {
+          // Show one-line view and calculate shipping
+          showCountryLine(selectedCountry);
+          debouncedCalculateShipping();
+        } else {
+          // Show dropdown with no estimate
+          hideCountryLine();
+          updateShippingEstimateDisplay(null, null);
+        }
       }
     });
   }
@@ -349,22 +395,40 @@ function setupCountrySelector() {
   updateCheckoutButtonState();
 }
 
-function preselectCountryByLocale(select) {
-  if (!select) return;
+function showCountryLine(countryCode) {
+  const line = document.getElementById("shipping-country-line");
+  const dropdown = document.getElementById("shipping-country-dropdown-wrapper");
+  const text = document.getElementById("shipping-country-text");
 
-  // Extract country code from browser locale
-  // navigator.language returns values like "en-US" or "pt-PT"
-  const locale = navigator.language || navigator.userLanguage || "";
-  const countryCode = locale.split("-")[1]?.toUpperCase();
+  if (!line || !text) return;
 
-  // Check if country code is in the allowed list
-  if (countryCode && select.querySelector(`option[value="${countryCode}"]`)) {
-    select.value = countryCode;
-    console.log(`✓ Cart: Preselected country from locale: ${countryCode}`);
-    updateShippingToLine();
-    calculateShippingEstimate(countryCode);
+  const countryName = getCountryName(countryCode);
+
+  if (shippingUnavailable) {
+    // Show dropdown with error message if country can't be shipped to
+    hideCountryLine();
+    return;
   }
-  // Otherwise leave on "Select destination..."
+
+  text.textContent = `Shipping to ${countryName}`;
+  line.style.display = "flex";
+  if (dropdown) {
+    dropdown.style.display = "none";
+  }
+  showingCountryLine = true;
+}
+
+function hideCountryLine() {
+  const line = document.getElementById("shipping-country-line");
+  const dropdown = document.getElementById("shipping-country-dropdown-wrapper");
+
+  if (line) {
+    line.style.display = "none";
+  }
+  if (dropdown) {
+    dropdown.style.display = "block";
+  }
+  showingCountryLine = false;
 }
 
 function updateShippingToLine() {

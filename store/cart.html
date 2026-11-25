@@ -249,26 +249,67 @@
 
             <!-- Country Selector -->
             <div class="mt-20">
-              <label for="shipping-country" class="form-group-label">
-                Shipping Country
-                <span class="required">*</span>
-              </label>
-              <select
-                id="shipping-country"
-                aria-label="Select shipping country"
-                data-testid="shipping-country-select"
+              <!-- One-line display when country is known -->
+              <div
+                id="shipping-country-line"
                 style="
-                  width: 100%;
+                  display: none;
                   padding: 12px;
                   background-color: #1a1a1a;
-                  color: #ccc;
                   border: 1px solid #333;
                   border-radius: 4px;
                   font-size: 1rem;
+                  color: #ccc;
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
                 "
+                role="region"
+                aria-live="polite"
+                aria-label="Shipping country"
               >
-                <option value="">Select destination...</option>
-              </select>
+                <span id="shipping-country-text" style="flex: 1"></span>
+                <button
+                  id="shipping-country-change-btn"
+                  type="button"
+                  style="
+                    background: none;
+                    border: none;
+                    color: #ff5555;
+                    cursor: pointer;
+                    padding: 0 8px;
+                    text-decoration: underline;
+                    font-size: 0.9rem;
+                  "
+                  aria-label="Change shipping country"
+                >
+                  Change
+                </button>
+              </div>
+
+              <!-- Dropdown (shown when needed) -->
+              <div id="shipping-country-dropdown-wrapper">
+                <label for="shipping-country" class="form-group-label">
+                  Shipping Country
+                  <span class="required">*</span>
+                </label>
+                <select
+                  id="shipping-country"
+                  aria-label="Select shipping country"
+                  data-testid="shipping-country-select"
+                  style="
+                    width: 100%;
+                    padding: 12px;
+                    background-color: #1a1a1a;
+                    color: #ccc;
+                    border: 1px solid #333;
+                    border-radius: 4px;
+                    font-size: 1rem;
+                  "
+                >
+                  <option value="">Select destination...</option>
+                </select>
+              </div>
             </div>
 
             <!-- Shipping To Line (shown after country selection) -->
