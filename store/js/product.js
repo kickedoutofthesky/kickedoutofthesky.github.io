@@ -34,6 +34,115 @@ let dragStartY = 0;
 let dragStartPanX = 0;
 let dragStartPanY = 0;
 
+// Size guide data for different garment types
+const GARMENT_SIZE_GUIDES = {
+  "Unisex T-shirt": {
+    name: "T-Shirt",
+    sizes: [
+      { size: "XS", chestIn: "15.75", chestCm: "40", lengthIn: "27", lengthCm: "68.5" },
+      { size: "S", chestIn: "17.75", chestCm: "45", lengthIn: "28", lengthCm: "71" },
+      { size: "M", chestIn: "19.75", chestCm: "50", lengthIn: "28.5", lengthCm: "72.5" },
+      { size: "L", chestIn: "21.75", chestCm: "55", lengthIn: "29", lengthCm: "73.5" },
+      { size: "XL", chestIn: "23.75", chestCm: "60", lengthIn: "29.5", lengthCm: "75" },
+      { size: "2XL", chestIn: "25.75", chestCm: "65", lengthIn: "30", lengthCm: "76" },
+    ],
+  },
+  "Unisex Long Sleeve T-shirt": {
+    name: "Long Sleeve T-Shirt",
+    sizes: [
+      { size: "XS", chestIn: "15.75", chestCm: "40", lengthIn: "27", lengthCm: "68.5" },
+      { size: "S", chestIn: "17.75", chestCm: "45", lengthIn: "28", lengthCm: "71" },
+      { size: "M", chestIn: "19.75", chestCm: "50", lengthIn: "28.5", lengthCm: "72.5" },
+      { size: "L", chestIn: "21.75", chestCm: "55", lengthIn: "29", lengthCm: "73.5" },
+      { size: "XL", chestIn: "23.75", chestCm: "60", lengthIn: "29.5", lengthCm: "75" },
+      { size: "2XL", chestIn: "25.75", chestCm: "65", lengthIn: "30", lengthCm: "76" },
+    ],
+  },
+  "Unisex Crewneck Sweatshirt": {
+    name: "Crewneck Sweatshirt",
+    sizes: [
+      { size: "S", chestIn: "19.5", chestCm: "49.5", lengthIn: "27", lengthCm: "68.5" },
+      { size: "M", chestIn: "21.5", chestCm: "54.5", lengthIn: "28", lengthCm: "71" },
+      { size: "L", chestIn: "23.5", chestCm: "59.5", lengthIn: "29", lengthCm: "73.5" },
+      { size: "XL", chestIn: "25.5", chestCm: "64.5", lengthIn: "30", lengthCm: "76" },
+      { size: "2XL", chestIn: "27.5", chestCm: "69.5", lengthIn: "31", lengthCm: "78.5" },
+    ],
+  },
+  "Unisex Hoodie": {
+    name: "Hoodie",
+    sizes: [
+      { size: "S", chestIn: "19.5", chestCm: "49.5", lengthIn: "27.75", lengthCm: "70.5" },
+      { size: "M", chestIn: "21.5", chestCm: "54.5", lengthIn: "28.75", lengthCm: "73" },
+      { size: "L", chestIn: "23.5", chestCm: "59.5", lengthIn: "29.75", lengthCm: "75.5" },
+      { size: "XL", chestIn: "25.5", chestCm: "64.5", lengthIn: "30.75", lengthCm: "78" },
+      { size: "2XL", chestIn: "27.5", chestCm: "69.5", lengthIn: "31.75", lengthCm: "80.5" },
+    ],
+  },
+};
+
+// Get size guide for current product based on garment name
+function getSizeGuideForProduct() {
+  if (!currentProduct) return null;
+  const garmentName = currentProduct.garment?.name;
+  return garmentName ? GARMENT_SIZE_GUIDES[garmentName] : null;
+}
+
+// Show size guide modal
+function showSizeGuide() {
+  const modal = document.getElementById("size-guide-modal");
+  if (!modal) return;
+
+  const sizeGuide = getSizeGuideForProduct();
+  if (!sizeGuide) {
+    alert("Size guide not available for this product.");
+    return;
+  }
+
+  const content = document.getElementById("size-guide-content");
+  if (content) {
+    const tableHtml = `
+      <p style="margin-bottom: 20px; color: #ccc;">Measurements are approximate. Fit may vary by fabric.</p>
+      <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+        <thead>
+          <tr style="border-bottom: 2px solid var(--accent);">
+            <th style="padding: 12px; text-align: left; color: var(--accent);">Size</th>
+            <th style="padding: 12px; text-align: center;">Chest (in)</th>
+            <th style="padding: 12px; text-align: center;">Chest (cm)</th>
+            <th style="padding: 12px; text-align: center;">Length (in)</th>
+            <th style="padding: 12px; text-align: center;">Length (cm)</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${sizeGuide.sizes
+            .map(
+              (row, idx) => `
+            <tr style="border-bottom: 1px solid #333; background: ${idx % 2 === 0 ? "#0a0a0a" : "#1a1a1a"};">
+              <td style="padding: 12px; font-weight: bold; color: var(--accent);">${row.size}</td>
+              <td style="padding: 12px; text-align: center;">${row.chestIn}"</td>
+              <td style="padding: 12px; text-align: center;">${row.chestCm} cm</td>
+              <td style="padding: 12px; text-align: center;">${row.lengthIn}"</td>
+              <td style="padding: 12px; text-align: center;">${row.lengthCm} cm</td>
+            </tr>
+          `
+            )
+            .join("")}
+        </tbody>
+      </table>
+    `;
+    content.innerHTML = tableHtml;
+  }
+
+  modal.style.display = "flex";
+}
+
+// Close size guide modal
+function closeSizeGuide() {
+  const modal = document.getElementById("size-guide-modal");
+  if (modal) {
+    modal.style.display = "none";
+  }
+}
+
 // Get the list of images for the current color (mockups array or fallback to single image)
 function getColorImages() {
   if (!currentProduct) return [];
@@ -592,7 +701,17 @@ document.addEventListener("DOMContentLoaded", async () => {
               <div id="size-hint-text" class="form-text" style="display: none; margin-top: 12px; color: #999;">
                 Choose a size to add to cart.
               </div>
+              <p class="form-text" style="margin-top: 16px; color: #999; font-size: 0.95rem;">
+                Made to order. Ships worldwide in about 3–6 business days after production.
+              </p>
               </form>
+
+              <!-- Size Guide -->
+              <div style="margin-bottom: 24px;">
+                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="showSizeGuide()" style="text-decoration: none; padding: 6px 12px; font-size: 0.95rem;">
+                  Size Guide
+                </button>
+              </div>
 
               <!-- Garment Specifications -->
               ${generateGarmentSection(product)}
@@ -600,6 +719,37 @@ document.addEventListener("DOMContentLoaded", async () => {
           </div>
         </div>
     `;
+
+    // Add size guide modal to the page
+    const sizeGuideModal = document.createElement("div");
+    sizeGuideModal.id = "size-guide-modal";
+    sizeGuideModal.style.cssText = `
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    `;
+    sizeGuideModal.innerHTML = `
+      <div style="background: #1a1a1a; color: #fff; border-radius: 8px; padding: 32px; max-width: 600px; max-height: 80vh; overflow-y: auto; position: relative;">
+        <button onclick="closeSizeGuide()" style="position: absolute; top: 16px; right: 16px; background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; padding: 0; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">×</button>
+        <h2 style="margin-bottom: 24px; color: var(--accent);" id="size-guide-title">Size Guide</h2>
+        <div id="size-guide-content"></div>
+      </div>
+    `;
+    document.body.appendChild(sizeGuideModal);
+
+    // Close modal when clicking outside
+    sizeGuideModal.addEventListener("click", e => {
+      if (e.target === sizeGuideModal) {
+        closeSizeGuide();
+      }
+    });
 
     // Check for pre-selected variant from URL (e.g. from cart click)
     const urlColor = params.get("color");
