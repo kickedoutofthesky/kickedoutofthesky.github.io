@@ -47,11 +47,22 @@
       #navbarMain .menu-toggle {
         width: 40px;
         height: 40px;
+        display: grid !important;
+        place-items: center;
       }
-      #navbarMain .site-nav,
-      #navbarMain .site-nav.is-open {
+      #navbarMain .site-nav {
+        display: none !important;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #050505;
         padding: 8px 20px 20px;
         gap: 0;
+      }
+      #navbarMain .site-nav.is-open {
+        display: flex !important;
       }
       #navbarMain .site-nav a {
         padding: 12px 0;
@@ -72,8 +83,7 @@
       #navbarMain .menu-toggle {
         display: none !important;
       }
-      #navbarMain .site-nav,
-      #navbarMain .site-nav.is-open {
+      #navbarMain .site-nav {
         display: flex !important;
         position: static;
         flex-direction: row;
@@ -111,8 +121,10 @@
         color: white;
         display: grid;
         place-items: center;
-        width: 44px;
+        width: 50px;
         height: 44px;
+        padding: 0;
+        margin-right: -15px;
       "
     >
       <span class="menu-bars" aria-hidden="true"></span>
