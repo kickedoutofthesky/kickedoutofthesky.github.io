@@ -274,10 +274,14 @@ function setupCountrySelector() {
         updateShippingToLine();
         // Calculate shipping for restored country
         calculateShippingEstimate(savedCountry);
+      } else {
+        // No saved country, try to preselect based on browser locale
+        preselectCountryByLocale(select);
       }
     } catch {
       // Private browsing or localStorage disabled - silently continue
       console.warn("localStorage unavailable, proceeding without saved country");
+      preselectCountryByLocale(select);
     }
 
     select.addEventListener("change", () => {
@@ -310,6 +314,24 @@ function setupCountrySelector() {
   }
 
   updateCheckoutButtonState();
+}
+
+function preselectCountryByLocale(select) {
+  if (!select) return;
+
+  // Extract country code from browser locale
+  // navigator.language returns values like "en-US" or "pt-PT"
+  const locale = navigator.language || navigator.userLanguage || "";
+  const countryCode = locale.split("-")[1]?.toUpperCase();
+
+  // Check if country code is in the allowed list
+  if (countryCode && select.querySelector(`option[value="${countryCode}"]`)) {
+    select.value = countryCode;
+    console.log(`✓ Cart: Preselected country from locale: ${countryCode}`);
+    updateShippingToLine();
+    calculateShippingEstimate(countryCode);
+  }
+  // Otherwise leave on "Select destination..."
 }
 
 function updateShippingToLine() {
