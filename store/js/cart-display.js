@@ -422,7 +422,7 @@ function displayCart() {
         <img loading="lazy" src="${image}" alt="${product.title}" style="width: 100%; height: 100%; object-fit: cover; image-rendering: auto;${itemIsSticker ? " transform: scale(1.75);" : ""}">
       </div>
       <div class="cart-item-details" style="text-align: left;">
-        <h4 style="color: #fff; margin-bottom: 8px;" data-testid="item-name">${product.title}</h4>
+        <h4 style="color: #fff; margin-bottom: 8px;" data-testid="item-name">${product.display_name || product.title}</h4>
         <p style="color: #ccc; font-size: 0.9rem; margin: 4px 0;">Color: ${item.color}</p>
         <p style="color: #ccc; font-size: 0.9rem; margin: 4px 0;">Size: ${item.size}</p>
         <div class="cart-item-qty-row" style="display: flex; gap: 10px; align-items: center; margin-top: 15px;">

@@ -479,8 +479,8 @@ function enrichItemWithProductData(item) {
       for (const [size, sizeData] of Object.entries(colorData.sizes || {})) {
         if (sizeData.variant_id === syncVariantId) {
           // Found matching product
-          enrichedItem.product_title = product.title;
-          enrichedItem.product_name = product.title; // For backward compatibility
+          enrichedItem.product_title = product.display_name || product.title;
+          enrichedItem.product_name = product.title; // Keep original for Stripe/backend
           enrichedItem.image = colorData.image || product.image;
           enrichedItem.color = color;
           enrichedItem.size = size;
@@ -507,7 +507,7 @@ function enrichItemWithProductData(item) {
     const product = products.find(p => p.title === title);
     const colorData = product?.variants?.[color];
     if (colorData?.sizes?.[size]) {
-      enrichedItem.product_title = product.title;
+      enrichedItem.product_title = product.display_name || product.title;
       enrichedItem.image = colorData.image || product.image;
       enrichedItem.color = color;
       enrichedItem.size = size;

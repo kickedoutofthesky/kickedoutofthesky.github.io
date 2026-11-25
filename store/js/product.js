@@ -477,15 +477,21 @@ document.addEventListener("DOMContentLoaded", async () => {
       const productImageUrl = `${baseUrl}${encodeURI(product.image)}`;
       const productDescription = `${product.title} - Official Kicked Out of the Sky merchandise. Available in multiple colors and sizes.`;
 
-      document.title = `${product.title} | Kicked Out of the Sky Store`;
+      document.title = `${product.display_name || product.title} | Kicked Out of the Sky Store`;
 
       const metaUpdates = {
         'meta[name="description"]': { attr: "content", value: productDescription },
-        'meta[property="og:title"]': { attr: "content", value: `${product.title} | Kicked Out of the Sky Store` },
+        'meta[property="og:title"]': {
+          attr: "content",
+          value: `${product.display_name || product.title} | Kicked Out of the Sky Store`,
+        },
         'meta[property="og:description"]': { attr: "content", value: productDescription },
         'meta[property="og:url"]': { attr: "content", value: productUrl },
         'meta[property="og:image"]': { attr: "content", value: productImageUrl },
-        'meta[name="twitter:title"]': { attr: "content", value: `${product.title} | Kicked Out of the Sky Store` },
+        'meta[name="twitter:title"]': {
+          attr: "content",
+          value: `${product.display_name || product.title} | Kicked Out of the Sky Store`,
+        },
         'meta[name="twitter:description"]': { attr: "content", value: productDescription },
         'link[rel="canonical"]': { attr: "href", value: productUrl },
       };
@@ -549,7 +555,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           </div>
           <div class="col-md-5">
             <div class="product-detail-info" style="text-align: left;">
-              <h1 class="mb-3" data-testid="product-title">${product.title}</h1>
+              <h1 class="mb-3" data-testid="product-title">${product.display_name || product.title}</h1>
               <p class="product-detail-price fs-4 mb-4 text-accent" id="price-display" data-testid="product-price">${priceDisplay}</p>
 
               <form style="margin-bottom: 30px;">
