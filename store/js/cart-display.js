@@ -52,11 +52,33 @@ async function loadProducts() {
 
 async function loadCountries() {
   try {
-    // Use local allowed countries data instead of API call
+    // Try to load from API first
+    const baseUrl = window.__API_URL__;
+    if (baseUrl) {
+      const response = await fetch(`${baseUrl}/api/shipping-countries`, {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        if (data.countries && Array.isArray(data.countries)) {
+          countryCodes = data.countries.map(c => c.code);
+          populateCountrySelect();
+          return;
+        }
+      }
+    }
+
+    // Fall back to local allowed countries if API fails
+    console.warn("Failed to load countries from API, using fallback list");
     countryCodes = Object.keys(COUNTRY_NAMES);
     populateCountrySelect();
   } catch (error) {
     console.error("Error loading countries:", error);
+    // Fall back to local list on any error
+    countryCodes = Object.keys(COUNTRY_NAMES);
+    populateCountrySelect();
   }
 }
 

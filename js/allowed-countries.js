@@ -5,7 +5,8 @@
  * Backend uses the same codes to validate shipping destinations.
  *
  * This list is derived from Printful's supported shipping countries,
- * excluding unshippable regions: Bouvet Island, French Southern Territories, South Georgia.
+ * excluding unshippable regions: Bouvet Island (BV), French Southern Territories (TF), South Georgia (GS), and sanctioned countries (BY, CU, IR, KP, RU, SY, VE).
+ * Ukraine (UA) is included; restricted regions there are handled at checkout.
  * Total: 190 countries
  */
 
@@ -188,13 +189,13 @@ export const COUNTRY_NAMES = {
   TC: "Turks and Caicos Islands",
   TV: "Tuvalu",
   UG: "Uganda",
+  UA: "Ukraine",
   GB: "United Kingdom",
   US: "United States",
   UY: "Uruguay",
   UZ: "Uzbekistan",
   VU: "Vanuatu",
   VA: "Vatican City",
-  VE: "Venezuela",
   VN: "Vietnam",
   WF: "Wallis and Futuna",
   EH: "Western Sahara",
