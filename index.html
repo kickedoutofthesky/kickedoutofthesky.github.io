@@ -825,7 +825,17 @@
         <!-- Contact -->
         <section id="contact" class="section contact">
           <h2 class="section-title">Contact</h2>
+          <p class="contact-description">
+            Booking, press or just saying hi — we read everything and reply within a few days.
+          </p>
           <form id="contactForm" accept-charset="utf-8" method="post">
+            <div
+              id="contactMessage"
+              class="contact-message"
+              role="alert"
+              aria-live="polite"
+              style="display: none"
+            ></div>
             <div class="field">
               <label for="name">Name</label>
               <input id="name" type="text" name="Name" required />
@@ -956,13 +966,19 @@
           data: formData,
         })
           .done(function (data) {
-            alert("Your email has been sent to kickedoutofthesky@gmail.com");
+            var messageEl = $("#contactMessage");
+            messageEl.text("Thanks! Your message is on its way.").addClass("success").removeClass("error").show();
             $("#name").val("");
             $("#email").val("");
             $("#message").val("");
           })
           .fail(function (jqXHR, textStatus, errorThrown) {
-            alert("There was an error sending your message. Please try again.");
+            var messageEl = $("#contactMessage");
+            messageEl
+              .text("There was an error sending your message. Please try again.")
+              .addClass("error")
+              .removeClass("success")
+              .show();
             console.error("Form submission error:", textStatus, errorThrown);
           });
       });
