@@ -629,7 +629,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         <div class="col-md-7">
             <div class="product-detail-image" style="position: relative;">
               <div id="product-image-container" style="position: relative; overflow: hidden; border-radius: 0.375rem; width: 100%; height: 100%;">
-                <img loading="lazy" id="product-image" data-testid="product-image" src="${encodeURI(defaultImage)}" alt="${product.title}" class="rounded" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.1s ease; transform-origin: center center; user-select: none; -webkit-user-drag: none;">
+                <img loading="lazy" id="product-image" data-testid="product-image" src="${encodeURI(defaultImage)}" alt="${product.display_name || product.title}" class="rounded" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.1s ease; transform-origin: center center; user-select: none; -webkit-user-drag: none;">
               </div>
 
               <!-- Zoom Level Display (above zoom controls) -->
