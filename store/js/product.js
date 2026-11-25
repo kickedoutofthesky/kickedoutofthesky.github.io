@@ -133,6 +133,22 @@ function showSizeGuide() {
   }
 
   modal.style.display = "flex";
+
+  // Focus the close button for accessibility and Escape key support
+  const closeBtn = modal.querySelector('button[onclick="closeSizeGuide()"]');
+  if (closeBtn) {
+    closeBtn.focus();
+  }
+
+  // Handle Escape key
+  const handleEscape = e => {
+    if (e.key === "Escape") {
+      closeSizeGuide();
+      document.removeEventListener("keydown", handleEscape);
+    }
+  };
+  document.addEventListener("keydown", handleEscape);
+  modal.dataset.escapeListener = "true";
 }
 
 // Close size guide modal
@@ -140,6 +156,10 @@ function closeSizeGuide() {
   const modal = document.getElementById("size-guide-modal");
   if (modal) {
     modal.style.display = "none";
+    // Clean up escape listener
+    if (modal.dataset.escapeListener) {
+      delete modal.dataset.escapeListener;
+    }
   }
 }
 
@@ -723,6 +743,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     // Add size guide modal to the page
     const sizeGuideModal = document.createElement("div");
     sizeGuideModal.id = "size-guide-modal";
+    sizeGuideModal.setAttribute("role", "dialog");
+    sizeGuideModal.setAttribute("aria-modal", "true");
+    sizeGuideModal.setAttribute("aria-labelledby", "size-guide-title");
     sizeGuideModal.style.cssText = `
       display: none;
       position: fixed;
