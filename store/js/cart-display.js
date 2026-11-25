@@ -87,6 +87,17 @@ function updateCheckoutButtonState() {
 
   // Disable if: no country, a country we can't ship to, no terms, or already checking out
   checkoutBtn.disabled = !countrySelected || shippingUnavailable || !termsAccepted || isCheckingOut;
+
+  // Update hint text to show which issues are preventing checkout
+  const countryHint = document.getElementById("country-hint");
+  const termsHint = document.getElementById("terms-hint");
+  const hintText = document.getElementById("checkout-hint-text");
+
+  if (countryHint && termsHint && hintText) {
+    countryHint.style.display = !countrySelected ? "inline" : "none";
+    termsHint.style.display = !termsAccepted ? "inline" : "none";
+    hintText.style.display = !countrySelected || !termsAccepted ? "block" : "none";
+  }
 }
 
 // Resolve cart items to Printful sync variant IDs; items that can't be resolved are skipped

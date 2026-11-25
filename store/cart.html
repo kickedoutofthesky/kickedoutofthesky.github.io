@@ -313,10 +313,15 @@
               id="checkout-btn"
               class="btn btn-warning w-100"
               style="margin-top: 20px; font-weight: bold; padding: 15px; cursor: pointer"
+              aria-describedby="checkout-hint-text"
               disabled
             >
               Proceed to Checkout
             </button>
+            <div id="checkout-hint-text" class="form-text" style="display: none; margin-top: 12px; color: #999">
+              <span id="country-hint" style="display: none">Choose a shipping country to continue.</span>
+              <span id="terms-hint" style="display: none">Tick the box above to continue.</span>
+            </div>
 
             <!-- Continue Shopping Link -->
             <a

@@ -580,9 +580,12 @@ document.addEventListener("DOMContentLoaded", async () => {
                 </div>
               </div>
 
-              <button type="button" id="add-to-cart-btn" class="btn btn-warning btn-lg fw-bold" onclick="addToCart()" disabled>
+              <button type="button" id="add-to-cart-btn" class="btn btn-warning btn-lg fw-bold" onclick="addToCart()" aria-describedby="size-hint-text" disabled>
                 Add to Cart
               </button>
+              <div id="size-hint-text" class="form-text" style="display: none; margin-top: 12px; color: #999;">
+                Choose a size to add to cart.
+              </div>
               </form>
 
               <!-- Garment Specifications -->
@@ -749,6 +752,7 @@ function checkFormComplete() {
   const colorSelect = document.getElementById("color");
   const sizeSelect = document.getElementById("size");
   const button = document.getElementById("add-to-cart-btn");
+  const sizeHint = document.getElementById("size-hint-text");
 
   if (!sizeSelect || !button) return;
 
@@ -761,8 +765,10 @@ function checkFormComplete() {
   // Enable button only if both are valid
   if (colorValid && sizeValid) {
     button.disabled = false;
+    if (sizeHint) sizeHint.style.display = "none";
   } else {
     button.disabled = true;
+    if (sizeHint && !sizeValid) sizeHint.style.display = "block";
   }
 }
 
