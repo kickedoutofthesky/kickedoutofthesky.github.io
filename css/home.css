@@ -455,6 +455,10 @@ body.home {
   color: var(--muted);
   font-size: 0.85rem;
 }
+.signup-button {
+  margin-top: 16px;
+  text-align: center;
+}
 
 /* MailerLite embedded form, restyled to match the site */
 .signup-form #mlb2-8448360,
