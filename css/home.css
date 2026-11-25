@@ -598,13 +598,22 @@ body.home {
 }
 .play {
   position: absolute;
-  top: 50%;
-  left: 50%;
   width: 68px;
   height: 68px;
-  transform: translate(-50%, -50%);
   border-radius: 50%;
   background: var(--rhodamine);
+}
+
+.video-feature .play {
+  bottom: 16px;
+  left: 16px;
+  transform: none;
+}
+
+.video-side .play {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 .play::after {
   content: "";
