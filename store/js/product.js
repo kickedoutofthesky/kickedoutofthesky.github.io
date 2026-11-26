@@ -94,7 +94,7 @@ function showSizeGuide() {
 
   const sizeGuide = getSizeGuideForProduct();
   if (!sizeGuide) {
-    alert("Size guide not available for this product.");
+    // Hide the button if no guide exists
     return;
   }
 
@@ -135,7 +135,7 @@ function showSizeGuide() {
   modal.style.display = "flex";
 
   // Focus the close button for accessibility and Escape key support
-  const closeBtn = modal.querySelector('button[onclick="closeSizeGuide()"]');
+  const closeBtn = modal.querySelector('button[data-action="close-size-guide"]');
   if (closeBtn) {
     closeBtn.focus();
   }
@@ -728,7 +728,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
               <!-- Size Guide -->
               <div style="margin-bottom: 24px;">
-                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="showSizeGuide()" style="text-decoration: none; padding: 6px 12px; font-size: 0.95rem;">
+                <button type="button" id="size-guide-btn" class="btn btn-sm btn-outline-secondary" style="text-decoration: none; padding: 6px 12px; font-size: 0.95rem;">
                   Size Guide
                 </button>
               </div>
@@ -760,7 +760,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     `;
     sizeGuideModal.innerHTML = `
       <div style="background: #1a1a1a; color: #fff; border-radius: 8px; padding: 32px; max-width: 600px; max-height: 80vh; overflow-y: auto; position: relative;">
-        <button onclick="closeSizeGuide()" style="position: absolute; top: 16px; right: 16px; background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; padding: 0; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">×</button>
+        <button data-action="close-size-guide" style="position: absolute; top: 16px; right: 16px; background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; padding: 0; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">×</button>
         <h2 style="margin-bottom: 24px; color: var(--accent);" id="size-guide-title">Size Guide</h2>
         <div id="size-guide-content"></div>
       </div>
@@ -773,6 +773,24 @@ document.addEventListener("DOMContentLoaded", async () => {
         closeSizeGuide();
       }
     });
+
+    // Set up Size Guide button and modal close button event listeners
+    const sizeGuideBtn = document.getElementById("size-guide-btn");
+    const closeModalBtn = sizeGuideModal.querySelector('button[data-action="close-size-guide"]');
+
+    if (sizeGuideBtn) {
+      // Hide size guide button if no size guide available
+      const sizeGuide = getSizeGuideForProduct();
+      if (!sizeGuide) {
+        sizeGuideBtn.style.display = "none";
+      } else {
+        sizeGuideBtn.addEventListener("click", showSizeGuide);
+      }
+    }
+
+    if (closeModalBtn) {
+      closeModalBtn.addEventListener("click", closeSizeGuide);
+    }
 
     // Check for pre-selected variant from URL (e.g. from cart click)
     const urlColor = params.get("color");

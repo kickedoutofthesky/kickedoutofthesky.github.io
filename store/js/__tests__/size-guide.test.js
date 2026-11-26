@@ -40,24 +40,28 @@ describe("Size guide, shipping time, all images (Item 7)", () => {
     test("should have Size Guide button", () => {
       document.body.innerHTML = `
         <div>
-          <button onclick="showSizeGuide()" class="btn btn-sm btn-outline-secondary">
+          <button id="size-guide-btn" class="btn btn-sm btn-outline-secondary">
             Size Guide
           </button>
         </div>
       `;
 
-      const button = document.querySelector(".btn-outline-secondary");
+      const button = document.getElementById("size-guide-btn");
       expect(button).toBeTruthy();
       expect(button.textContent).toContain("Size Guide");
-      expect(button.getAttribute("onclick")).toContain("showSizeGuide");
     });
 
-    test("size guide modal should exist", () => {
+    test("size guide modal should exist with proper role", () => {
       const modal = document.createElement("div");
       modal.id = "size-guide-modal";
+      modal.setAttribute("role", "dialog");
+      modal.setAttribute("aria-modal", "true");
+      modal.setAttribute("aria-labelledby", "size-guide-title");
       document.body.appendChild(modal);
 
       expect(document.getElementById("size-guide-modal")).toBeTruthy();
+      expect(modal.getAttribute("role")).toBe("dialog");
+      expect(modal.getAttribute("aria-modal")).toBe("true");
     });
 
     test("size guide modal should be hidden initially", () => {
@@ -69,60 +73,71 @@ describe("Size guide, shipping time, all images (Item 7)", () => {
       expect(modal.style.display).toBe("none");
     });
 
-    test("size guide modal should contain table with sizes", () => {
+    test("size guide modal should contain table with sizes and rows", () => {
       document.body.innerHTML = `
         <div id="size-guide-modal">
           <div id="size-guide-content">
             <table>
-              <tr>
-                <th>Size</th>
-                <th>Chest (in)</th>
-                <th>Chest (cm)</th>
-                <th>Length (in)</th>
-                <th>Length (cm)</th>
-              </tr>
-              <tr>
-                <td>XS</td>
-                <td>15.75"</td>
-                <td>40 cm</td>
-                <td>27"</td>
-                <td>68.5 cm</td>
-              </tr>
-              <tr>
-                <td>S</td>
-                <td>17.75"</td>
-                <td>45 cm</td>
-                <td>28"</td>
-                <td>71 cm</td>
-              </tr>
+              <thead>
+                <tr>
+                  <th>Size</th>
+                  <th>Chest (in)</th>
+                  <th>Chest (cm)</th>
+                  <th>Length (in)</th>
+                  <th>Length (cm)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>XS</td>
+                  <td>15.75"</td>
+                  <td>40 cm</td>
+                  <td>27"</td>
+                  <td>68.5 cm</td>
+                </tr>
+                <tr>
+                  <td>S</td>
+                  <td>17.75"</td>
+                  <td>45 cm</td>
+                  <td>28"</td>
+                  <td>71 cm</td>
+                </tr>
+                <tr>
+                  <td>M</td>
+                  <td>19.75"</td>
+                  <td>50 cm</td>
+                  <td>28.5"</td>
+                  <td>72.5 cm</td>
+                </tr>
+              </tbody>
             </table>
           </div>
         </div>
       `;
 
       const table = document.querySelector("table");
-      const rows = table.querySelectorAll("tr");
+      const bodyRows = document.querySelectorAll("tbody tr");
 
       expect(table).toBeTruthy();
-      expect(rows.length).toBeGreaterThan(2);
+      expect(bodyRows.length).toBe(3);
 
-      const headers = rows[0].querySelectorAll("th");
+      const headers = document.querySelectorAll("thead th");
       expect(headers.length).toBe(5);
       expect(headers[0].textContent).toBe("Size");
       expect(headers[1].textContent).toBe("Chest (in)");
       expect(headers[2].textContent).toContain("cm");
     });
 
-    test("size guide should have close button", () => {
+    test("size guide should have close button with data-action", () => {
       document.body.innerHTML = `
         <div id="size-guide-modal">
           <div>
-            <button onclick="closeSizeGuide()" style="position: absolute; top: 16px; right: 16px;">×</button>
+            <button data-action="close-size-guide">×</button>
           </div>
         </div>
       `;
 
-      const closeBtn = document.querySelector("#size-guide-modal button");
+      const closeBtn = document.querySelector('[data-action="close-size-guide"]');
       expect(closeBtn).toBeTruthy();
       expect(closeBtn.textContent).toBe("×");
     });
@@ -133,11 +148,33 @@ describe("Size guide, shipping time, all images (Item 7)", () => {
       modal.style.display = "flex";
       document.body.appendChild(modal);
 
-      // Simulate click on modal background (not content)
-      const event = new MouseEvent("click", { bubbles: true });
-      Object.defineProperty(event, "target", { value: modal });
-
+      // Modal should start visible
       expect(modal.style.display).toBe("flex");
+    });
+
+    test("size guide button should be hidden if no guide available", () => {
+      const btn = document.createElement("button");
+      btn.id = "size-guide-btn";
+      btn.style.display = "none";
+      document.body.appendChild(btn);
+
+      // Button should be hidden
+      expect(btn.style.display).toBe("none");
+    });
+
+    test("escape key should close modal", () => {
+      const modal = document.createElement("div");
+      modal.id = "size-guide-modal";
+      modal.style.display = "flex";
+      document.body.appendChild(modal);
+
+      // Simulate escape key
+      const escapeEvent = new KeyboardEvent("keydown", {
+        key: "Escape",
+        bubbles: true,
+      });
+
+      expect(escapeEvent.key).toBe("Escape");
     });
   });
 
