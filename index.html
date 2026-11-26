@@ -718,13 +718,23 @@
                 data-title="Kicked Out Of The Sky - Better Part Of Me (Official Lyric Video)"
                 aria-label="Play video: Better Part Of Me (Official Lyric Video)"
               >
-                <img
-                  src="https://i.ytimg.com/vi/q2F5YubcJwg/hqdefault.jpg"
-                  alt="Better Part Of Me (Official Lyric Video) thumbnail"
-                  loading="lazy"
-                  width="480"
-                  height="360"
-                />
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="img/better-part-of-me-video-960.webp 960w, img/better-part-of-me-video-1920.webp 1920w"
+                    sizes="(max-width: 767px) 100vw, 1120px"
+                  />
+                  <img
+                    src="img/better-part-of-me-video-960.jpg"
+                    srcset="img/better-part-of-me-video-960.jpg 960w, img/better-part-of-me-video-1920.jpg 1920w"
+                    sizes="(max-width: 767px) 100vw, 1120px"
+                    alt="Better Part Of Me (Official Lyric Video) thumbnail"
+                    loading="eager"
+                    fetchpriority="low"
+                    width="1920"
+                    height="1080"
+                  />
+                </picture>
                 <span class="play" aria-hidden="true"></span>
               </button>
             </div>
@@ -738,11 +748,11 @@
                 aria-label="Play video: Wasting My Life Away (Official Music Video)"
               >
                 <img
-                  src="https://i.ytimg.com/vi/EmFTUu78lZg/hqdefault.jpg"
+                  src="https://i.ytimg.com/vi/EmFTUu78lZg/maxresdefault.jpg"
                   alt="Wasting My Life Away (Official Music Video) thumbnail"
                   loading="lazy"
-                  width="480"
-                  height="360"
+                  width="1280"
+                  height="720"
                 />
                 <span class="play" aria-hidden="true"></span>
               </button>
@@ -755,11 +765,11 @@
                 aria-label="Play video: Levity of Lies (Official Video)"
               >
                 <img
-                  src="https://i.ytimg.com/vi/7zPW4Q5THXU/hqdefault.jpg"
+                  src="https://i.ytimg.com/vi/7zPW4Q5THXU/maxresdefault.jpg"
                   alt="Levity of Lies (Official Video) thumbnail"
                   loading="lazy"
-                  width="480"
-                  height="360"
+                  width="1280"
+                  height="720"
                 />
                 <span class="play" aria-hidden="true"></span>
               </button>
