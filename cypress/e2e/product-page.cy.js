@@ -26,7 +26,7 @@ describe("Product page", () => {
     it("renders the product with colours, sizes, price and garment details", () => {
       visitProduct(TEE);
 
-      cy.get("[data-testid='product-title']").should("have.text", "Unisex Tee w/ Text");
+      cy.get("[data-testid='product-title']").should("have.text", "Text Tee");
       cy.get("[data-testid='product-price']").should("have.text", "$30.00");
       cy.get("[data-testid='color-select'] option")
         .then($opts => [...$opts].map(o => o.value))
@@ -43,7 +43,7 @@ describe("Product page", () => {
     it("updates the document title and adds Product schema markup", () => {
       visitProduct(TEE);
 
-      cy.title().should("eq", "Unisex Tee w/ Text | Kicked Out of the Sky Store");
+      cy.title().should("eq", "Text Tee | Kicked Out of the Sky Store");
       cy.get("script[type='application/ld+json']")
         .then($scripts => [...$scripts].map(s => JSON.parse(s.textContent)).find(d => d["@type"] === "Product"))
         .should(schema => {

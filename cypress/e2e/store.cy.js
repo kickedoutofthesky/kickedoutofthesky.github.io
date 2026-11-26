@@ -29,9 +29,9 @@ describe("Store", () => {
       cy.get("[data-testid='product-card']")
         .filter(`:has(a[href='product.html?key=${tee.product_key}'])`)
         .within(() => {
-          cy.get("[data-testid='product-title']").should("have.text", tee.title);
+          cy.get("[data-testid='product-title']").should("have.text", tee.display_name);
           cy.get("[data-testid='product-price']").should("have.text", "$30.00");
-          cy.get("img").should("have.attr", "alt", tee.title).and("have.attr", "src", tee.image);
+          cy.get("img").should("have.attr", "alt", tee.display_name).and("have.attr", "src", tee.image);
         });
 
       cy.get("[data-testid='product-card']")

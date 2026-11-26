@@ -35,6 +35,7 @@ describe("Form field focus style", () => {
     // Fields can only take focus once the cart has rendered (the summary is hidden until then)
     cy.get("[data-testid='cart-item']").should("be.visible");
     cy.get("#shipping-country option").should("have.length.greaterThan", 1);
+    cy.openShippingCountry();
     cy.get("#shipping-country").focus().should("have.focus");
     // Let any focus transition finish before taking the cart's style as the reference
     cy.get("#shipping-country").should($el => expect(getComputedStyle($el[0]).boxShadow).to.include("225, 0, 152"));
