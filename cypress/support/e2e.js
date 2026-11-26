@@ -85,6 +85,12 @@ Cypress.Commands.add("chooseVariant", ({ color, size, quantity } = {}) => {
 // Select a shipping country on the cart page and wait for the estimate to settle
 Cypress.Commands.add("selectShippingCountry", (countryCode = "US") => {
   cy.get("#shipping-country option").should("have.length.greaterThan", 1);
+  // A known country (saved choice or locale) collapses the dropdown into "Shipping to X · Change".
+  cy.get("body").then($body => {
+    if ($body.find("#shipping-country-change-btn:visible").length) {
+      cy.get("#shipping-country-change-btn").click();
+    }
+  });
   cy.get("#shipping-country").select(countryCode);
   cy.wait("@calculateShipping");
   cy.get("#shipping-estimate").should("not.have.text", "Calculating...");
