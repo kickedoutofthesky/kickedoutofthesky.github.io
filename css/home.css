@@ -628,11 +628,11 @@ body.home {
 
 /* Merch */
 .home .merch {
-  max-width: none;
+  max-width: 1200px;
+  margin: 0 auto;
   background: var(--bg-soft);
 }
 .merch > * {
-  max-width: 1120px;
   margin-left: auto;
   margin-right: auto;
   width: 100%;
