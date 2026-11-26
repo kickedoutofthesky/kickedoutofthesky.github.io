@@ -24,9 +24,6 @@ async function loadNavbar() {
     // Listen for storage changes (cart updates from other tabs)
     window.addEventListener("storage", updateCartBadge);
 
-    // Setup menu toggle functionality
-    setupMenuToggle();
-
     // Keep the merch page's sticky category bar directly below the navbar
     pinCategoryFilter();
   } catch (error) {
@@ -49,48 +46,6 @@ function updateCartBadge() {
   } catch (e) {
     console.error("Error updating cart badge:", e);
   }
-}
-
-/**
- * Setup hamburger menu toggle for mobile navigation
- */
-function setupMenuToggle() {
-  const menuToggle = document.getElementById("menuToggle");
-  const siteNav = document.getElementById("siteNav");
-
-  if (!menuToggle || !siteNav) return;
-
-  menuToggle.addEventListener("click", () => {
-    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-    menuToggle.setAttribute("aria-expanded", !isOpen);
-
-    if (!isOpen) {
-      siteNav.classList.add("is-open");
-      siteNav.style.display = "flex";
-    } else {
-      siteNav.classList.remove("is-open");
-      siteNav.style.display = "none";
-    }
-  });
-
-  // Close menu when a link is clicked
-  const navLinks = siteNav.querySelectorAll("a");
-  navLinks.forEach(link => {
-    link.addEventListener("click", () => {
-      menuToggle.setAttribute("aria-expanded", "false");
-      siteNav.classList.remove("is-open");
-      siteNav.style.display = "none";
-    });
-  });
-
-  // Close menu when clicking outside
-  document.addEventListener("click", e => {
-    if (!menuToggle.contains(e.target) && !siteNav.contains(e.target)) {
-      menuToggle.setAttribute("aria-expanded", "false");
-      siteNav.classList.remove("is-open");
-      siteNav.style.display = "none";
-    }
-  });
 }
 
 /**

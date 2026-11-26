@@ -1,192 +1,141 @@
-<nav id="navbarMain" class="navbar navbar-expand site-header sticky-top">
+<nav
+  id="navbarMain"
+  class="navbar navbar-expand site-header sticky-top"
+  style="padding: 15px 40px 15px 0; background-color: #00000080; z-index: 1001"
+>
   <style>
-    #navbarMain {
-      background-color: #050505;
-      z-index: 1001;
-    }
-
-    /* Store navbar styling to match main site */
-    .menu-bars,
-    .menu-bars::before,
-    .menu-bars::after {
-      display: block;
-      width: 24px;
-      height: 2px;
-      background: currentColor;
-      content: "";
-      position: relative;
-      transition: transform 0.2s ease;
-    }
-    .menu-bars::before {
-      position: absolute;
-      top: -7px;
-    }
-    .menu-bars::after {
-      position: absolute;
-      top: 7px;
-    }
-    #menuToggle[aria-expanded="true"] .menu-bars {
-      background: transparent;
-    }
-    #menuToggle[aria-expanded="true"] .menu-bars::before {
-      transform: translateY(7px) rotate(45deg);
-    }
-    #menuToggle[aria-expanded="true"] .menu-bars::after {
-      transform: translateY(-7px) rotate(-45deg);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand-link {
-      display: flex;
-      align-items: center;
-    }
-
-    .brand {
-      width: auto;
-      height: auto;
-      max-width: 300px;
-      display: block;
-    }
-
-    #menuToggle {
-      background: none;
-      border: 0;
-      cursor: pointer;
-      color: white;
-      display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      padding: 0;
-    }
-
-    .site-nav {
-      list-style: none;
-      margin: 0;
-      gap: 0;
-    }
-
-    .site-nav a {
-      text-decoration: none;
-      color: white;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    /* The navbar is in the page flow (sticky), so anything wider than the screen would scroll the page.
+       The logo link and image may therefore shrink to fit (see the inline styles below). */
     @media (max-width: 767px) {
       #navbarMain {
-        padding: 10px 20px !important;
+        padding: 15px 20px !important;
       }
-      #navbarMain .header-inner {
-        height: auto;
-        gap: 15px;
-      }
-      #navbarMain .brand-link img {
-        max-height: 32px !important;
-      }
-      #menuToggle {
-        display: grid !important;
-      }
-      .site-nav {
-        display: none;
+      #navbarMain .container-fluid {
         flex-direction: column;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: #050505;
-        padding: 8px 20px 20px;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
       }
-      .site-nav.is-open {
-        display: flex !important;
+      #navbarMain .container-fluid img.brand {
+        max-height: 35px !important;
       }
-      .site-nav a {
-        padding: 12px 0;
-        font-size: 1rem;
-        display: block;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      }
-      .site-nav a:last-child {
-        border-bottom: none;
-      }
-      #cart-badge {
-        background-color: var(--accent);
-        color: #fff;
-        display: none;
-        font-size: 0.7rem;
-        width: 20px;
-        height: 20px;
-        border-radius: 50%;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
+      #navbarMain .nav {
+        justify-content: center !important;
+        width: 100% !important;
+        flex-wrap: wrap !important;
+        gap: 20px !important;
       }
     }
-
-    @media (min-width: 768px) {
+    @media (min-width: 768px) and (max-width: 991px) {
       #navbarMain {
-        padding: 0 !important;
+        padding: 15px 20px !important;
       }
-      #navbarMain .header-inner {
-        height: 76px;
-        padding: 0 40px;
+      #navbarMain .container-fluid img.brand {
+        max-height: 35px !important;
       }
-      #navbarMain .brand-link img {
-        max-height: 50px;
+      #navbarMain .nav {
+        gap: 15px !important;
       }
-      #menuToggle {
-        display: none !important;
+    }
+    @media (min-width: 662px) {
+      #navbarMain .container-fluid {
+        flex-wrap: nowrap !important;
       }
-      .site-nav {
-        display: flex !important;
-        position: static;
-        flex-direction: row;
-        gap: 32px;
-        background: transparent;
-        padding: 0;
-      }
-      .site-nav a {
-        border: 0;
-        padding: 8px 0;
-        font-size: 0.95rem;
-        display: inline-flex;
+      #navbarMain .nav {
+        flex-wrap: nowrap !important;
       }
     }
   </style>
-  <div class="header-inner">
-    <a href="/" class="brand-link" aria-label="Kicked Out of the Sky - Home">
-      <img class="brand" src="/img/Kicked-Out-Of-The-Sky_transparent.png" alt="Kicked Out Of The Sky Logo" />
-    </a>
-    <button
-      id="menuToggle"
-      class="menu-toggle"
-      type="button"
-      aria-controls="siteNav"
-      aria-expanded="false"
-      aria-label="Toggle menu"
+  <div class="container-fluid" style="display: flex; justify-content: space-between; align-items: center; gap: 20px">
+    <a
+      href="/"
+      style="min-width: 0; max-width: 100%; display: flex; align-items: center"
+      aria-label="Kicked Out of the Sky - Home"
     >
-      <span class="menu-bars" aria-hidden="true"></span>
-    </button>
-    <nav id="siteNav" class="site-nav" aria-label="Main">
-      <a href="/#music">Music</a>
-      <a href="/#videos">Videos</a>
-      <a href="/store/index.html">Merch</a>
-      <a href="/store/cart.html">
-        <i class="fas fa-shopping-cart"></i>
-        Cart
-        <span id="cart-badge" data-testid="cart-count" class="badge" aria-label="Items in cart">0</span>
-      </a>
-      <a href="/store/order-status.html">
-        <i class="fas fa-package"></i>
-        Orders
-      </a>
-      <a href="/#contact">Contact</a>
-    </nav>
+      <img
+        class="brand"
+        src="/img/Kicked-Out-Of-The-Sky_transparent.png"
+        alt="Kicked Out Of The Sky Logo"
+        style="width: auto; height: auto; max-width: 100%; display: block; max-height: 50px"
+      />
+    </a>
+    <ul class="nav" style="gap: 30px; display: flex; margin: 0; list-style: none; justify-content: flex-end">
+      <li class="nav-item">
+        <a
+          class="nav-link"
+          href="/store/index.html"
+          style="
+            text-decoration: none;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            color: white;
+          "
+        >
+          Merch
+        </a>
+      </li>
+      <li class="nav-item" style="position: relative">
+        <a
+          class="nav-link"
+          href="/store/cart.html"
+          style="
+            text-decoration: none;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: white;
+          "
+        >
+          <i class="fas fa-shopping-cart"></i>
+          Cart
+          <span
+            id="cart-badge"
+            data-testid="cart-count"
+            class="badge"
+            aria-label="Items in cart"
+            style="
+              background-color: var(--accent);
+              color: #fff;
+              position: absolute;
+              top: -5px;
+              right: -10px;
+              display: none;
+              font-size: 0.7rem;
+              width: 20px;
+              height: 20px;
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              padding: 0;
+            "
+          >
+            0
+          </span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a
+          class="nav-link"
+          href="/store/order-status.html"
+          style="
+            text-decoration: none;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            color: white;
+          "
+        >
+          <i class="fas fa-package"></i>
+          Orders
+        </a>
+      </li>
+    </ul>
   </div>
 </nav>
