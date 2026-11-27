@@ -340,8 +340,17 @@ describe("Cart page", () => {
           cy.get("#shipping-country")
             .should("have.css", "outline-color", accent)
             .and("have.css", "border-color", accent);
-          cy.get("[data-testid='country-error']").should("have.css", "color", accent);
-          cy.get("[data-testid='terms-error']").should("have.css", "color", accent);
+        });
+        // Message text uses the lighter --accent-hover for contrast on the dark panel
+        cy.document().then(doc => {
+          const probe = doc.createElement("span");
+          probe.style.color = "var(--accent-hover)";
+          doc.body.appendChild(probe);
+          const accentHover = getComputedStyle(probe).color;
+          probe.remove();
+          expect(accentHover, "--accent-hover").to.match(/^rgb\(/);
+          cy.get("[data-testid='country-error']").should("have.css", "color", accentHover);
+          cy.get("[data-testid='terms-error']").should("have.css", "color", accentHover);
         });
         cy.get("#shipping-country").then($select => {
           cy.get("[data-testid='country-error']").should($msg => {

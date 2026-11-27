@@ -885,7 +885,8 @@ textarea[aria-invalid="true"]:focus {
 /* Cart: inline messages under the field that still needs attention (accent, not the red error style) */
 .field-error {
   margin: 6px 0 0;
-  color: var(--accent);
+  /* --accent-hover: #e10098 text on #1a1a1a is only ~3.9:1 at this size; #ff1fb6 is ~5:1 */
+  color: var(--accent-hover);
   font-size: 0.9rem;
   font-weight: 600;
   text-align: left;
