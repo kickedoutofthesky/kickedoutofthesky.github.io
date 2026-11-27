@@ -110,3 +110,52 @@ describe("Responsive layout", () => {
     });
   });
 });
+
+describe("Store header", () => {
+  const STORE_PAGES = [
+    { path: "/store/", ready: "[data-testid='product-card']" },
+    { path: "/store/product.html?key=product_421296994", ready: "[data-testid='product-title']" },
+    { path: "/store/cart.html", ready: "[data-testid='cart-item']" },
+    { path: "/store/order-status.html", ready: "#search-form" },
+    { path: "/store/success.html?session_id=cs_test_header", ready: "#order-section" },
+  ];
+
+  [320, 375, 390, 1440].forEach(width => {
+    it(`fits without overflow, clipping or wrapped links at ${width}px`, () => {
+      cy.viewport(width, 800);
+      cy.intercept("GET", "**/api/order-details?session_id=*", {
+        statusCode: 200,
+        body: {
+          customer: { name: "Jane Fan", email: "jane@example.com" },
+          shippingAddress: { line1: "1 Main St", city: "Austin", country: "US" },
+          lineItems: [{ name: "Unisex Tee w/ Text - Black / M", quantity: 1, unitPrice: 2500, amount: 2500 }],
+          orderSummary: { subtotal: 2500, shipping: 999, tax: 0, total: 3499 },
+        },
+      });
+      STORE_PAGES.forEach(({ path, ready }) => {
+        cy.visitWith(path, { cart: CART });
+        cy.get(ready).should("be.visible");
+        expectNoHorizontalOverflow(path);
+        cy.get("#navbarMain .nav-link").should("have.length", 3);
+        cy.get("#navbarMain .nav-link, #navbarMain img.brand").each($el => {
+          const rect = $el[0].getBoundingClientRect();
+          expect(rect.left, `${path} left`).to.be.at.least(0);
+          expect(rect.right, `${path} right`).to.be.at.most(width);
+        });
+        cy.get("#navbarMain .nav-link").each($link => {
+          const lineHeight = parseFloat(getComputedStyle($link[0]).lineHeight) || 24;
+          expect($link[0].getBoundingClientRect().height, `${path} link on one line`).to.be.below(lineHeight * 1.8);
+        });
+      });
+    });
+  });
+
+  it("keeps the category filter directly under the header", () => {
+    cy.viewport(375, 800);
+    cy.visitWith("/store/");
+    cy.get("[data-testid='product-card']").should("be.visible");
+    cy.get("#navbarMain").then($nav => {
+      cy.get("#category-filter").should("have.css", "top", `${$nav[0].offsetHeight}px`);
+    });
+  });
+});

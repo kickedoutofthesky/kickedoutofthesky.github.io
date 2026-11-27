@@ -133,6 +133,25 @@
     });
   }
 
+  // maxresdefault doesn't exist for every video: YouTube then errors or serves a 120x90 placeholder.
+  document.querySelectorAll('.yt-facade img[src*="/maxresdefault.jpg"]').forEach(function (img) {
+    var done = false;
+    function fallback() {
+      if (done) return;
+      done = true;
+      img.src = img.src.replace("/maxresdefault.jpg", "/hqdefault.jpg");
+    }
+    function check() {
+      if (img.naturalWidth <= 120) fallback();
+    }
+    if (img.complete) {
+      check();
+    } else {
+      img.addEventListener("load", check, { once: true });
+      img.addEventListener("error", fallback, { once: true });
+    }
+  });
+
   // Click-to-load YouTube facades
   document.querySelectorAll(".yt-facade").forEach(function (btn) {
     btn.addEventListener("click", function () {

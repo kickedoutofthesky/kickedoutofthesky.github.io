@@ -122,6 +122,9 @@ main {
 
 .product-info {
   padding: 15px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .product-name {
@@ -136,6 +139,13 @@ main {
   color: #ffffff;
   font-weight: bold;
   margin-bottom: 10px;
+}
+
+.product-info .btn {
+  margin-top: auto;
+  display: block;
+  width: 100%;
+  text-align: center;
 }
 
 .product-description {

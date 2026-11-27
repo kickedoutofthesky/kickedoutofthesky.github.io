@@ -451,9 +451,13 @@ body.home {
   margin: 0 auto;
 }
 .home .signup-note {
-  margin: 12px 0 0;
+  margin: 0 0 16px;
   color: var(--muted);
   font-size: 0.85rem;
+}
+.signup-button {
+  margin-top: 16px;
+  text-align: center;
 }
 
 /* MailerLite embedded form, restyled to match the site */
@@ -582,6 +586,11 @@ body.home {
   cursor: pointer;
   overflow: hidden;
 }
+.yt-facade picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .yt-facade img {
   width: 100%;
   height: 100%;
@@ -594,13 +603,22 @@ body.home {
 }
 .play {
   position: absolute;
-  top: 50%;
-  left: 50%;
   width: 68px;
   height: 68px;
-  transform: translate(-50%, -50%);
   border-radius: 50%;
   background: var(--rhodamine);
+}
+
+.video-feature .play {
+  bottom: 16px;
+  left: 16px;
+  transform: none;
+}
+
+.video-side .play {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 .play::after {
   content: "";
@@ -615,13 +633,14 @@ body.home {
 
 /* Merch */
 .home .merch {
-  max-width: none;
+  max-width: 1200px;
+  margin: 0 auto;
   background: var(--bg-soft);
 }
 .merch > * {
-  max-width: 1120px;
   margin-left: auto;
   margin-right: auto;
+  width: 100%;
 }
 .merch-grid {
   display: grid;
@@ -659,6 +678,37 @@ body.home {
 .contact form {
   max-width: 560px;
   margin: 0 auto;
+}
+
+.contact-description {
+  text-align: center;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 560px;
+  margin: 0 auto 40px;
+}
+
+.contact-message {
+  max-width: 560px;
+  margin: 0 auto 20px;
+  padding: 12px 16px;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.contact-message.success {
+  background: rgba(76, 175, 80, 0.1);
+  color: #4caf50;
+  border: 1px solid #4caf50;
+}
+
+.contact-message.error {
+  background: rgba(244, 67, 54, 0.1);
+  color: #f44336;
+  border: 1px solid #f44336;
 }
 .field {
   margin-bottom: 18px;

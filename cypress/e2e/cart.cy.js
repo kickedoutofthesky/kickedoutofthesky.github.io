@@ -47,7 +47,7 @@ describe("Cart page", () => {
       cy.get("[data-testid='cart-item']")
         .eq(0)
         .within(() => {
-          cy.get("[data-testid='item-name']").should("have.text", "Unisex Tee w/ Text");
+          cy.get("[data-testid='item-name']").should("have.text", "Text Tee");
           cy.contains("Color: Black");
           cy.contains("Size: M");
           cy.get("[data-testid='item-price']").should("have.text", "$30.00");
@@ -59,7 +59,7 @@ describe("Cart page", () => {
       cy.get("[data-testid='cart-item']")
         .eq(1)
         .within(() => {
-          cy.get("[data-testid='item-name']").should("have.text", "Die-cut Sticker w/ Text");
+          cy.get("[data-testid='item-name']").should("have.text", "Text Sticker");
           cy.get("[data-testid='item-price']").should("have.text", "$5.50");
           cy.get("img").shouldShowImage("Die-cut Sticker w Text - Front - Satin.jpg");
         });
@@ -88,7 +88,7 @@ describe("Cart page", () => {
       cy.get("[data-testid='cart-item']").eq(1).find(".cart-qty-btn").first().click();
 
       cy.get("[data-testid='cart-item']").should("have.length", 1);
-      cy.get("[data-testid='item-name']").should("have.text", "Unisex Tee w/ Text");
+      cy.get("[data-testid='item-name']").should("have.text", "Text Tee");
       cy.get("[data-testid='cart-subtotal']").should("have.text", "$60.00");
     });
 
@@ -114,17 +114,33 @@ describe("Cart page", () => {
     });
   });
 
+  // Picks a country even when the dropdown is collapsed into "Shipping to X · Change"
+  const pickCountry = code => {
+    cy.openShippingCountry();
+    cy.get("#shipping-country").select(code);
+  };
+
   describe("Shipping country and estimate", () => {
     beforeEach(() => {
-      cy.visitWith("/store/cart.html", { cart: [{ ...TEE, quantity: 2 }] });
+      // A locale without a region so the dropdown starts open with "Select destination…"
+      cy.visitWith("/store/cart.html", { cart: [{ ...TEE, quantity: 2 }], locale: "en" });
       cy.get("[data-testid='cart-item']").should("have.length", 1);
+    });
+
+    it("keeps the 'Shipping to' line hidden in the HTML until the script decides to show it", () => {
+      cy.request("/store/cart.html")
+        .its("body")
+        .then(html => {
+          const line = new DOMParser().parseFromString(html, "text/html").getElementById("shipping-country-line");
+          expect(line.style.display).to.eq("none");
+        });
     });
 
     it("populates the country dropdown locally with priority countries first", () => {
       cy.get("#shipping-country option").should("have.length.greaterThan", 100);
       cy.get("#shipping-country option")
-        .then($options => [...$options].slice(0, 6).map(o => o.value))
-        .should("deep.equal", ["", "US", "CA", "GB", "AU", "DE"]);
+        .then($options => [...$options].slice(0, 7).map(o => o.value))
+        .should("deep.equal", ["", "US", "CA", "GB", "AU", "DE", "PT"]);
       cy.get("#shipping-country option[value='US']").should("have.text", "United States");
       cy.get("@calculateShipping.all").should("have.length", 0);
       cy.get("[data-testid='shipping-estimate']").should("have.text", "—");
@@ -140,22 +156,24 @@ describe("Cart page", () => {
           items: [{ variant_id: 5634425976, quantity: 2 }],
         });
       cy.get("[data-testid='shipping-estimate']").should("have.text", "$9.99");
-      cy.get("#shipping-to-line").should("be.visible").and("contain", "Shipping to United States");
-      cy.window().its("localStorage").invoke("getItem", "selectedShippingCountry").should("eq", "US");
+      cy.get("#shipping-country-text").should("be.visible").and("have.text", "Shipping to United States");
+      cy.window().its("localStorage").invoke("getItem", "kots_ship_country").should("eq", "US");
 
-      cy.get("#shipping-country").select("GB");
+      pickCountry("GB");
       cy.wait("@calculateShipping").its("request.body.country").should("eq", "GB");
       cy.get("[data-testid='shipping-estimate']").should("have.text", "$12.00");
-      cy.get("#shipping-to-line").should("contain", "United Kingdom");
+      cy.get("#shipping-country-text").should("have.text", "Shipping to United Kingdom");
     });
 
     it("restores the saved country and estimates shipping on load", () => {
       cy.visitWith("/store/cart.html", {
         cart: [{ ...TEE, quantity: 1 }],
-        onBeforeLoad: win => win.localStorage.setItem("selectedShippingCountry", "CA"),
+        locale: "en",
+        onBeforeLoad: win => win.localStorage.setItem("kots_ship_country", "CA"),
       });
 
       cy.get("#shipping-country").should("have.value", "CA");
+      cy.get("#shipping-country-text").should("have.text", "Shipping to Canada");
       cy.wait("@calculateShipping").its("request.body.country").should("eq", "CA");
       cy.get("[data-testid='shipping-estimate']").should("have.text", "$15.00");
     });
@@ -188,23 +206,24 @@ describe("Cart page", () => {
 
     ["Shipping to RU is not supported", "Shipping to this country has been disabled"].forEach(error => {
       it(`blocks checkout for a country we can't ship to ("${error}") and clears it when the country changes`, () => {
-        // RU is rejected; other countries fall through to the default shipping mock
+        // BR is rejected; other countries fall through to the default shipping mock
         cy.intercept("POST", "**/api/calculate-shipping", req => {
-          if (req.body.country === "RU") req.reply({ statusCode: 400, body: { error } });
+          if (req.body.country === "BR") req.reply({ statusCode: 400, body: { error } });
         }).as("disabledCountry");
 
         cy.acceptTerms();
-        cy.get("#shipping-country").select("RU");
+        cy.get("#shipping-country").select("BR");
         cy.wait("@disabledCountry");
         cy.get("[data-testid='shipping-estimate']").should("have.text", "We can't ship to this country.");
-        cy.get("[data-testid='shipping-unavailable']").should("be.visible").and("contain", "We can't ship to Russia");
+        cy.get("[data-testid='shipping-unavailable']").should("be.visible").and("contain", "We can't ship to Brazil");
+        cy.get("#shipping-country").should("be.visible");
         cy.get("#checkout-btn").should("be.disabled");
 
-        cy.get("#shipping-country").select("US");
+        pickCountry("US");
         cy.get("[data-testid='shipping-estimate']").should("not.contain", "can't ship");
         cy.get("[data-testid='shipping-estimate']").should("have.text", "$9.99");
         cy.get("[data-testid='shipping-unavailable']").should("not.exist");
-        cy.get("#shipping-to-line").should("contain", "Shipping to United States");
+        cy.get("#shipping-country-text").should("have.text", "Shipping to United States");
         cy.get("#checkout-btn").should("not.be.disabled");
       });
     });
@@ -221,7 +240,7 @@ describe("Cart page", () => {
       cy.wait("@createSession");
       cy.get("#checkout-error").should("be.visible").and("contain", "Shipping to CA is not supported");
 
-      cy.get("#shipping-country").select("US");
+      pickCountry("US");
       cy.get("#checkout-error").should("not.be.visible");
     });
 
@@ -235,14 +254,14 @@ describe("Cart page", () => {
       cy.get("[data-testid='shipping-estimate']").should("have.text", "Shipping will be calculated at checkout.");
 
       cy.intercept("POST", "**/api/calculate-shipping", { forceNetworkError: true }).as("networkError");
-      cy.get("#shipping-country").select("CA");
+      pickCountry("CA");
       cy.wait("@networkError");
       cy.get("[data-testid='shipping-estimate']").should("have.text", "Shipping will be calculated at checkout.");
 
       cy.intercept("POST", "**/api/calculate-shipping", { statusCode: 200, body: { shipping_options: [] } }).as(
         "noOptions"
       );
-      cy.get("#shipping-country").select("GB");
+      pickCountry("GB");
       cy.wait("@noOptions");
       cy.get("[data-testid='shipping-estimate']").should("have.text", "Shipping will be calculated at checkout.");
     });
@@ -270,7 +289,7 @@ describe("Cart page", () => {
       cy.get("[data-testid='shipping-estimate']").should("have.text", "Calculating...");
       // Switch only once the slow AU request is in flight (after the debounce)
       cy.wrap(sent).should("include", "AU");
-      cy.get("#shipping-country").select("DE");
+      pickCountry("DE");
 
       cy.wait(["@racingEstimates", "@racingEstimates"]);
       cy.get("[data-testid='shipping-estimate']").should("have.text", "$14.00");
@@ -279,7 +298,7 @@ describe("Cart page", () => {
 
   describe("Checkout button state", () => {
     it("requires both a shipping country and accepted terms", () => {
-      cy.visitWith("/store/cart.html", { cart: [{ ...TEE, quantity: 1 }] });
+      cy.visitWith("/store/cart.html", { cart: [{ ...TEE, quantity: 1 }], locale: "en" });
       cy.get("#checkout-btn").should("be.disabled").and("contain", "Proceed to Checkout");
 
       cy.acceptTerms();
@@ -318,7 +337,7 @@ describe("Cart page", () => {
       });
       cy.window().its("__API_URL__").should("eq", expectedApi);
 
-      cy.get("#shipping-country").select("US");
+      pickCountry("US");
       cy.wait("@calculateShipping").its("request.url").should("eq", `${expectedApi}/api/calculate-shipping`);
     });
 

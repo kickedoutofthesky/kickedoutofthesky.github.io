@@ -336,6 +336,7 @@
     <script src="js/cookie-consent.js"></script>
     <script src="js/click-ids.js"></script>
     <script src="/js/signup-events.js"></script>
+    <script src="js/not-alone-button.js"></script>
 
     <!-- MailerLite Universal -->
     <script>
@@ -431,6 +432,7 @@
             <p class="hero-title" role="heading" aria-level="2">BETTER PART OF ME</p>
             <div class="hero-actions">
               <a id="heroCta" class="btn-main" href="https://listen.kickedoutofthesky.com/betterpartofme">Listen</a>
+              <a class="not-alone-btn btn-outline" href="https://listen.kickedoutofthesky.com/notalone"></a>
             </div>
             <ul class="social-row" aria-label="Social links">
               <li>
@@ -695,8 +697,11 @@
             </p>
             <div class="signup-form">
               <div class="ml-embedded" data-form="VU76Kw"></div>
+              <p class="signup-note">No spam. Just new music, about once a month.</p>
+              <p class="signup-button">
+                <a class="not-alone-btn btn-outline" href="https://listen.kickedoutofthesky.com/notalone"></a>
+              </p>
             </div>
-            <p class="signup-note">No spam. Just new music, about once a month.</p>
           </div>
         </section>
 
@@ -713,13 +718,23 @@
                 data-title="Kicked Out Of The Sky - Better Part Of Me (Official Lyric Video)"
                 aria-label="Play video: Better Part Of Me (Official Lyric Video)"
               >
-                <img
-                  src="https://i.ytimg.com/vi/q2F5YubcJwg/hqdefault.jpg"
-                  alt="Better Part Of Me (Official Lyric Video) thumbnail"
-                  loading="lazy"
-                  width="480"
-                  height="360"
-                />
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="img/better-part-of-me-video-960.webp 960w, img/better-part-of-me-video-1920.webp 1920w"
+                    sizes="(max-width: 767px) 100vw, 1120px"
+                  />
+                  <img
+                    src="img/better-part-of-me-video-960.jpg"
+                    srcset="img/better-part-of-me-video-960.jpg 960w, img/better-part-of-me-video-1920.jpg 1920w"
+                    sizes="(max-width: 767px) 100vw, 1120px"
+                    alt="Better Part Of Me (Official Lyric Video) thumbnail"
+                    loading="eager"
+                    fetchpriority="low"
+                    width="1920"
+                    height="1080"
+                  />
+                </picture>
                 <span class="play" aria-hidden="true"></span>
               </button>
             </div>
@@ -733,11 +748,11 @@
                 aria-label="Play video: Wasting My Life Away (Official Music Video)"
               >
                 <img
-                  src="https://i.ytimg.com/vi/EmFTUu78lZg/hqdefault.jpg"
+                  src="https://i.ytimg.com/vi/EmFTUu78lZg/maxresdefault.jpg"
                   alt="Wasting My Life Away (Official Music Video) thumbnail"
                   loading="lazy"
-                  width="480"
-                  height="360"
+                  width="1280"
+                  height="720"
                 />
                 <span class="play" aria-hidden="true"></span>
               </button>
@@ -750,11 +765,11 @@
                 aria-label="Play video: Levity of Lies (Official Video)"
               >
                 <img
-                  src="https://i.ytimg.com/vi/7zPW4Q5THXU/hqdefault.jpg"
+                  src="https://i.ytimg.com/vi/7zPW4Q5THXU/maxresdefault.jpg"
                   alt="Levity of Lies (Official Video) thumbnail"
                   loading="lazy"
-                  width="480"
-                  height="360"
+                  width="1280"
+                  height="720"
                 />
                 <span class="play" aria-hidden="true"></span>
               </button>
@@ -767,11 +782,11 @@
                 aria-label="Play video: Kicked Out Of The Sky (Official Video)"
               >
                 <img
-                  src="https://i.ytimg.com/vi/LFMK7ynZ4wE/hqdefault.jpg"
+                  src="https://i.ytimg.com/vi/LFMK7ynZ4wE/maxresdefault.jpg"
                   alt="Kicked Out Of The Sky (Official Video) thumbnail"
                   loading="lazy"
-                  width="480"
-                  height="360"
+                  width="1280"
+                  height="720"
                 />
                 <span class="play" aria-hidden="true"></span>
               </button>
@@ -820,7 +835,17 @@
         <!-- Contact -->
         <section id="contact" class="section contact">
           <h2 class="section-title">Contact</h2>
+          <p class="contact-description">
+            Booking, press or just saying hi — we read everything and reply within a few days.
+          </p>
           <form id="contactForm" accept-charset="utf-8" method="post">
+            <div
+              id="contactMessage"
+              class="contact-message"
+              role="alert"
+              aria-live="polite"
+              style="display: none"
+            ></div>
             <div class="field">
               <label for="name">Name</label>
               <input id="name" type="text" name="Name" required />
@@ -951,13 +976,19 @@
           data: formData,
         })
           .done(function (data) {
-            alert("Your email has been sent to kickedoutofthesky@gmail.com");
+            var messageEl = $("#contactMessage");
+            messageEl.text("Thanks! Your message is on its way.").addClass("success").removeClass("error").show();
             $("#name").val("");
             $("#email").val("");
             $("#message").val("");
           })
           .fail(function (jqXHR, textStatus, errorThrown) {
-            alert("There was an error sending your message. Please try again.");
+            var messageEl = $("#contactMessage");
+            messageEl
+              .text("There was an error sending your message. Please try again.")
+              .addClass("error")
+              .removeClass("success")
+              .show();
             console.error("Form submission error:", textStatus, errorThrown);
           });
       });

@@ -40,7 +40,7 @@ describe("Checkout", () => {
 
     cy.visitWith("/store/");
     cy.get(`a[href='product.html?key=${TEE.productKey}']`).click();
-    cy.get("[data-testid='product-title']").should("have.text", "Unisex Tee w/ Text");
+    cy.get("[data-testid='product-title']").should("have.text", "Text Tee");
     cy.chooseVariant({ color: TEE.color, size: TEE.size });
     cy.get("#add-to-cart-btn").click();
 
@@ -111,9 +111,9 @@ describe("Checkout", () => {
     cy.get("[data-testid='cart-item']").should("have.length", 3);
     cy.get("[data-testid='cart-count']").should("have.text", "7");
     [
-      { name: "Unisex Tee w/ Text", detail: "Size: M", quantity: "3", image: TEE_IMAGE },
-      { name: "Unisex Tee w/ Text", detail: "Size: L", quantity: "1", image: TEE_IMAGE },
-      { name: "Die-cut Sticker w/ Text", detail: "Size: 3x3", quantity: "3", image: STICKER_IMAGE },
+      { name: "Text Tee", detail: "Size: M", quantity: "3", image: TEE_IMAGE },
+      { name: "Text Tee", detail: "Size: L", quantity: "1", image: TEE_IMAGE },
+      { name: "Text Sticker", detail: "Size: 3x3", quantity: "3", image: STICKER_IMAGE },
     ].forEach(({ name, detail, quantity, image }, i) => {
       cy.get("[data-testid='cart-item']")
         .eq(i)

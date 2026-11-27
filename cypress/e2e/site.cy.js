@@ -23,6 +23,36 @@ describe("Main site", () => {
       cy.get("@consoleError").should("not.have.been.called");
     });
 
+    it("uses our own feature video thumbnail and maxres side thumbnails with an hqdefault fallback", () => {
+      // EmFTUu78lZg has no maxres image (404); 7zPW4Q5THXU gets YouTube's tiny placeholder.
+      cy.intercept("GET", "https://i.ytimg.com/vi/EmFTUu78lZg/maxresdefault.jpg", { statusCode: 404 });
+      cy.intercept("GET", "https://i.ytimg.com/vi/7zPW4Q5THXU/maxresdefault.jpg", req => {
+        req.redirect("/img/down_arrow.png");
+      });
+      cy.intercept("GET", "https://i.ytimg.com/vi/*/hqdefault.jpg", req => req.redirect("/img/og-image.jpg"));
+      cy.visitWith("/");
+
+      cy.get(".video-feature .yt-facade[data-id='q2F5YubcJwg'] picture source[type='image/webp']")
+        .should("have.attr", "srcset")
+        .and("include", "better-part-of-me-video-1920.webp 1920w");
+      cy.get(".video-feature .yt-facade img")
+        .should("have.attr", "alt", "Better Part Of Me (Official Lyric Video) thumbnail")
+        .and("have.attr", "src", "img/better-part-of-me-video-960.jpg")
+        .and($img => expect($img[0].currentSrc).to.not.include("ytimg.com"));
+
+      cy.get(".yt-facade[data-id='LFMK7ynZ4wE'] img")
+        .should("have.attr", "src", "https://i.ytimg.com/vi/LFMK7ynZ4wE/maxresdefault.jpg")
+        .and("have.attr", "width", "1280")
+        .and("have.attr", "height", "720");
+
+      ["EmFTUu78lZg", "7zPW4Q5THXU"].forEach(id => {
+        cy.get(`.yt-facade[data-id='${id}'] img`)
+          .should("have.attr", "width", "1280")
+          .scrollIntoView()
+          .should("have.attr", "src", `https://i.ytimg.com/vi/${id}/hqdefault.jpg`);
+      });
+    });
+
     it("has the title, description, canonical, favicon and social sharing tags", () => {
       cy.visitWith("/");
       cy.title().should("eq", "Kicked Out Of The Sky | Pop Punk / Alt Rock | Official Website");

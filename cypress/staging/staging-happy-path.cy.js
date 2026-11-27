@@ -29,7 +29,9 @@ const visitCartWith = quantity => {
         "kots_cart",
         JSON.stringify([{ productKey: TEE.productKey, color: TEE.color, size: TEE.size, quantity }])
       );
-      win.localStorage.removeItem("selectedShippingCountry");
+      win.localStorage.removeItem("kots_ship_country");
+      // No region in the locale, so the dropdown starts open with nothing preselected
+      Object.defineProperty(win.navigator, "language", { value: "en", configurable: true });
     },
   });
   cy.window().its("__API_URL__").should("eq", STAGING_API);
@@ -37,6 +39,7 @@ const visitCartWith = quantity => {
 
 const estimateShipping = (country, quantity) => {
   visitCartWith(quantity);
+  cy.openShippingCountry();
   cy.get("#shipping-country").select(country);
   return cy.wait("@shipping", { timeout: 30000 });
 };
@@ -81,20 +84,30 @@ describe("Integration Tests - Live staging API (no mocks)", () => {
       });
     });
 
-    it("blocks checkout for a country we can't ship to and clears it for a supported one", () => {
-      estimateShipping("RU", 1).its("response.statusCode").should("eq", 400);
-      cy.get("#shipping-estimate").should("have.text", "We can't ship to this country.");
-      cy.get("[data-testid='shipping-unavailable']").should("contain", "We can't ship to Russia");
+    it("never offers a blocked country, and the API still rejects one sent directly", () => {
+      visitCartWith(1);
+      cy.get("#shipping-country option").should("have.length.greaterThan", 100);
+      ["BY", "CU", "IR", "KP", "RU", "SY", "VE"].forEach(code => {
+        cy.get(`#shipping-country option[value='${code}']`).should("not.exist");
+      });
+      cy.get("#shipping-country option[value='UA']").should("exist");
 
-      cy.get("#terms-checkbox").check({ force: true });
-      cy.get("#checkout-btn").should("be.disabled");
+      cy.request({
+        method: "POST",
+        url: `${STAGING_API}/api/calculate-shipping`,
+        body: { country: "RU", items: [{ variant_id: TEE.variantId, quantity: 1 }] },
+        failOnStatusCode: false,
+      })
+        .its("status")
+        .should("eq", 400);
 
+      cy.openShippingCountry();
       cy.get("#shipping-country").select("US");
       cy.wait("@shipping", { timeout: 30000 }).its("response.statusCode").should("eq", 200);
       cy.get("#shipping-estimate")
         .invoke("text")
         .should("match", /^\$\d+\.\d{2}/);
-      cy.get("[data-testid='shipping-unavailable']").should("not.exist");
+      cy.get("#terms-checkbox").check({ force: true });
       cy.get("#checkout-btn").should("not.be.disabled");
     });
   });
@@ -152,7 +165,7 @@ describe("Integration Tests - Live staging API (no mocks)", () => {
       cy.visit("/store/cart.html?api=staging", {
         onBeforeLoad(win) {
           win.localStorage.setItem("kots_cart", "[]");
-          win.localStorage.removeItem("selectedShippingCountry");
+          win.localStorage.removeItem("kots_ship_country");
         },
       });
       ORDER.forEach(({ productKey, color, size, quantity }) => {
@@ -179,6 +192,7 @@ describe("Integration Tests - Live staging API (no mocks)", () => {
 
       // The cheapest option is what the cart shows and what Stripe should preselect and charge
       let estimate;
+      cy.openShippingCountry();
       cy.get("#shipping-country").select("US");
       cy.wait("@shipping", { timeout: 30000 }).then(({ request, response }) => {
         expect(request.body.items).to.deep.equal(
@@ -194,9 +208,11 @@ describe("Integration Tests - Live staging API (no mocks)", () => {
       cy.get("#checkout-btn").click();
 
       cy.wait("@checkout", { timeout: 30000 }).then(({ request, response }) => {
-        expect(request.body).to.deep.equal({ items: expectedItems, country: "US", termsAccepted: true });
+        const { tracking, ...body } = request.body;
+        expect(body).to.deep.equal({ items: expectedItems, country: "US", termsAccepted: true });
+        expect(tracking).to.have.property("event_id");
         expect(response.statusCode).to.eq(200);
-        expect(response.body.url).to.match(/^https:\/\/checkout\.stripe\.com\/c\/pay\/cs_test_/);
+        expect(response.body.url).to.match(/^https:\/\/checkout\.stripe\.com\/[a-z]\/pay\/cs_test_/);
       });
 
       // cy.then so the args are read after the shipping estimate has been captured

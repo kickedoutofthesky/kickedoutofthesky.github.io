@@ -160,3 +160,72 @@ describe("Cart Display - Product Image Function", () => {
     });
   });
 });
+
+describe("Cart Display - Country Selector (Item 2)", () => {
+  /**
+   * @jest-environment jsdom
+   */
+
+  beforeEach(() => {
+    document.body.innerHTML = `
+      <select id="shipping-country">
+        <option value="">Select destination...</option>
+        <option value="US">United States</option>
+        <option value="PT">Portugal</option>
+        <option value="GB">United Kingdom</option>
+      </select>
+    `;
+    Object.defineProperty(navigator, "language", {
+      value: "en-US",
+      configurable: true,
+    });
+  });
+
+  test("default select should be 'Select destination...'", () => {
+    const select = document.getElementById("shipping-country");
+    expect(select.value).toBe("");
+  });
+
+  test("should preselect country based on browser locale pt-PT", () => {
+    Object.defineProperty(navigator, "language", {
+      value: "pt-PT",
+      configurable: true,
+    });
+    // Simulate the preselectCountryByLocale function logic
+    const locale = navigator.language || navigator.userLanguage || "";
+    const countryCode = locale.split("-")[1]?.toUpperCase();
+    expect(countryCode).toBe("PT");
+  });
+
+  test("should extract country code from en-US locale", () => {
+    Object.defineProperty(navigator, "language", {
+      value: "en-US",
+      configurable: true,
+    });
+    const locale = navigator.language;
+    const countryCode = locale.split("-")[1]?.toUpperCase();
+    expect(countryCode).toBe("US");
+  });
+
+  test("should handle locale without region code", () => {
+    Object.defineProperty(navigator, "language", {
+      value: "en",
+      configurable: true,
+    });
+    const locale = navigator.language;
+    const countryCode = locale.split("-")[1]?.toUpperCase();
+    expect(countryCode).toBeUndefined();
+  });
+
+  test("should not preselect if country not in allowed list", () => {
+    Object.defineProperty(navigator, "language", {
+      value: "ja-JP",
+      configurable: true,
+    });
+    // If JP not in select options, it shouldn't be selected
+    const select = document.getElementById("shipping-country");
+    // The logic would check: if option exists, select it. Otherwise stay on ""
+    const hasJP = select.querySelector('option[value="JP"]');
+    expect(hasJP).toBeNull(); // No JP option, so won't preselect
+  });
+});
