@@ -46,8 +46,10 @@ jobs:
           wait-on http://localhost:5500 --timeout=10000
         timeout-minutes: 2
 
+      # Electron, not Chrome: Cypress 10.11 crashes between specs on the runners' current Chrome
+      # ("Error: * is not a valid URL"), e.g. run 46027545825
       - name: Run Cypress tests
-        run: npm run e2e
+        run: npx cypress run --browser electron
         env:
           CYPRESS_BASE_URL: http://localhost:5500
 
