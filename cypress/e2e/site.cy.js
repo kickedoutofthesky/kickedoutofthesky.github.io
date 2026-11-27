@@ -61,7 +61,16 @@ describe("Main site", () => {
       cy.get("link[rel='canonical']").should("have.attr", "href", "https://www.kickedoutofthesky.com");
       cy.get("link[rel='icon']").should("have.attr", "href", "/img/star-64.ico");
       cy.get("meta[property='og:title']").should("have.attr", "content").and("eq", "Kicked Out Of The Sky");
-      cy.get("meta[property='og:description']").should("have.attr", "content").and("not.be.empty");
+      const DESCRIPTION =
+        "Pop punk from LA-born, Lisbon-based Matt Bachman. New single Not Alone out December 11 — pre-save now.";
+      cy.get("meta[name='description']").should("have.attr", "content", DESCRIPTION);
+      cy.get("meta[property='og:description']").should("have.attr", "content", DESCRIPTION);
+      cy.get("meta[name='twitter:description']").should("have.attr", "content", DESCRIPTION);
+      cy.get("meta[property='og:image']").should(
+        "have.attr",
+        "content",
+        "https://www.kickedoutofthesky.com/img/og-image.jpg"
+      );
       cy.get("meta[property='og:image']")
         .should("have.attr", "content")
         .and("match", /^https:\/\//);
