@@ -197,45 +197,72 @@ describe("Main site", () => {
 
       const rectOf = sel => cy.get(sel).then($el => $el[0].getBoundingClientRect());
 
+      // Hero block = top of cover/label to bottom of the social icons; maxPct of the viewport height
       [
-        [320, 640],
-        [375, 667],
-        [390, 844],
-      ].forEach(([width, height]) => {
+        [320, 568, 60],
+        [375, 667, 55],
+        [390, 844, 45],
+        [430, 932, 45],
+      ].forEach(([width, height, maxPct]) => {
         [false, true].forEach(withBanner => {
           const when = withBanner ? "with the cookie banner open" : "after consent";
-          it(`fits the cover, one-line countdown and Pre-save on the first screen at ${width}x${height} ${when}`, () => {
+          it(`keeps the hero compact with Pre-save on the first screen at ${width}x${height} ${when}`, () => {
             cy.viewport(width, height);
             cy.clock(new Date("2026-12-01T12:00:00Z").getTime(), ["Date"]);
             cy.visitWith("/", { consent: withBanner ? null : "declined" });
             cy.get("#countdown").should("be.visible");
             if (withBanner) cy.get("#cookie-consent-banner").should("be.visible");
-            cy.get("#countdown .countdown-digits > div").then($boxes => {
-              const tops = new Set([...$boxes].map(b => Math.round(b.getBoundingClientRect().top)));
-              expect(tops.size, "one row").to.eq(1);
-              [...$boxes].forEach(b => expect(b.getBoundingClientRect().right).to.be.at.most(width));
-            });
-            cy.document().should(doc =>
-              expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth + 1)
-            );
-            // Cover sits above the label, left-aligned with it
-            rectOf("#heroCover").then(cover => {
-              rectOf("#heroLabel").then(label => {
-                expect(cover.bottom, "cover above label").to.be.at.most(label.top);
-                expect(Math.abs(cover.left - label.left), "left-aligned").to.be.at.most(1);
-                expect(cover.width, "cover size").to.be.within(130, 160);
-              });
-            });
-            cy.get("#heroCta").should($cta => {
-              const doc = $cta[0].ownerDocument;
+            cy.document().should(doc => {
+              const r = sel => doc.querySelector(sel).getBoundingClientRect();
+              expect(doc.documentElement.scrollWidth, "no horizontal scroll").to.be.at.most(
+                doc.documentElement.clientWidth + 1
+              );
+              const boxes = [...doc.querySelectorAll("#countdown .countdown-digits > div")].map(b =>
+                b.getBoundingClientRect()
+              );
+              expect(new Set(boxes.map(b => Math.round(b.top))).size, "countdown on one line").to.eq(1);
+              boxes.forEach(b => expect(b.right).to.be.at.most(width));
+              const socials = [...doc.querySelectorAll("#hero .social-row li")].map(li =>
+                Math.round(li.getBoundingClientRect().top)
+              );
+              expect(new Set(socials).size, "socials on one line").to.eq(1);
+
+              // Compact row: cover left of label/title/date
+              const cover = r("#heroCover");
+              expect(cover.width, "cover size").to.be.within(84, 110);
+              expect(cover.right, "cover left of title").to.be.at.most(r("#heroTitle").left);
+              expect(cover.right, "cover left of date").to.be.at.most(r("#heroDate").left);
+
+              const top = Math.min(cover.top, r("#heroLabel").top);
+              const bottom = r("#hero .social-row").bottom;
+              if (!withBanner) {
+                const headerBottom = r("#navbarMain").bottom;
+                expect(top, "hero block below the header").to.be.at.least(headerBottom + 16);
+                expect(((bottom - top) / height) * 100, "hero block % of screen").to.be.at.most(maxPct);
+              }
               const banner = doc.getElementById("cookie-consent-banner");
-              const limit = banner ? banner.getBoundingClientRect().top : height;
-              const cta = $cta[0].getBoundingClientRect();
+              const cta = r("#heroCta");
               expect(cta.top, "Pre-save top").to.be.at.least(0);
-              expect(cta.bottom, "Pre-save bottom").to.be.at.most(limit);
+              expect(cta.bottom, "Pre-save bottom").to.be.at.most(banner ? banner.getBoundingClientRect().top : height);
+              expect(cta.height, "Pre-save tap target").to.be.at.least(44);
             });
           });
         });
+      });
+
+      it("uses tablet sizes at 768x1024", () => {
+        cy.viewport(768, 1024);
+        visitAt("2026-12-01T12:00:00Z");
+        cy.get("#heroTitle").should($t => expect(parseFloat(getComputedStyle($t[0]).fontSize)).to.be.at.most(45));
+        rectOf("#heroCover").then(cover => {
+          rectOf("#heroTitle").then(title => {
+            expect(cover.width, "cover size").to.be.within(180, 220);
+            expect(cover.right, "cover beside the text").to.be.at.most(title.left);
+          });
+        });
+        cy.document().should(doc =>
+          expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth + 1)
+        );
       });
 
       it("puts the cover to the left of the text on desktop", () => {
@@ -246,6 +273,7 @@ describe("Main site", () => {
             expect(cover.right, "cover left of title").to.be.at.most(title.left);
             expect(cover.width, "cover size").to.be.within(280, 320);
             expect(title.left - cover.right, "gap").to.be.within(24, 40);
+            expect(parseFloat(getComputedStyle(cy.$$("#heroTitle")[0]).fontSize), "title").to.be.closeTo(52, 1);
           });
           rectOf("#hero .hero-text").then(text => {
             const coverMid = cover.top + cover.height / 2;
@@ -253,6 +281,7 @@ describe("Main site", () => {
             expect(Math.abs(coverMid - textMid), "vertically centred").to.be.at.most(4);
           });
         });
+        cy.get("#heroCta").should($cta => expect($cta[0].getBoundingClientRect().height).to.be.at.most(52));
         cy.document().should(doc =>
           expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth + 1)
         );

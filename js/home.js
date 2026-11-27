@@ -128,12 +128,11 @@
     var content = hero.querySelector(".hero-content");
     var actions = hero.querySelector(".hero-actions");
     if (banner && content && actions) {
-      var below =
-        content.getBoundingClientRect().bottom -
-        parseFloat(getComputedStyle(content).paddingBottom) -
-        actions.getBoundingClientRect().bottom;
-      // Pre-save ends 16px above the banner; the hero already has 56px of bottom padding
-      offset = Math.max(0, banner.offsetHeight + 16 - 56 - below);
+      var padding = parseFloat(getComputedStyle(content).paddingBottom);
+      var current = parseFloat(hero.style.getPropertyValue("--consent-offset")) || 0;
+      var below = content.getBoundingClientRect().bottom - padding - actions.getBoundingClientRect().bottom;
+      // Pre-save ends 16px above the banner; padding minus the current offset is the layout's own bottom padding
+      offset = Math.max(0, banner.offsetHeight + 16 - (padding - current) - below);
     }
     hero.style.setProperty("--consent-offset", offset + "px");
   }

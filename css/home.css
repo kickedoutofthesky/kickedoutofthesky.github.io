@@ -961,6 +961,119 @@ body.home {
   }
 }
 
+/* Hero Pre-save: at most 52px tall */
+#heroCta {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  min-height: 0;
+  line-height: 1.5;
+}
+
+/* Portrait phones: cover beside label/title/date, countdown, Pre-save and socials full width below */
+@media (max-width: 767px) and (orientation: portrait) {
+  .hero-content {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 14px;
+    align-items: center;
+    padding-bottom: calc(40px + var(--consent-offset, 0px));
+  }
+  .hero-text {
+    display: contents;
+  }
+  .hero-cover {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: clamp(84px, 24vw, 110px);
+    margin: 0;
+  }
+  .hero-text > .label,
+  .hero-title,
+  .hero-date {
+    grid-column: 2;
+  }
+  .hero-text > .label {
+    align-self: end;
+    margin: 0 0 6px;
+  }
+  .hero-title {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+    margin: 0 0 6px;
+  }
+  .hero-date {
+    align-self: start;
+    margin: 0;
+    font-size: 0.8rem;
+  }
+  .countdown,
+  .hero-actions,
+  .hero-text > .social-row {
+    grid-column: 1 / -1;
+  }
+  .countdown {
+    margin: 14px 0 12px;
+  }
+  .countdown-digits {
+    gap: 12px;
+  }
+  .countdown-digits div {
+    min-width: 0;
+  }
+  .countdown-digits span {
+    font-size: clamp(1.15rem, 5.5vw, 1.4rem);
+  }
+  .countdown-digits small {
+    margin-top: 2px;
+    font-size: 0.6rem;
+  }
+  #heroCta {
+    min-height: 44px;
+    padding: 12px 22px;
+    font-size: 0.85rem;
+    line-height: 1.2;
+  }
+  .hero-text > .social-row {
+    margin-top: 10px;
+  }
+}
+@media (max-width: 360px) and (orientation: portrait) {
+  .hero-text > .social-row {
+    gap: 2px;
+  }
+  .hero-text > .social-row a {
+    width: 42px;
+    height: 42px;
+    font-size: 1.15rem;
+  }
+}
+
+/* Tablets */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-title {
+    font-size: clamp(2.2rem, 5vw, 2.8rem);
+  }
+  .countdown-digits span {
+    font-size: 1.6rem;
+  }
+  .countdown-digits div {
+    min-width: 44px;
+  }
+  .hero-cover {
+    width: 200px;
+  }
+}
+/* Tablets using the side layout: start the cover + text group further left so the text column has room */
+@media (min-width: 768px) and (max-width: 1023px) and (min-width: 821px),
+  (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
+  .hero-content {
+    width: calc(62% - max(40px, 5vw));
+    margin-left: 38%;
+  }
+  .hero-cover {
+    width: clamp(140px, 18vw, 200px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
