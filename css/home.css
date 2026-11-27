@@ -287,7 +287,7 @@ body.home {
 }
 .hero-date {
   margin: -16px 0 24px;
-  color: var(--text);
+  color: var(--accent);
   font-family: var(--font-head);
   font-weight: 700;
   font-size: clamp(1rem, 3.5vw, 1.25rem);

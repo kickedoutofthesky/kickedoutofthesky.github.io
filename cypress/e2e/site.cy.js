@@ -139,6 +139,7 @@ describe("Main site", () => {
         cy.get("#heroLabel").should("have.text", "NEW SINGLE");
         cy.get("#heroTitle").should("have.text", "NOT ALONE");
         cy.get("#heroDate").should("be.visible").and("have.text", "OUT DECEMBER 11");
+        cy.accentRgb().then(accent => cy.get("#heroDate").should("have.css", "color", accent));
         cy.get("#hero .hero-actions a").should("have.length", 1);
         cy.get("#heroCta").should("have.attr", "href", NOT_ALONE_URL).and("have.text", "Pre-save");
         cy.get("#hero .social-row a").should("have.length.at.least", 5);
