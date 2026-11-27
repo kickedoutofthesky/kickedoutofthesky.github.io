@@ -203,9 +203,12 @@ describe("colour_names", () => {
     // Catalog keeps Printful's raw colour; only the display name changes
     expect(named.catalog["31"].color).toBe("Black/ White");
     expect(named.catalog["31"].display_variant_name).toBe("Logo Trucker Cap - Black / White / One size");
-    expect({ ...named.catalog["31"], display_variant_name: null }).toEqual({
+    expect(named.catalog["31"].display_color).toBe("Black / White");
+    expect(plain.catalog["31"].display_color).toBe("Black/ White");
+    expect({ ...named.catalog["31"], display_variant_name: null, display_color: null }).toEqual({
       ...plain.catalog["31"],
       display_variant_name: null,
+      display_color: null,
     });
 
     // Products without a mapped colour are unchanged
@@ -229,6 +232,24 @@ describe("colour_names", () => {
       expect(Object.keys(product.variants)).toEqual(["Black & White"]);
       expect(product.variants["Black & White"].label).toBe("Black / White");
     }
+  });
+});
+
+describe("display_color", () => {
+  test("every catalog entry has the colour customers see, with Printful's colour kept in color", () => {
+    const { catalog } = buildFromDisk(snapshot);
+    const entries = Object.entries(catalog).filter(([id]) => id !== "_generated");
+    expect(entries).toHaveLength(154);
+    for (const [, entry] of entries) {
+      expect(typeof entry.display_color).toBe("string");
+      const expected =
+        entry.shippingCategory === "stickers" ? "" : (config.colour_names || {})[entry.color] || entry.color;
+      expect(entry.display_color).toBe(expected);
+    }
+    const byName = name => entries.find(([, e]) => e.display_name === name)[1];
+    expect(byName("Star Logo Trucker Cap")).toMatchObject({ color: "Black/ White", display_color: "Black / White" });
+    expect(byName("Happiness Is Overrated Tee")).toMatchObject({ color: "Black", display_color: "Black" });
+    expect(byName("Text Sticker")).toMatchObject({ color: "Satin", display_color: "" });
   });
 });
 

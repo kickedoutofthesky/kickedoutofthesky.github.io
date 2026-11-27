@@ -202,12 +202,18 @@ function overridePrice(entry, size, cents) {
   return o[size] !== undefined ? o[size] : cents;
 }
 
+/** The colour customers see: the colour_names label, else Printful's colour; none for stickers. */
+function displayColor(entry, variant, colourNames = {}) {
+  if (entry.garment === "Sticker") return "";
+  const raw = variant.color || "";
+  return (colourNames[raw] || raw).trim();
+}
+
 /** "Happiness Is Overrated Tee - Black / XS"; stickers and colourless variants: "Text Sticker - 3″×3″". */
 function displayVariantName(entry, variant, colourNames = {}) {
-  const raw = variant.color || "";
-  const color = (colourNames[raw] || raw).trim();
+  const color = displayColor(entry, variant, colourNames);
   const size = (variant.size || "").trim();
-  if (entry.garment === "Sticker" || !color) return `${entry.display_name} - ${size}`;
+  if (!color) return `${entry.display_name} - ${size}`;
   return `${entry.display_name} - ${color} / ${size}`;
 }
 
@@ -340,6 +346,7 @@ function buildOutputs(snapshot, config, { mockupFiles = [], sizeGuides = null, i
           product_name: product.name,
           product_slug: slugify(product.name),
           color: variant.color || "",
+          display_color: displayColor(entry, variant, colourNames),
           size: variant.size || "",
           // int(float * 100), as the API's fetch_catalog.py has always computed it
           price_cents: overridePrice(entry, size, Math.trunc(parseFloat(variant.retail_price || "0") * 100)),
@@ -381,6 +388,7 @@ module.exports = {
   validateConfig,
   findUnconfigured,
   parseColorSize,
+  displayColor,
   displayVariantName,
   buildOutputs,
   catalogJson,

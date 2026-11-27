@@ -507,7 +507,7 @@ function displayCart() {
 
     itemCard.innerHTML = `
       <div class="cart-item-image" style="background: #1a1a1a; border-radius: 4px; overflow: hidden;">
-        <img loading="lazy" src="${image}" alt="${product.title}" style="width: 100%; height: 100%; object-fit: cover; image-rendering: auto;${itemIsSticker ? " transform: scale(1.75);" : ""}">
+        <img loading="lazy" src="${image}" alt="${product.display_name || product.title}" style="width: 100%; height: 100%; object-fit: cover; image-rendering: auto;${itemIsSticker ? " transform: scale(1.75);" : ""}">
       </div>
       <div class="cart-item-details" style="text-align: left;">
         <h4 style="color: #fff; margin-bottom: 8px;" data-testid="item-name">${product.display_name || product.title}</h4>

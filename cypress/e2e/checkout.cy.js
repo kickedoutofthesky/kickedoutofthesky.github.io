@@ -95,6 +95,7 @@ describe("Checkout", () => {
       .invoke("getItem", "kots_cart")
       .then(raw => expect(JSON.parse(raw)[0]).to.include({ productKey: "product_421115397", color: "Black & White" }));
     cy.get("[data-testid='cart-item']").should("contain", "Color: Black / White").and("not.contain", "Black & White");
+    cy.get("[data-testid='cart-item'] img").should("have.attr", "alt", "Star Logo Trucker Cap");
 
     cy.selectShippingCountry("US");
     cy.acceptTerms();
