@@ -127,6 +127,15 @@ describe("Cart page", () => {
       cy.get("[data-testid='cart-item']").should("have.length", 1);
     });
 
+    it("keeps the 'Shipping to' line hidden in the HTML until the script decides to show it", () => {
+      cy.request("/store/cart.html")
+        .its("body")
+        .then(html => {
+          const line = new DOMParser().parseFromString(html, "text/html").getElementById("shipping-country-line");
+          expect(line.style.display).to.eq("none");
+        });
+    });
+
     it("populates the country dropdown locally with priority countries first", () => {
       cy.get("#shipping-country option").should("have.length.greaterThan", 100);
       cy.get("#shipping-country option")
