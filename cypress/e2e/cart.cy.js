@@ -298,18 +298,96 @@ describe("Cart page", () => {
   });
 
   describe("Checkout button state", () => {
-    it("requires both a shipping country and accepted terms", () => {
-      cy.visitWith("/store/cart.html", { cart: [{ ...TEE, quantity: 1 }], locale: "en" });
-      cy.get("#checkout-btn").should("be.disabled").and("contain", "Proceed to Checkout");
+    const COUNTRY_MESSAGE = "Choose a shipping country";
+    const TERMS_MESSAGE = "Please tick to agree to the terms";
 
-      cy.acceptTerms();
-      cy.get("#checkout-btn").should("be.disabled");
+    beforeEach(() => {
+      cy.intercept("POST", "**/api/create-checkout-session", {
+        statusCode: 200,
+        body: { url: "/store/success.html?session_id=cs_test_inline" },
+      }).as("createSession");
+      cy.intercept("GET", "**/api/order-details*", { statusCode: 404, body: {} });
+    });
 
-      cy.selectShippingCountry("US");
-      cy.get("#checkout-btn").should("not.be.disabled");
+    [
+      ["phone", 375, 667],
+      ["desktop", 1280, 800],
+    ].forEach(([device, width, height]) => {
+      it(`flags a missing country and unticked terms next to the fields on ${device} (${width}px)`, () => {
+        cy.viewport(width, height);
+        cy.visitWith("/store/cart.html", { cart: [{ ...TEE, quantity: 1 }], locale: "en" });
+        cy.get("#shipping-country option").should("have.length.greaterThan", 1);
+        // Not greyed out: clicking explains what's missing instead
+        cy.get("#checkout-btn").should("not.be.disabled").and("contain", "Proceed to Checkout");
+        cy.get("#checkout-hint-text").should("not.exist");
+        cy.get("[data-testid='country-error']").should("not.be.visible");
+        cy.get("[data-testid='terms-error']").should("not.be.visible");
 
-      cy.get("#terms-checkbox").uncheck();
-      cy.get("#checkout-btn").should("be.disabled");
+        cy.get("#checkout-btn").click();
+        cy.get("@createSession.all").should("have.length", 0);
+        cy.get("#checkout-error").should("not.be.visible");
+
+        // Country first: message right under the dropdown, accent outline, focused
+        cy.get("[data-testid='country-error']")
+          .should("be.visible")
+          .and("have.text", COUNTRY_MESSAGE)
+          .and("have.attr", "aria-live", "polite");
+        cy.get("#shipping-country")
+          .should("have.focus")
+          .and("have.attr", "aria-invalid", "true")
+          .and("have.attr", "aria-describedby", "country-error");
+        cy.accentRgb().then(accent => {
+          cy.get("#shipping-country")
+            .should("have.css", "outline-color", accent)
+            .and("have.css", "border-color", accent);
+          cy.get("[data-testid='country-error']").should("have.css", "color", accent);
+          cy.get("[data-testid='terms-error']").should("have.css", "color", accent);
+        });
+        cy.get("#shipping-country").then($select => {
+          cy.get("[data-testid='country-error']").should($msg => {
+            const select = $select[0].getBoundingClientRect();
+            const msg = $msg[0].getBoundingClientRect();
+            expect(msg.top - select.bottom, "message directly under the dropdown").to.be.within(0, 16);
+          });
+        });
+        // Terms too, under the checkbox
+        cy.get("[data-testid='terms-error']").should("be.visible").and("have.text", TERMS_MESSAGE);
+        cy.get("#terms-checkbox")
+          .should("have.attr", "aria-invalid", "true")
+          .and("have.attr", "aria-describedby", "terms-error");
+        cy.document().should(doc =>
+          expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth + 1)
+        );
+
+        // Fixing the country clears only its message
+        cy.get("#shipping-country").select("US");
+        cy.get("[data-testid='country-error']").should("be.empty").and("not.be.visible");
+        cy.get("#shipping-country").should("not.have.attr", "aria-invalid");
+        cy.get("[data-testid='terms-error']").should("have.text", TERMS_MESSAGE);
+
+        // Now only the terms are missing: the checkbox is the first problem and gets focus
+        cy.get("#checkout-btn").click();
+        cy.get("@createSession.all").should("have.length", 0);
+        cy.get("#terms-checkbox").should("have.focus");
+        cy.get("[data-testid='country-error']").should("be.empty");
+
+        cy.acceptTerms();
+        cy.get("[data-testid='terms-error']").should("be.empty").and("not.be.visible");
+        cy.get("#terms-checkbox").should("not.have.attr", "aria-invalid");
+
+        cy.get("#checkout-btn").click();
+        cy.wait("@createSession").its("request.body.country").should("eq", "US");
+      });
+    });
+
+    it("flags only the terms when the country is already known", () => {
+      cy.visitWith("/store/cart.html", { cart: [{ ...TEE, quantity: 1 }], locale: "en-US" });
+      cy.get("#shipping-country-text").should("have.text", "Shipping to United States");
+      cy.get("#checkout-btn").click();
+      cy.get("[data-testid='terms-error']").should("have.text", TERMS_MESSAGE);
+      cy.get("#terms-checkbox").should("have.focus");
+      cy.get("[data-testid='country-error']").should("be.empty");
+      cy.get("@createSession.all").should("have.length", 0);
     });
 
     it("links the terms checkbox to the Terms & Conditions and Privacy Policy", () => {
