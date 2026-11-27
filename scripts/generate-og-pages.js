@@ -20,7 +20,9 @@ const ROOT = path.resolve(__dirname, "..");
 const PRODUCTS_PATH = path.join(ROOT, "store", "data", "products.json");
 const BASE_URL = "https://www.kickedoutofthesky.com";
 
-const products = JSON.parse(fs.readFileSync(PRODUCTS_PATH, "utf8"));
+const { productList } = require("./lib/catalog-build");
+
+const products = productList(JSON.parse(fs.readFileSync(PRODUCTS_PATH, "utf8")));
 
 function escapeHtml(str) {
   return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

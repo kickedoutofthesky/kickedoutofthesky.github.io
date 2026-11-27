@@ -25,7 +25,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
-    const products = await response.json();
+    const data = await response.json();
+    // products.json is { _generated, products: [...] } (older copies were a bare array)
+    const products = Array.isArray(data) ? data : data.products;
 
     // Render products grid
     grid.innerHTML = ""; // Clear any placeholder content

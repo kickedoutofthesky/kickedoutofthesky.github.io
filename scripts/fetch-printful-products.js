@@ -1,312 +1,184 @@
 #!/usr/bin/env node
+/**
+ * npm run build-catalog
+ *
+ * Builds the merch catalog from Printful (read-only) + store/data/merch.config.json:
+ *   - store/data/printful-snapshot.json  what Printful returned (lets tests rebuild offline)
+ *   - store/data/products.json           the website's catalog
+ *   - <api repo>/api/data/catalog.json   the store API's catalog, keyed by sync variant ID
+ *   - store/p/* share pages               via scripts/generate-og-pages.js
+ *
+ * Flags:
+ *   --offline          use the saved printful-snapshot.json instead of calling Printful
+ *   --api-repo <path>  API repo to write api/data/catalog.json into (or set API_REPO_PATH)
+ *   --no-api           skip catalog.json
+ *
+ * Printful is only ever read: every request is a GET.
+ */
 
 require("dotenv").config();
 const fs = require("fs");
 const path = require("path");
 const https = require("https");
+const { execFileSync } = require("child_process");
+const { buildOutputs, catalogJson, getImageIndex, buildLocalMockupMap } = require("./lib/catalog-build");
 
-const PRINTFUL_API_KEY = process.env.PRINTFUL_API_KEY;
-// const STORE_ID = process.env.PRINTFUL_STORE_ID; // Currently unused
-
-if (!PRINTFUL_API_KEY && require.main === module) {
-  console.error("❌ Error: PRINTFUL_API_KEY not found in .env file");
-  process.exit(1);
-}
-
+const ROOT = path.join(__dirname, "..");
+const DATA_DIR = path.join(ROOT, "store", "data");
+const IMAGES_DIR = path.join(ROOT, "store", "assets", "images");
+const CONFIG_PATH = path.join(DATA_DIR, "merch.config.json");
+const SNAPSHOT_PATH = path.join(DATA_DIR, "printful-snapshot.json");
+const PRODUCTS_PATH = path.join(DATA_DIR, "products.json");
+const PRODUCT_JS_PATH = path.join(ROOT, "store", "js", "product.js");
 const API_BASE = "https://api.printful.com";
-const IMAGES_DIR = path.join(__dirname, "../store/assets/images");
 
-// Scan local mockup images directory and build a lookup map
-// Naming convention: "{Product Title with / removed} - {Front|Sleeve|Back} - {Color}.jpg"
-function buildLocalMockupMap() {
-  const mockupMap = {};
-  if (!fs.existsSync(IMAGES_DIR)) return mockupMap;
-
-  const files = fs.readdirSync(IMAGES_DIR);
-  for (const file of files) {
-    // Parse: "Product Name - Placement - Color.jpg"
-    const match = file.match(/^(.+?) - (Front|Sleeve|Back) - (.+)\.jpg$/i);
-    if (!match) continue;
-    const [, productName, placement, color] = match;
-    const key = `${productName}|${color}`;
-    if (!mockupMap[key]) mockupMap[key] = [];
-    // Front always comes first, Sleeve/Back are secondary (in that order)
-    const entry = { placement: placement.toLowerCase(), path: `assets/images/${file}` };
-    if (placement.toLowerCase() === "front") {
-      mockupMap[key].unshift(entry);
-    } else {
-      mockupMap[key].push(entry);
-    }
+function parseArgs(argv) {
+  const args = { offline: false, apiRepo: process.env.API_REPO_PATH || null, api: true };
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === "--offline") args.offline = true;
+    else if (argv[i] === "--no-api") args.api = false;
+    else if (argv[i] === "--api-repo") args.apiRepo = argv[++i];
+    else if (argv[i].startsWith("--api-repo=")) args.apiRepo = argv[i].slice("--api-repo=".length);
+    else throw new Error(`Unknown option ${argv[i]}`);
   }
-  return mockupMap;
+  return args;
 }
 
-// Helper to determine image index based on product type
-function getImageIndex(productTitle) {
-  if (productTitle.includes("Long Sleeve")) {
-    // The Star + Typewriter Sleeve has product images at index 3
-    if (productTitle.includes("Star")) return 3;
-    // Other long sleeves use index 2
-    return 2;
-  }
-  if (productTitle.includes("Hoodie")) return 2;
-  if (productTitle.includes("Hat") || productTitle.includes("Cap")) return 1;
-  if (productTitle.includes("Sticker")) return 1;
-  if (productTitle.includes("Tee")) return 2; // Regular tees
-  return 0; // Default fallback
-}
-
-// Helper to make API requests
-function makeRequest(endpoint) {
+// GET only: this script must never create, change or delete anything in Printful
+function printfulGet(endpoint, apiKey) {
   return new Promise((resolve, reject) => {
-    const options = {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${PRINTFUL_API_KEY}`,
-        "Content-Type": "application/json",
-        "User-Agent": "kickedoutofthesky-store",
+    const request = https.request(
+      `${API_BASE}${endpoint}`,
+      {
+        method: "GET",
+        headers: { Authorization: `Bearer ${apiKey}`, "User-Agent": "kickedoutofthesky-build-catalog" },
       },
-    };
-
-    const url = `${API_BASE}${endpoint}`;
-    https
-      .get(url, options, res => {
+      res => {
         let data = "";
-
-        res.on("data", chunk => {
-          data += chunk;
-        });
-
+        res.on("data", chunk => (data += chunk));
         res.on("end", () => {
+          if (res.statusCode !== 200) return reject(new Error(`Printful GET ${endpoint}: HTTP ${res.statusCode}`));
           try {
-            const parsed = JSON.parse(data);
-            resolve(parsed);
+            resolve(JSON.parse(data));
           } catch (e) {
-            reject(new Error(`Failed to parse response: ${e.message}`));
+            reject(new Error(`Printful GET ${endpoint}: bad JSON (${e.message})`));
           }
         });
-      })
-      .on("error", reject);
+      }
+    );
+    request.on("error", reject);
+    request.end();
   });
 }
 
-// Fetch and transform products
-async function fetchProducts() {
-  try {
-    console.log("📦 Fetching available stores...");
-
-    // First, get available stores
-    const storesResponse = await makeRequest(`/stores`);
-
-    if (!storesResponse.result || storesResponse.result.length === 0) {
-      throw new Error("No stores found. Check your API key.");
-    }
-
-    const storeId = storesResponse.result[0].id;
-    const storeType = storesResponse.result[0].type;
-    console.log(`✅ Using store ID: ${storeId} (Type: ${storeType})\n`);
-
-    console.log("📦 Fetching products...");
-    // Use /store/products endpoint with limit to get all products
-    const listResponse = await makeRequest(`/store/products?limit=100`);
-
-    console.log(`📋 API Response summary: Found ${listResponse.result ? listResponse.result.length : 0} products`);
-
-    if (!listResponse.result || !Array.isArray(listResponse.result)) {
-      throw new Error(`Invalid API response: result is not an array. Got: ${typeof listResponse.result}`);
-    }
-
-    // Build local mockup lookup
-    const mockupMap = buildLocalMockupMap();
-    console.log(`🖼️  Found ${Object.keys(mockupMap).length} local mockup entries\n`);
-
-    // Fetch variants for each product
-    const products = [];
-    for (const product of listResponse.result) {
-      console.log(`  📍 Fetching variants for: ${product.name} (ID: ${product.id})`);
-
-      try {
-        const variantsResponse = await makeRequest(`/store/products/${product.id}`);
-
-        if (!variantsResponse.result || !variantsResponse.result.sync_variants) {
-          console.warn(`    ⚠️  No sync_variants found for ${product.name}`);
-          continue;
-        }
-
-        const variants = variantsResponse.result.sync_variants || [];
-        console.log(`    📦 Found ${variants.length} variants`);
-
-        const variantsByColor = {};
-        let baseRetailPrice = null;
-        let variantPreviewImage = null;
-        const imageIndex = getImageIndex(product.name);
-
-        // Group variants by color, then by size parsing the name
-        // For Stickers, there are no colors, just sizes
-        // For Trucker Caps, there is only one color (Black & White), and One Size
-        const isSticker = product.name.includes("Sticker");
-        const isTruckerCap = product.name.includes("Trucker Cap");
-        const KNOWN_SIZES = /^(XS|S|M|L|XL|2XL|3XL|4XL|5XL|One Size)$/;
-
-        variants.forEach(variant => {
-          // Parse name like "Unisex Tee w/ Text / Black Heather / XS"
-          // Some single-color products only have 2 parts: "Product / Size"
-          const parts = variant.name.split(" / ");
-
-          let color, size;
-          if (isSticker) {
-            color = "Satin"; // Default color for stickers
-            size = parts[1] || "One Size";
-            // Normalize sticker sizes: "2″×2″" -> "2x2", "3″×3″" -> "3x3"
-            size = size.replace(/″×″/g, "x").replace(/″/g, "").replace(/×/g, "x");
-          } else if (isTruckerCap) {
-            color = "Black & White"; // Trucker Cap is always Black & White
-            size = parts[1] || "One Size";
-          } else if (parts.length === 2 && KNOWN_SIZES.test(parts[1])) {
-            // Single-color product: "Product Name / Size"
-            color = "Black";
-            size = parts[1];
-          } else {
-            // Multi-color product: "Product Name / Color / Size"
-            color = parts[1] || "Default";
-            size = parts[2] || "One Size";
-          }
-
-          if (!variantsByColor[color]) {
-            variantsByColor[color] = {
-              image: null,
-              sizes: {},
-            };
-          }
-
-          variantsByColor[color].sizes[size] = {
-            variant_id: variant.id,
-            price_cents: variant.retail_price ? Math.round(parseFloat(variant.retail_price) * 100) : null,
-          };
-
-          // Capture first variant's retail price for display
-          if (!baseRetailPrice && variant.retail_price) {
-            baseRetailPrice = variant.retail_price;
-          }
-
-          // Log all available images for this variant
-          if (variant.files && variant.files.length > 0) {
-            console.log(`      📸 ${variant.name}:`);
-            variant.files.forEach((file, idx) => {
-              console.log(`         [${idx}] ${file.preview_url}`);
-            });
-          }
-
-          // Capture Printful image for this color at the correct index
-          if (!variantsByColor[color].image && variant.files && variant.files.length > imageIndex) {
-            variantsByColor[color].image = variant.files[imageIndex].preview_url;
-          }
-
-          // Capture first variant's preview image if available
-          if (!variantPreviewImage && variant.files && variant.files.length > imageIndex) {
-            variantPreviewImage = variant.files[imageIndex].preview_url;
-          }
-        });
-
-        // Map local mockup images to each color variant
-        // Product title in filenames has "/" removed
-        const mockupTitle = product.name.replace(/\//g, "");
-        for (const [color, colorData] of Object.entries(variantsByColor)) {
-          const key = `${mockupTitle}|${color.replace(/\//g, "")}`;
-          const localMockups = mockupMap[key];
-          if (localMockups && localMockups.length > 0) {
-            // Use local front mockup as the main image, keep Printful as fallback
-            colorData.mockups = localMockups.map(m => m.path);
-            const frontMockup = localMockups.find(m => m.placement === "front");
-            if (frontMockup) {
-              colorData.image = frontMockup.path;
-            }
-            console.log(`    🖼️  ${color}: ${localMockups.length} local mockup(s)`);
-          }
-        }
-
-        const displayPrice = baseRetailPrice ? `$${parseFloat(baseRetailPrice).toFixed(2)}` : "Contact for Price";
-
-        // For main product image, prefer the first color's local mockup
-        const firstColor = Object.keys(variantsByColor)[0];
-        const firstColorData = variantsByColor[firstColor];
-        let mainImage;
-        if (firstColorData?.mockups?.length > 0) {
-          mainImage = firstColorData.mockups[0];
-        } else if (isTruckerCap) {
-          mainImage = variantPreviewImage || product.thumbnail_url || "/store/assets/images/placeholder.png";
-        } else {
-          mainImage = product.thumbnail_url || variantPreviewImage || "/store/assets/images/placeholder.png";
-        }
-
-        const productData = {
-          product_key: `product_${product.id}`,
-          title: product.name,
-          image: mainImage,
-          display_price: displayPrice,
-          variants: variantsByColor,
-        };
-
-        products.push(productData);
-        console.log(`    ✅ Added ${Object.keys(variantsByColor).length} color(s)`);
-      } catch (error) {
-        console.error(`    ❌ Error fetching variants for ${product.name}:`, error.message);
-      }
-    }
-
-    console.log(`\n✅ Found ${products.length} products with variants`);
-
-    // Sort products: Tees, Long Sleeve, Hoodie, Sweatshirt (each: Color, Cover, other, Vintage), Hats, Stickers
-    products.sort((a, b) => {
-      const getCategory = title => {
-        if (title.includes("Hat") || title.includes("Cap")) return 50;
-        if (title.includes("Sticker")) return 60;
-
-        // Apply consistent sorting: Color, Cover, Other, Vintage for each type
-        if (title.includes("Long Sleeve")) {
-          if (title.includes("Color")) return 21;
-          if (title.includes("Cover")) return 22;
-          if (title.includes("Vintage")) return 24;
-          return 23;
-        }
-        if (title.includes("Hoodie")) {
-          if (title.includes("Color")) return 31;
-          if (title.includes("Cover")) return 32;
-          if (title.includes("Vintage")) return 34;
-          return 33;
-        }
-        if (title.includes("Crewneck") || title.includes("Sweatshirt")) {
-          if (title.includes("Color")) return 41;
-          if (title.includes("Cover")) return 42;
-          if (title.includes("Vintage")) return 44;
-          return 43;
-        }
-        if (title.includes("Tee")) {
-          if (title.includes("Color")) return 11;
-          if (title.includes("Cover")) return 12;
-          if (title.includes("Vintage")) return 14;
-          return 13;
-        }
-        return 70;
-      };
-      return getCategory(a.title) - getCategory(b.title);
-    });
-
-    // Write to products.json
-    const outputPath = path.join(__dirname, "../store/data/products.json");
-    fs.writeFileSync(outputPath, JSON.stringify(products, null, 2));
-    console.log(`💾 Saved to ${outputPath}`);
-
-    return products;
-  } catch (error) {
-    console.error("❌ Error fetching products:", error.message);
-    process.exit(1);
+/** Read the store's products from Printful, keeping only the fields the build uses. */
+async function fetchSnapshot(apiKey) {
+  const list = await printfulGet("/store/products?limit=100", apiKey);
+  if (!Array.isArray(list.result)) throw new Error("Printful /store/products returned no product list");
+  if (list.paging && list.paging.total > list.result.length) {
+    throw new Error(`Printful has ${list.paging.total} products but returned ${list.result.length}; add paging`);
   }
+  const products = [];
+  for (const item of list.result) {
+    const detail = await printfulGet(`/store/products/${item.id}`, apiKey);
+    const variants = (detail.result && detail.result.sync_variants) || [];
+    products.push({
+      id: item.id,
+      name: item.name,
+      thumbnail_url: item.thumbnail_url || null,
+      sync_variants: variants.map(v => ({
+        id: v.id,
+        variant_id: v.variant_id,
+        name: v.name,
+        color: v.color || "",
+        size: v.size || "",
+        retail_price: v.retail_price || null,
+        files: (v.files || []).map(f => f.preview_url),
+      })),
+    });
+    console.log(`  📦 ${item.name} (${variants.length} variants)`);
+  }
+  return { products };
 }
 
-// Run only when executed directly (not when imported for testing)
+/** Size-guide tables the product page has (the keys of GARMENT_SIZE_GUIDES in store/js/product.js). */
+function readSizeGuideNames() {
+  const src = fs.readFileSync(PRODUCT_JS_PATH, "utf8");
+  const block = src.slice(src.indexOf("const GARMENT_SIZE_GUIDES = {"));
+  const end = block.indexOf("\n};");
+  return [...block.slice(0, end).matchAll(/^ {2}"([^"]+)": \{/gm)].map(m => m[1]);
+}
+
+function readMockupFiles() {
+  return fs.existsSync(IMAGES_DIR) ? fs.readdirSync(IMAGES_DIR) : [];
+}
+
+function buildFromDisk(snapshot) {
+  const config = JSON.parse(fs.readFileSync(CONFIG_PATH, "utf8"));
+  return buildOutputs(snapshot, config, {
+    mockupFiles: readMockupFiles(),
+    sizeGuides: readSizeGuideNames(),
+    imageExists: img => fs.existsSync(path.join(ROOT, "store", img)),
+  });
+}
+
+// Same formatting lint-staged/prettier gives JSON files (objects stay expanded, short arrays on one line,
+// non-ASCII as \u escapes like the existing files), so a rebuild doesn't reformat anything
+async function formatJson(value) {
+  // Loaded here, not at the top: Jest 26 can't load prettier 3, and the tests never format
+  const prettier = require("prettier");
+  const options = (await prettier.resolveConfig(PRODUCTS_PATH)) || {};
+  const json = JSON.stringify(value, null, 2).replace(
+    /[\u007f-\uffff]/g,
+    c => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`
+  );
+  return prettier.format(json, { ...options, parser: "json" });
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+
+  let snapshot;
+  if (args.offline) {
+    snapshot = JSON.parse(fs.readFileSync(SNAPSHOT_PATH, "utf8"));
+    console.log(`📄 Using saved Printful snapshot (${snapshot.products.length} products)`);
+  } else {
+    const apiKey = process.env.PRINTFUL_API_KEY;
+    if (!apiKey) throw new Error("PRINTFUL_API_KEY not found in .env (or use --offline)");
+    console.log("📦 Reading products from Printful (read-only)...");
+    snapshot = await fetchSnapshot(apiKey);
+  }
+
+  // Throws with a list of anything Printful has that merch.config.json doesn't name
+  const { products, catalog } = buildFromDisk(snapshot);
+
+  let catalogPath = null;
+  if (args.api) {
+    if (!args.apiRepo) throw new Error("Pass --api-repo <path> or set API_REPO_PATH (or use --no-api)");
+    catalogPath = path.join(path.resolve(args.apiRepo), "api", "data", "catalog.json");
+    if (!fs.existsSync(path.dirname(catalogPath))) throw new Error(`No api/data folder in ${args.apiRepo}`);
+  }
+
+  if (!args.offline) fs.writeFileSync(SNAPSHOT_PATH, await formatJson(snapshot));
+  fs.writeFileSync(PRODUCTS_PATH, await formatJson(products));
+  console.log(`💾 ${path.relative(ROOT, PRODUCTS_PATH)}: ${products.products.length} products`);
+  if (catalogPath) {
+    fs.writeFileSync(catalogPath, catalogJson(catalog));
+    console.log(`💾 ${catalogPath}: ${Object.keys(catalog).length - 1} variants`);
+  }
+
+  execFileSync(process.execPath, [path.join(__dirname, "generate-og-pages.js")], { stdio: "inherit" });
+  execFileSync(path.join(ROOT, "node_modules", ".bin", "prettier"), ["--write", "store/p/**/*.html"], {
+    cwd: ROOT,
+    stdio: "ignore",
+  });
+}
+
 if (require.main === module) {
-  fetchProducts();
+  main().catch(error => {
+    console.error(`\n❌ build-catalog failed:\n${error.message}`);
+    process.exit(1);
+  });
 }
 
-module.exports = { getImageIndex, buildLocalMockupMap };
+module.exports = { getImageIndex, buildLocalMockupMap, readSizeGuideNames, buildFromDisk, parseArgs, fetchSnapshot };

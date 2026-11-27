@@ -37,7 +37,9 @@ async function loadProducts() {
   try {
     const response = await fetch("./data/products.json");
     if (!response.ok) throw new Error("Failed to load products");
-    products = await response.json();
+    const data = await response.json();
+    // products.json is { _generated, products: [...] } (older copies were a bare array)
+    products = Array.isArray(data) ? data : data.products;
   } catch (error) {
     console.error("Error loading products:", error);
   }

@@ -295,6 +295,7 @@
                 <select
                   id="shipping-country"
                   aria-label="Select shipping country"
+                  aria-describedby="country-error"
                   data-testid="shipping-country-select"
                   style="
                     width: 100%;
@@ -308,6 +309,7 @@
                 >
                   <option value="">Select destination...</option>
                 </select>
+                <p id="country-error" class="field-error" data-testid="country-error" aria-live="polite"></p>
               </div>
             </div>
 
@@ -321,6 +323,7 @@
                   type="checkbox"
                   id="terms-checkbox"
                   data-testid="terms-checkbox"
+                  aria-describedby="terms-error"
                   style="
                     accent-color: var(--accent);
                     width: 16px;
@@ -346,6 +349,7 @@
                   Privacy Policy
                 </a>
               </label>
+              <p id="terms-error" class="field-error" data-testid="terms-error" aria-live="polite"></p>
             </div>
 
             <!-- Checkout Button -->
@@ -353,15 +357,9 @@
               id="checkout-btn"
               class="btn btn-warning w-100"
               style="margin-top: 20px; font-weight: bold; padding: 15px; cursor: pointer"
-              aria-describedby="checkout-hint-text"
-              disabled
             >
               Proceed to Checkout
             </button>
-            <div id="checkout-hint-text" class="form-text" style="display: none; margin-top: 12px; color: #999">
-              <span id="country-hint" style="display: none">Choose a shipping country to continue.</span>
-              <span id="terms-hint" style="display: none">Tick the box above to continue.</span>
-            </div>
 
             <!-- Continue Shopping Link -->
             <a
@@ -403,7 +401,7 @@
     <script src="../js/navbar-loader.js?v=20261026130000"></script>
     <script src="js/cart.js"></script>
     <script src="js/cart-notification.js"></script>
-    <script type="module" src="js/cart-display.js?v=20261025151500"></script>
+    <script type="module" src="js/cart-display.js?v=20261127224500"></script>
     <script src="../js/analytics.js"></script>
     <script src="../js/cookie-consent.js"></script>
     <script src="../js/click-ids.js"></script>

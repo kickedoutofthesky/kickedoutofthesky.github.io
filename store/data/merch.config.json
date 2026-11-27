@@ -1,0 +1,423 @@
+{
+  "_readme": "Merch catalog source of truth. Edit this, then run npm run build-catalog. Keys are Printful sync product IDs; every Printful product must be in products or ignored.",
+  "garments": {
+    "tee": {
+      "name": "Unisex T-shirt",
+      "material": "100% combed and ring-spun cotton",
+      "weight": "6 oz/yd² (203 g/m²)",
+      "fit": "Unisex",
+      "features": ["Side-seamed construction", "Tear away tag", "Preshrunk fabric", "Comfortable classic fit"],
+      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
+    },
+    "long-sleeve": {
+      "name": "Unisex Long Sleeve T-shirt",
+      "material": "100% combed and ring-spun cotton",
+      "weight": "6 oz/yd² (203 g/m²)",
+      "fit": "Unisex",
+      "features": [
+        "Side-seamed construction",
+        "Tear away tag",
+        "Preshrunk fabric",
+        "Comfortable classic fit with full-length sleeves"
+      ],
+      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
+    },
+    "hoodie": {
+      "name": "Unisex Hoodie",
+      "material": "80% combed and ring-spun cotton, 20% polyester",
+      "weight": "9 oz/yd² (305 g/m²)",
+      "fit": "Unisex",
+      "features": [
+        "Double-lined drawcord hood",
+        "Front pouch pocket",
+        "Tear away tag",
+        "Preshrunk fabric",
+        "Comfortable warmth and style"
+      ],
+      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
+    },
+    "sweatshirt": {
+      "name": "Unisex Crewneck Sweatshirt",
+      "material": "80% combed and ring-spun cotton, 20% polyester",
+      "weight": "9 oz/yd² (305 g/m²)",
+      "fit": "Unisex",
+      "features": ["Crew neckline", "Tear away tag", "Preshrunk fabric", "Classic comfortable fit"],
+      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
+    },
+    "snapback": {
+      "name": "Snapback Cap",
+      "material": "100% cotton twill",
+      "fit": "One size fits most",
+      "features": ["Structured 6-panel cap", "Adjustable snapback closure", "Curved bill", "Embroidered design"],
+      "care": "Spot clean or hand wash. Air dry."
+    },
+    "trucker": {
+      "name": "Trucker Cap",
+      "material": "100% cotton twill front, mesh back panels",
+      "fit": "One size fits most",
+      "features": [
+        "6-panel trucker style",
+        "Mesh back for breathability",
+        "Adjustable snapback closure",
+        "Curved bill",
+        "Embroidered design"
+      ],
+      "care": "Spot clean or hand wash. Air dry."
+    },
+    "sticker": {
+      "name": "Die-cut Vinyl Sticker",
+      "material": "Weather-resistant vinyl",
+      "features": [
+        "Die-cut shape",
+        "Weather-resistant and durable",
+        "UV-resistant inks",
+        "Dishwasher safe",
+        "Works on laptops, water bottles, cars, etc."
+      ],
+      "care": "Clean surface before applying. Apply firmly. Do not use abrasive cleaners."
+    }
+  },
+  "colour_names": {
+    "Black/ White": "Black / White",
+    "Black/ Silver": "Black / Silver"
+  },
+  "products": {
+    "421115394": {
+      "display_name": "Star + Text Sticker",
+      "garment": "Sticker",
+      "garment_details": "sticker",
+      "category": "stickers",
+      "sort": 260,
+      "hidden": false,
+      "size_guide": null,
+      "shipping_category": "stickers"
+    },
+    "421115395": {
+      "display_name": "Text Sticker",
+      "garment": "Sticker",
+      "garment_details": "sticker",
+      "category": "stickers",
+      "sort": 250,
+      "hidden": false,
+      "size_guide": null,
+      "shipping_category": "stickers"
+    },
+    "421115396": {
+      "display_name": "Text Trucker Cap",
+      "garment": "Trucker Cap",
+      "garment_details": "trucker",
+      "category": "hats",
+      "sort": 240,
+      "hidden": false,
+      "size_guide": null,
+      "shipping_category": "hats"
+    },
+    "421115397": {
+      "display_name": "Star Logo Trucker Cap",
+      "garment": "Trucker Cap",
+      "garment_details": "trucker",
+      "category": "hats",
+      "sort": 230,
+      "hidden": false,
+      "size_guide": null,
+      "shipping_category": "hats"
+    },
+    "421115401": {
+      "display_name": "Text Snapback",
+      "garment": "Snapback",
+      "garment_details": "snapback",
+      "category": "hats",
+      "sort": 220,
+      "hidden": false,
+      "size_guide": null,
+      "shipping_category": "hats"
+    },
+    "424963286": {
+      "display_name": "Star Logo Snapback",
+      "garment": "Snapback",
+      "garment_details": "snapback",
+      "category": "hats",
+      "sort": 210,
+      "hidden": false,
+      "size_guide": null,
+      "shipping_category": "hats"
+    },
+    "430243166": {
+      "display_name": "Color Block Tee",
+      "title": "Unisex Tee w/ Color Block Graphic",
+      "product_key": "product_425342399",
+      "garment": "Tee",
+      "garment_details": "tee",
+      "category": "tees",
+      "sort": 90,
+      "hidden": false,
+      "size_guide": "Unisex T-shirt",
+      "shipping_category": "apparel"
+    },
+    "492418442": {
+      "display_name": "Happiness Is Overrated Tee",
+      "title": "Unisex Tee w/ Happiness Is Overrated Cover",
+      "garment": "Tee",
+      "garment_details": "tee",
+      "category": "tees",
+      "sort": 10,
+      "hidden": false,
+      "size_guide": "Unisex T-shirt",
+      "shipping_category": "apparel"
+    },
+    "492419174": {
+      "display_name": "Happiness Is Overrated Long Sleeve",
+      "title": "Unisex Long Sleeve Tee w/ Happiness Is Overrated Cover",
+      "garment": "Long Sleeve",
+      "garment_details": "long-sleeve",
+      "category": "long-sleeve",
+      "sort": 20,
+      "hidden": false,
+      "size_guide": "Unisex Long Sleeve T-shirt",
+      "shipping_category": "apparel"
+    },
+    "492420288": {
+      "display_name": "Happiness Is Overrated Hoodie",
+      "title": "Unisex Hoodie w/ Happiness Is Overrated Cover",
+      "garment": "Hoodie",
+      "garment_details": "hoodie",
+      "category": "hoodies",
+      "sort": 30,
+      "hidden": false,
+      "size_guide": "Unisex Hoodie",
+      "shipping_category": "apparel"
+    },
+    "492420816": {
+      "display_name": "Happiness Is Overrated Crewneck",
+      "title": "Unisex Crewneck Sweatshirt w/ Happiness Is Overrated Cover",
+      "garment": "Crewneck",
+      "garment_details": "sweatshirt",
+      "category": "sweatshirts",
+      "sort": 40,
+      "hidden": false,
+      "size_guide": "Unisex Crewneck Sweatshirt",
+      "shipping_category": "apparel"
+    },
+    "492421371": {
+      "display_name": "Color Block Long Sleeve",
+      "title": "Unisex Long Sleeve Tee w/ Color Block Graphic",
+      "product_key": "product_425119947",
+      "garment": "Long Sleeve",
+      "garment_details": "long-sleeve",
+      "category": "long-sleeve",
+      "sort": 120,
+      "hidden": false,
+      "size_guide": "Unisex Long Sleeve T-shirt",
+      "shipping_category": "apparel"
+    },
+    "492422090": {
+      "display_name": "Color Block Crewneck",
+      "title": "Unisex Crewneck Sweatshirt w/ Color Block Graphic",
+      "product_key": "product_425107540",
+      "garment": "Crewneck",
+      "garment_details": "sweatshirt",
+      "category": "sweatshirts",
+      "sort": 180,
+      "hidden": false,
+      "size_guide": "Unisex Crewneck Sweatshirt",
+      "shipping_category": "apparel"
+    },
+    "492422339": {
+      "display_name": "Color Block Hoodie",
+      "title": "Unisex Hoodie w/ Color Block Graphic",
+      "product_key": "product_425256681",
+      "garment": "Hoodie",
+      "garment_details": "hoodie",
+      "category": "hoodies",
+      "sort": 150,
+      "hidden": false,
+      "size_guide": "Unisex Hoodie",
+      "shipping_category": "apparel"
+    },
+    "492422763": {
+      "display_name": "Star Logo Crewneck",
+      "title": "Unisex Crewneck Sweatshirt w/ Star Logo",
+      "product_key": "product_425107671",
+      "garment": "Crewneck",
+      "garment_details": "sweatshirt",
+      "category": "sweatshirts",
+      "sort": 200,
+      "hidden": false,
+      "size_guide": "Unisex Crewneck Sweatshirt",
+      "shipping_category": "apparel"
+    },
+    "492423179": {
+      "display_name": "Star Logo Hoodie",
+      "title": "Unisex Hoodie w/ Star Logo",
+      "product_key": "product_425256878",
+      "garment": "Hoodie",
+      "garment_details": "hoodie",
+      "category": "hoodies",
+      "sort": 160,
+      "hidden": false,
+      "size_guide": "Unisex Hoodie",
+      "shipping_category": "apparel"
+    },
+    "492423606": {
+      "display_name": "Star Logo Long Sleeve",
+      "title": "Unisex Long Sleeve Tee w/ Star Logo",
+      "product_key": "product_425120097",
+      "garment": "Long Sleeve",
+      "garment_details": "long-sleeve",
+      "category": "long-sleeve",
+      "sort": 140,
+      "hidden": false,
+      "size_guide": "Unisex Long Sleeve T-shirt",
+      "shipping_category": "apparel"
+    },
+    "492423853": {
+      "display_name": "Star Logo Tee",
+      "title": "Unisex Tee w/ Star Logo",
+      "product_key": "product_424594852",
+      "garment": "Tee",
+      "garment_details": "tee",
+      "category": "tees",
+      "sort": 100,
+      "hidden": false,
+      "size_guide": "Unisex T-shirt",
+      "shipping_category": "apparel"
+    },
+    "492424051": {
+      "display_name": "Text Crewneck",
+      "title": "Unisex Crewneck Sweatshirt w/ Text",
+      "product_key": "product_425107850",
+      "garment": "Crewneck",
+      "garment_details": "sweatshirt",
+      "category": "sweatshirts",
+      "sort": 190,
+      "hidden": false,
+      "size_guide": "Unisex Crewneck Sweatshirt",
+      "shipping_category": "apparel"
+    },
+    "492424346": {
+      "display_name": "Text Long Sleeve",
+      "title": "Unisex Long Sleeve Tee w/ Text",
+      "product_key": "product_425120143",
+      "garment": "Long Sleeve",
+      "garment_details": "long-sleeve",
+      "category": "long-sleeve",
+      "sort": 130,
+      "hidden": false,
+      "size_guide": "Unisex Long Sleeve T-shirt",
+      "shipping_category": "apparel"
+    },
+    "492424732": {
+      "display_name": "Text Hoodie",
+      "title": "Unisex Hoodie w/ Text",
+      "product_key": "product_425256483",
+      "garment": "Hoodie",
+      "garment_details": "hoodie",
+      "category": "hoodies",
+      "sort": 170,
+      "hidden": false,
+      "size_guide": "Unisex Hoodie",
+      "shipping_category": "apparel"
+    },
+    "492424964": {
+      "display_name": "Text Tee",
+      "title": "Unisex Tee w/ Text",
+      "product_key": "product_421296994",
+      "garment": "Tee",
+      "garment_details": "tee",
+      "category": "tees",
+      "sort": 110,
+      "hidden": false,
+      "size_guide": "Unisex T-shirt",
+      "shipping_category": "apparel"
+    },
+    "492435974": {
+      "display_name": "Singles Color Block Tee",
+      "title": "Unisex Tee w/ Singles Color Block",
+      "garment": "Tee",
+      "garment_details": "tee",
+      "category": "tees",
+      "sort": 50,
+      "hidden": false,
+      "size_guide": "Unisex T-shirt",
+      "shipping_category": "apparel"
+    },
+    "492436543": {
+      "display_name": "Singles Color Block Long Sleeve",
+      "title": "Unisex Long Sleeve Tee w/ Singles Color Block",
+      "garment": "Long Sleeve",
+      "garment_details": "long-sleeve",
+      "category": "long-sleeve",
+      "sort": 60,
+      "hidden": false,
+      "size_guide": "Unisex Long Sleeve T-shirt",
+      "shipping_category": "apparel"
+    },
+    "492436973": {
+      "display_name": "Singles Color Block Crewneck",
+      "title": "Unisex Crewneck Sweatshirt w/ Singles Color Block",
+      "garment": "Crewneck",
+      "garment_details": "sweatshirt",
+      "category": "sweatshirts",
+      "sort": 80,
+      "hidden": false,
+      "size_guide": "Unisex Crewneck Sweatshirt",
+      "shipping_category": "apparel"
+    },
+    "492437437": {
+      "display_name": "Singles Color Block Hoodie",
+      "title": "Unisex Hoodie w/ Singles Color Block",
+      "garment": "Hoodie",
+      "garment_details": "hoodie",
+      "category": "hoodies",
+      "sort": 70,
+      "hidden": false,
+      "size_guide": "Unisex Hoodie",
+      "shipping_category": "apparel"
+    }
+  },
+  "ignored": {
+    "421296994": "Unisex Tee w/ Text: original listing; the site sells its DTG replacement but keeps this product_key",
+    "421297487": "Unisex Tee w/ Typewriter Text: not sold on the site",
+    "424593898": "Unisex Tee w/ Levity Of Lies Cover: not sold on the site",
+    "424594115": "Unisex Tee w/ Kicked Out Of The Sky Cover: not sold on the site",
+    "424594333": "Unisex Tee w/ Wasting My Life Away Cover: not sold on the site",
+    "424594559": "Unisex Hoodie w/ Typewriter Text: not sold on the site",
+    "424594852": "Unisex Tee w/ Star Logo: original listing; the site sells its DTG replacement but keeps this product_key",
+    "424724921": "Unisex Tee w/ Wasting My Life Away Vintage: not sold on the site",
+    "424725213": "Unisex Tee w/ Kicked Out Of The Sky Vintage: not sold on the site",
+    "425106835": "Unisex Crewneck Sweatshirt w/ Wasting My Life Away Vintage: not sold on the site",
+    "425106967": "Unisex Crewneck Sweatshirt w/ Kicked Out Of The Sky Vintage: not sold on the site",
+    "425107110": "Unisex Crewneck Sweatshirt w/ Typewriter Text + Star: not sold on the site",
+    "425107172": "Unisex Crewneck Sweatshirt w/ Kicked Out Of The Sky Cover: not sold on the site",
+    "425107217": "Unisex Crewneck Sweatshirt w/ Levity Of Lies Cover: not sold on the site",
+    "425107299": "Unisex Crewneck Sweatshirt w/ Wasting My Life Away Cover: not sold on the site",
+    "425107540": "Unisex Crewneck Sweatshirt w/ Color Block Graphic: original listing; the site sells its DTG replacement but keeps this product_key",
+    "425107671": "Unisex Crewneck Sweatshirt w/ Star Logo: original listing; the site sells its DTG replacement but keeps this product_key",
+    "425107850": "Unisex Crewneck Sweatshirt w/ Text: original listing; the site sells its DTG replacement but keeps this product_key",
+    "425119703": "Unisex Crewneck Sweatshirt w/ Star + Typewriter Text Sleeve: not sold on the site",
+    "425119801": "Unisex Long Sleeve Tee w/ Levity Of Lies Cover: not sold on the site",
+    "425119898": "Unisex Long Sleeve Tee w/ Wasting My Life Away Cover: not sold on the site",
+    "425119947": "Unisex Long Sleeve Tee w/ Color Block Graphic: original listing; the site sells its DTG replacement but keeps this product_key",
+    "425120097": "Unisex Long Sleeve Tee w/ Star Logo: original listing; the site sells its DTG replacement but keeps this product_key",
+    "425120143": "Unisex Long Sleeve Tee w/ Text: original listing; the site sells its DTG replacement but keeps this product_key",
+    "425120301": "Unisex Long Sleeve Tee w/ Wasting My Life Away Vintage: not sold on the site",
+    "425120355": "Unisex Long Sleeve Tee w/ Typewriter Text: not sold on the site",
+    "425120401": "Unisex Long Sleeve Tee w/ Kicked Out Of The Sky Cover: not sold on the site",
+    "425122887": "Unisex Long Sleeve Tee w/ Star + Typewriter Text Sleeve: not sold on the site",
+    "425222391": "Unisex Long Sleeve Tee w/ Kicked Out Of The Sky Vintage: not sold on the site",
+    "425256483": "Unisex Hoodie w/ Text: original listing; the site sells its DTG replacement but keeps this product_key",
+    "425256565": "Unisex Hoodie w/ Wasting My Life Away Vintage: not sold on the site",
+    "425256610": "Unisex Hoodie w/ Kicked Out Of The Sky Vintage: not sold on the site",
+    "425256681": "Unisex Hoodie w/ Color Block Graphic: original listing; the site sells its DTG replacement but keeps this product_key",
+    "425256878": "Unisex Hoodie w/ Star Logo: original listing; the site sells its DTG replacement but keeps this product_key",
+    "425257076": "Unisex Hoodie w/ Star + Typewriter Text Sleeve: not sold on the site",
+    "425257147": "Unisex Hoodie w/ Kicked Out Of The Sky Cover: not sold on the site",
+    "425257206": "Unisex Hoodie w/ Levity Of Lies Cover: not sold on the site",
+    "425257259": "Unisex Hoodie w/ Wasting My Life Away Cover: not sold on the site",
+    "425342399": "Unisex Tee w/ Color Block Graphic: original listing; the site sells its DTG replacement but keeps this product_key",
+    "492425259": "Unisex Hoodie w/ Levity Of Lies Cover - DTG: not sold on the site",
+    "492425671": "Unisex Tee w/ Levity Of Lies Cover - DTG: not sold on the site",
+    "492426108": "Unisex Long Sleeve Tee w/ Levity Of Lies Cover - DTG: not sold on the site",
+    "492426735": "Unisex Crewneck Sweatshirt w/ Levity Of Lies Cover - DTG: not sold on the site"
+  }
+}

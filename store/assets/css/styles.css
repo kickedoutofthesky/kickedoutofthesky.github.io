@@ -882,6 +882,31 @@ textarea[aria-invalid="true"]:focus {
   outline-offset: 2px;
 }
 
+/* Cart: inline messages under the field that still needs attention (accent, not the red error style) */
+.field-error {
+  margin: 6px 0 0;
+  /* --accent-hover: #e10098 text on #1a1a1a is only ~3.9:1 at this size; #ff1fb6 is ~5:1 */
+  color: var(--accent-hover);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+}
+.field-error:empty {
+  display: none;
+}
+#shipping-country[aria-invalid="true"],
+#shipping-country[aria-invalid="true"]:focus {
+  border-color: var(--accent) !important;
+  background-color: #1a1a1a;
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+#terms-checkbox[aria-invalid="true"],
+#terms-checkbox[aria-invalid="true"]:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* Touch Target Sizing - Minimum 44x44px for mobile accessibility */
 @media (pointer: coarse) {
   button:not(.cart-qty-btn),

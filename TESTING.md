@@ -13,22 +13,23 @@ Every suite tests only code the live site uses, and none have skipped tests. Run
 Jest 26 with jsdom ([jest.config.js](jest.config.js), [jest.setup.js](jest.setup.js)). Tests import the
 real modules, or load the real script or HTML file. They don't test copies of the logic.
 
-| File                                                | Covers                                                                   |
-| --------------------------------------------------- | ------------------------------------------------------------------------ |
-| `store/js/__tests__/cart.test.js`                   | `cart.js`: add/merge/update/remove, localStorage persistence, validation |
-| `store/js/__tests__/cart-display.test.js`           | `cart-display.js` `getProductImage` (colour image and fallbacks)         |
-| `store/js/__tests__/cart-notification.test.js`      | `cart-notification.js`: ding sound, burst animation, badge               |
-| `store/js/__tests__/store.test.js`                  | `store.js`: product grid, filters, URL params                            |
-| `store/js/__tests__/product.test.js`                | `product.js`: `getPriceDisplay` / `getPriceRange`                        |
-| `store/js/__tests__/product-utilities.test.js`      | Product helpers used by `product.js` / `cart-display.js`                 |
-| `store/js/__tests__/product-images.test.js`         | `products.json` image paths exist on disk                                |
-| `store/js/__tests__/order-status-utilities.test.js` | Validation and formatting helpers used by `order-status.js`              |
-| `store/js/__tests__/fetch.test.js`                  | `scripts/fetch-printful-products.js` image indexing                      |
-| `store/js/__tests__/server-og-tags.test.js`         | Starts the real `server.js` and checks Open Graph tag injection          |
-| `js/__tests__/analytics.test.js`                    | `analytics.js` `loadGA()`: injects GA once and sets up `gtag`            |
-| `js/__tests__/cookie-consent.test.js`               | Consent banner behaviour and storage                                     |
-| `js/__tests__/meta-pixel.test.js`                   | Meta Pixel consent gating and queuing                                    |
-| `js/__tests__/releases.test.js`                     | Release page rendering, CTA switch, query forwarding                     |
+| File                                                | Covers                                                                                 |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `store/js/__tests__/cart.test.js`                   | `cart.js`: add/merge/update/remove, localStorage persistence, validation               |
+| `store/js/__tests__/cart-display.test.js`           | `cart-display.js` `getProductImage` (colour image and fallbacks)                       |
+| `store/js/__tests__/cart-notification.test.js`      | `cart-notification.js`: ding sound, burst animation, badge                             |
+| `store/js/__tests__/store.test.js`                  | `store.js`: product grid, filters, URL params                                          |
+| `store/js/__tests__/product.test.js`                | `product.js`: `getPriceDisplay` / `getPriceRange`                                      |
+| `store/js/__tests__/product-utilities.test.js`      | Product helpers used by `product.js` / `cart-display.js`                               |
+| `store/js/__tests__/product-images.test.js`         | `products.json` image paths exist on disk                                              |
+| `store/js/__tests__/order-status-utilities.test.js` | Validation and formatting helpers used by `order-status.js`                            |
+| `store/js/__tests__/fetch.test.js`                  | `scripts/fetch-printful-products.js` image indexing                                    |
+| `store/js/__tests__/build-catalog.test.js`          | `merch.config.json` schema, build failures, display names, outputs match a fresh build |
+| `store/js/__tests__/server-og-tags.test.js`         | Starts the real `server.js` and checks Open Graph tag injection                        |
+| `js/__tests__/analytics.test.js`                    | `analytics.js` `loadGA()`: injects GA once and sets up `gtag`                          |
+| `js/__tests__/cookie-consent.test.js`               | Consent banner behaviour and storage                                                   |
+| `js/__tests__/meta-pixel.test.js`                   | Meta Pixel consent gating and queuing                                                  |
+| `js/__tests__/releases.test.js`                     | Release page rendering, CTA switch, query forwarding                                   |
 
 The [pre-commit hook](.husky/pre-commit) runs the whole Jest suite.
 

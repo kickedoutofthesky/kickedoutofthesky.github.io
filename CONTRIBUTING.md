@@ -41,10 +41,10 @@ and then the full Jest suite. Commits are blocked if either fails.
 
 ## Product data
 
-- `npm run fetch-products` regenerates [store/data/products.json](store/data/products.json) from
-  Printful (needs `PRINTFUL_API_KEY` and `PRINTFUL_STORE_ID` in `.env`). Don't edit it by hand.
-- After products change, run `node scripts/generate-og-pages.js` (share pages in `store/p/`) and
-  `npm run generate:sitemap`.
+- Edit [store/data/merch.config.json](store/data/merch.config.json), then run `npm run build-catalog`
+  (see "Adding a product" in the README). It regenerates `store/data/products.json`, the API's
+  `api/data/catalog.json` and the `store/p/` share pages. Don't edit those by hand.
+- After products change, run `npm run generate:sitemap`.
 
 ## Release pages
 

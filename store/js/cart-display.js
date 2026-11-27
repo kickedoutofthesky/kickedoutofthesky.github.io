@@ -46,7 +46,9 @@ async function loadProducts() {
   try {
     const response = await fetch("./data/products.json");
     if (!response.ok) throw new Error("Failed to load products");
-    products = await response.json();
+    const data = await response.json();
+    // products.json is { _generated, products: [...] } (older copies were a bare array)
+    products = Array.isArray(data) ? data : data.products;
   } catch (error) {
     console.error("Error loading products:", error);
   }
@@ -100,28 +102,56 @@ function populateCountrySelect() {
   });
 }
 
-function updateCheckoutButtonState() {
-  const checkoutBtn = document.getElementById("checkout-btn");
+const FIELD_MESSAGES = {
+  country: { field: "shipping-country", message: "country-error", text: "Choose a shipping country" },
+  terms: { field: "terms-checkbox", message: "terms-error", text: "Please tick to agree to the terms" },
+};
+
+function setFieldProblem(name, hasProblem) {
+  const { field, message, text } = FIELD_MESSAGES[name];
+  const fieldEl = document.getElementById(field);
+  const messageEl = document.getElementById(message);
+  if (fieldEl) {
+    if (hasProblem) fieldEl.setAttribute("aria-invalid", "true");
+    else fieldEl.removeAttribute("aria-invalid");
+  }
+  if (messageEl) messageEl.textContent = hasProblem ? text : "";
+}
+
+// Problems are only shown after a checkout attempt; each clears as soon as its field is fixed
+function clearFixedFieldProblems() {
   const select = document.getElementById("shipping-country");
   const termsCheckbox = document.getElementById("terms-checkbox");
+  if (select && select.value !== "") setFieldProblem("country", false);
+  if (termsCheckbox && termsCheckbox.checked) setFieldProblem("terms", false);
+}
+
+function updateCheckoutButtonState() {
+  const checkoutBtn = document.getElementById("checkout-btn");
   if (!checkoutBtn) return;
 
-  const countrySelected = select && select.value !== "";
-  const termsAccepted = termsCheckbox && termsCheckbox.checked;
+  // Stays clickable when the country or terms are missing; clicking explains what's needed
+  checkoutBtn.disabled = shippingUnavailable || isCheckingOut;
+  clearFixedFieldProblems();
+}
 
-  // Disable if: no country, a country we can't ship to, no terms, or already checking out
-  checkoutBtn.disabled = !countrySelected || shippingUnavailable || !termsAccepted || isCheckingOut;
+/** Flags a missing country and/or unticked terms next to the fields. Returns true if anything is missing. */
+function showMissingCheckoutFields() {
+  const select = document.getElementById("shipping-country");
+  const termsCheckbox = document.getElementById("terms-checkbox");
+  const missingCountry = !select || select.value === "";
+  const missingTerms = !termsCheckbox || !termsCheckbox.checked;
+  setFieldProblem("country", missingCountry);
+  setFieldProblem("terms", missingTerms);
 
-  // Update hint text to show which issues are preventing checkout
-  const countryHint = document.getElementById("country-hint");
-  const termsHint = document.getElementById("terms-hint");
-  const hintText = document.getElementById("checkout-hint-text");
-
-  if (countryHint && termsHint && hintText) {
-    countryHint.style.display = !countrySelected ? "inline" : "none";
-    termsHint.style.display = !termsAccepted ? "inline" : "none";
-    hintText.style.display = !countrySelected || !termsAccepted ? "block" : "none";
+  const first = missingCountry ? select : missingTerms ? termsCheckbox : null;
+  if (first) {
+    if (missingCountry) hideCountryLine();
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    first.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    first.focus({ preventScroll: true });
   }
+  return Boolean(first);
 }
 
 // Resolve cart items to Printful sync variant IDs; items that can't be resolved are skipped
@@ -136,7 +166,7 @@ function getCartTrackingItems() {
       if (!variantId) return null;
       return {
         id: variantId,
-        name: product.title,
+        name: product.display_name || product.title,
         priceCents: cart.getPriceForVariant(product, item.color, item.size) || 0,
         quantity: item.quantity,
       };
@@ -505,11 +535,11 @@ function displayCart() {
 
     itemCard.innerHTML = `
       <div class="cart-item-image" style="background: #1a1a1a; border-radius: 4px; overflow: hidden;">
-        <img loading="lazy" src="${image}" alt="${product.title}" style="width: 100%; height: 100%; object-fit: cover; image-rendering: auto;${itemIsSticker ? " transform: scale(1.75);" : ""}">
+        <img loading="lazy" src="${image}" alt="${product.display_name || product.title}" style="width: 100%; height: 100%; object-fit: cover; image-rendering: auto;${itemIsSticker ? " transform: scale(1.75);" : ""}">
       </div>
       <div class="cart-item-details" style="text-align: left;">
         <h4 style="color: #fff; margin-bottom: 8px;" data-testid="item-name">${product.display_name || product.title}</h4>
-        <p style="color: #ccc; font-size: 0.9rem; margin: 4px 0;">Color: ${item.color}</p>
+        <p style="color: #ccc; font-size: 0.9rem; margin: 4px 0;">Color: ${product.variants[item.color]?.label || item.color}</p>
         <p style="color: #ccc; font-size: 0.9rem; margin: 4px 0;">Size: ${item.size}</p>
         <div class="cart-item-qty-row" style="display: flex; gap: 10px; align-items: center; margin-top: 15px;">
           <span style="color: var(--accent); font-weight: bold;" data-testid="item-price">${formatUSD(pricePerItem)}</span>
@@ -613,22 +643,12 @@ async function proceedToCheckout() {
     return;
   }
 
-  // Check if country is selected
   const countrySelect = document.getElementById("shipping-country");
-  if (!countrySelect || countrySelect.value === "") {
-    showCheckoutError("Please select a shipping country");
-    return;
-  }
+  const termsCheckbox = document.getElementById("terms-checkbox");
+  if (showMissingCheckoutFields()) return;
 
   if (shippingUnavailable) {
     showCheckoutError("We can't ship to this country. Please choose a different country.");
-    return;
-  }
-
-  // Check if terms are accepted
-  const termsCheckbox = document.getElementById("terms-checkbox");
-  if (!termsCheckbox || !termsCheckbox.checked) {
-    showCheckoutError("You must agree to the Terms & Conditions to place an order.");
     return;
   }
 

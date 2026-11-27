@@ -1,1335 +1,1342 @@
-[
-  {
-    "product_key": "product_492418442",
-    "title": "Unisex Tee w/ Happiness Is Overrated Cover",
-    "image": "assets/images/Unisex Tee w Happiness Is Overrated Cover - Front - Black.jpg",
-    "display_price": "$30.00",
-    "variants": {
-      "Black": {
-        "image": "assets/images/Unisex Tee w Happiness Is Overrated Cover - Front - Black.jpg",
-        "sizes": {
-          "XS": {
-            "variant_id": 5634400075,
-            "price_cents": 3000
+{
+  "_generated": "by npm run build-catalog \u2014 edit merch.config.json instead",
+  "products": [
+    {
+      "product_key": "product_492418442",
+      "title": "Unisex Tee w/ Happiness Is Overrated Cover",
+      "image": "assets/images/Unisex Tee w Happiness Is Overrated Cover - Front - Black.jpg",
+      "display_price": "$30.00",
+      "variants": {
+        "Black": {
+          "image": "assets/images/Unisex Tee w Happiness Is Overrated Cover - Front - Black.jpg",
+          "sizes": {
+            "XS": {
+              "variant_id": 5634400075,
+              "price_cents": 3000
+            },
+            "S": {
+              "variant_id": 5634400076,
+              "price_cents": 3000
+            },
+            "M": {
+              "variant_id": 5634400077,
+              "price_cents": 3000
+            },
+            "L": {
+              "variant_id": 5634400078,
+              "price_cents": 3000
+            },
+            "XL": {
+              "variant_id": 5634400079,
+              "price_cents": 3000
+            },
+            "2XL": {
+              "variant_id": 5634400080,
+              "price_cents": 3000
+            }
           },
-          "S": {
-            "variant_id": 5634400076,
-            "price_cents": 3000
-          },
-          "M": {
-            "variant_id": 5634400077,
-            "price_cents": 3000
-          },
-          "L": {
-            "variant_id": 5634400078,
-            "price_cents": 3000
-          },
-          "XL": {
-            "variant_id": 5634400079,
-            "price_cents": 3000
-          },
-          "2XL": {
-            "variant_id": 5634400080,
-            "price_cents": 3000
-          }
-        },
-        "mockups": ["assets/images/Unisex Tee w Happiness Is Overrated Cover - Front - Black.jpg"]
-      }
-    },
-    "garment": {
-      "name": "Unisex T-shirt",
-      "material": "100% combed and ring-spun cotton",
-      "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
-      "fit": "Unisex",
-      "features": ["Side-seamed construction", "Tear away tag", "Preshrunk fabric", "Comfortable classic fit"],
-      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    },
-    "display_name": "Happiness Is Overrated Tee"
-  },
-  {
-    "product_key": "product_492419174",
-    "title": "Unisex Long Sleeve Tee w/ Happiness Is Overrated Cover",
-    "image": "assets/images/Unisex Long Sleeve Tee w Happiness Is Overrated Cover - Front - Black.jpg",
-    "display_price": "$35.00",
-    "variants": {
-      "Black": {
-        "image": "assets/images/Unisex Long Sleeve Tee w Happiness Is Overrated Cover - Front - Black.jpg",
-        "sizes": {
-          "XS": {
-            "variant_id": 5634401824,
-            "price_cents": 3500
-          },
-          "S": {
-            "variant_id": 5634401825,
-            "price_cents": 3500
-          },
-          "M": {
-            "variant_id": 5634401826,
-            "price_cents": 3500
-          },
-          "L": {
-            "variant_id": 5634401829,
-            "price_cents": 3500
-          },
-          "XL": {
-            "variant_id": 5634401830,
-            "price_cents": 3500
-          },
-          "2XL": {
-            "variant_id": 5634401831,
-            "price_cents": 3500
-          }
-        },
-        "mockups": ["assets/images/Unisex Long Sleeve Tee w Happiness Is Overrated Cover - Front - Black.jpg"]
-      }
-    },
-    "garment": {
-      "name": "Unisex Long Sleeve T-shirt",
-      "material": "100% combed and ring-spun cotton",
-      "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
-      "fit": "Unisex",
-      "features": [
-        "Side-seamed construction",
-        "Tear away tag",
-        "Preshrunk fabric",
-        "Comfortable classic fit with full-length sleeves"
-      ],
-      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    },
-    "display_name": "Happiness Is Overrated Long Sleeve"
-  },
-  {
-    "product_key": "product_492420288",
-    "title": "Unisex Hoodie w/ Happiness Is Overrated Cover",
-    "image": "assets/images/Unisex Hoodie w Happiness Is Overrated Cover - Front - Black.jpg",
-    "display_price": "$50.00",
-    "variants": {
-      "Black": {
-        "image": "assets/images/Unisex Hoodie w Happiness Is Overrated Cover - Front - Black.jpg",
-        "sizes": {
-          "S": {
-            "variant_id": 5634405382,
-            "price_cents": 5000
-          },
-          "M": {
-            "variant_id": 5634405383,
-            "price_cents": 5000
-          },
-          "L": {
-            "variant_id": 5634405384,
-            "price_cents": 5000
-          },
-          "XL": {
-            "variant_id": 5634405385,
-            "price_cents": 5000
-          },
-          "2XL": {
-            "variant_id": 5634405386,
-            "price_cents": 5000
-          }
-        },
-        "mockups": ["assets/images/Unisex Hoodie w Happiness Is Overrated Cover - Front - Black.jpg"]
-      }
-    },
-    "garment": {
-      "name": "Unisex Hoodie",
-      "material": "80% combed and ring-spun cotton, 20% polyester",
-      "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
-      "fit": "Unisex",
-      "features": [
-        "Double-lined drawcord hood",
-        "Front pouch pocket",
-        "Tear away tag",
-        "Preshrunk fabric",
-        "Comfortable warmth and style"
-      ],
-      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    },
-    "display_name": "Happiness Is Overrated Hoodie"
-  },
-  {
-    "product_key": "product_492420816",
-    "title": "Unisex Crewneck Sweatshirt w/ Happiness Is Overrated Cover",
-    "image": "assets/images/Unisex Crewneck Sweatshirt w Happiness Is Overrated Cover - Front - Black.jpg",
-    "display_price": "$45.00",
-    "variants": {
-      "Black": {
-        "image": "assets/images/Unisex Crewneck Sweatshirt w Happiness Is Overrated Cover - Front - Black.jpg",
-        "sizes": {
-          "S": {
-            "variant_id": 5634406713,
-            "price_cents": 4500
-          },
-          "M": {
-            "variant_id": 5634406714,
-            "price_cents": 4500
-          },
-          "L": {
-            "variant_id": 5634406715,
-            "price_cents": 4500
-          },
-          "XL": {
-            "variant_id": 5634406716,
-            "price_cents": 4500
-          },
-          "2XL": {
-            "variant_id": 5634406717,
-            "price_cents": 4500
-          }
-        },
-        "mockups": ["assets/images/Unisex Crewneck Sweatshirt w Happiness Is Overrated Cover - Front - Black.jpg"]
-      }
-    },
-    "garment": {
-      "name": "Unisex Crewneck Sweatshirt",
-      "material": "80% combed and ring-spun cotton, 20% polyester",
-      "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
-      "fit": "Unisex",
-      "features": ["Crew neckline", "Tear away tag", "Preshrunk fabric", "Classic comfortable fit"],
-      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    },
-    "display_name": "Happiness Is Overrated Crewneck"
-  },
-  {
-    "product_key": "product_492435974",
-    "title": "Unisex Tee w/ Singles Color Block",
-    "image": "assets/images/Unisex Tee w Singles Color Block - Front - Black.jpg",
-    "display_price": "$30.00",
-    "variants": {
-      "Black": {
-        "image": "assets/images/Unisex Tee w Singles Color Block - Front - Black.jpg",
-        "sizes": {
-          "XS": {
-            "variant_id": 5634468018,
-            "price_cents": 3000
-          },
-          "S": {
-            "variant_id": 5634468019,
-            "price_cents": 3000
-          },
-          "M": {
-            "variant_id": 5634468020,
-            "price_cents": 3000
-          },
-          "L": {
-            "variant_id": 5634468021,
-            "price_cents": 3000
-          },
-          "XL": {
-            "variant_id": 5634468022,
-            "price_cents": 3000
-          },
-          "2XL": {
-            "variant_id": 5634468023,
-            "price_cents": 3000
-          }
-        },
-        "mockups": ["assets/images/Unisex Tee w Singles Color Block - Front - Black.jpg"]
-      }
-    },
-    "garment": {
-      "name": "Unisex T-shirt",
-      "material": "100% combed and ring-spun cotton",
-      "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
-      "fit": "Unisex",
-      "features": ["Side-seamed construction", "Tear away tag", "Preshrunk fabric", "Comfortable classic fit"],
-      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    },
-    "display_name": "Singles Color Block Tee"
-  },
-  {
-    "product_key": "product_492436543",
-    "title": "Unisex Long Sleeve Tee w/ Singles Color Block",
-    "image": "assets/images/Unisex Long Sleeve Tee w Singles Color Block - Front - Black.jpg",
-    "display_price": "$35.00",
-    "variants": {
-      "Black": {
-        "image": "assets/images/Unisex Long Sleeve Tee w Singles Color Block - Front - Black.jpg",
-        "sizes": {
-          "XS": {
-            "variant_id": 5634469672,
-            "price_cents": 3500
-          },
-          "S": {
-            "variant_id": 5634469673,
-            "price_cents": 3500
-          },
-          "M": {
-            "variant_id": 5634469674,
-            "price_cents": 3500
-          },
-          "L": {
-            "variant_id": 5634469675,
-            "price_cents": 3500
-          },
-          "XL": {
-            "variant_id": 5634469676,
-            "price_cents": 3500
-          },
-          "2XL": {
-            "variant_id": 5634469677,
-            "price_cents": 3500
-          }
-        },
-        "mockups": ["assets/images/Unisex Long Sleeve Tee w Singles Color Block - Front - Black.jpg"]
-      }
-    },
-    "garment": {
-      "name": "Unisex Long Sleeve T-shirt",
-      "material": "100% combed and ring-spun cotton",
-      "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
-      "fit": "Unisex",
-      "features": [
-        "Side-seamed construction",
-        "Tear away tag",
-        "Preshrunk fabric",
-        "Comfortable classic fit with full-length sleeves"
-      ],
-      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    },
-    "display_name": "Singles Color Block Long Sleeve"
-  },
-  {
-    "product_key": "product_492437437",
-    "title": "Unisex Hoodie w/ Singles Color Block",
-    "image": "assets/images/Unisex Hoodie w Singles Color Block - Front - Black.jpg",
-    "display_price": "$50.00",
-    "variants": {
-      "Black": {
-        "image": "assets/images/Unisex Hoodie w Singles Color Block - Front - Black.jpg",
-        "sizes": {
-          "S": {
-            "variant_id": 5634472430,
-            "price_cents": 5000
-          },
-          "M": {
-            "variant_id": 5634472431,
-            "price_cents": 5000
-          },
-          "L": {
-            "variant_id": 5634472432,
-            "price_cents": 5000
-          },
-          "XL": {
-            "variant_id": 5634472433,
-            "price_cents": 5000
-          },
-          "2XL": {
-            "variant_id": 5634472434,
-            "price_cents": 5000
-          }
-        },
-        "mockups": ["assets/images/Unisex Hoodie w Singles Color Block - Front - Black.jpg"]
-      }
-    },
-    "garment": {
-      "name": "Unisex Hoodie",
-      "material": "80% combed and ring-spun cotton, 20% polyester",
-      "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
-      "fit": "Unisex",
-      "features": [
-        "Double-lined drawcord hood",
-        "Front pouch pocket",
-        "Tear away tag",
-        "Preshrunk fabric",
-        "Comfortable warmth and style"
-      ],
-      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    },
-    "display_name": "Singles Color Block Hoodie"
-  },
-  {
-    "product_key": "product_492436973",
-    "title": "Unisex Crewneck Sweatshirt w/ Singles Color Block",
-    "image": "assets/images/Unisex Crewneck Sweatshirt w Singles Color Block - Front - Black.jpg",
-    "display_price": "$45.00",
-    "variants": {
-      "Black": {
-        "image": "assets/images/Unisex Crewneck Sweatshirt w Singles Color Block - Front - Black.jpg",
-        "sizes": {
-          "S": {
-            "variant_id": 5634471074,
-            "price_cents": 4500
-          },
-          "M": {
-            "variant_id": 5634471075,
-            "price_cents": 4500
-          },
-          "L": {
-            "variant_id": 5634471076,
-            "price_cents": 4500
-          },
-          "XL": {
-            "variant_id": 5634471077,
-            "price_cents": 4500
-          },
-          "2XL": {
-            "variant_id": 5634471078,
-            "price_cents": 4500
-          }
-        },
-        "mockups": ["assets/images/Unisex Crewneck Sweatshirt w Singles Color Block - Front - Black.jpg"]
-      }
-    },
-    "garment": {
-      "name": "Unisex Crewneck Sweatshirt",
-      "material": "80% combed and ring-spun cotton, 20% polyester",
-      "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
-      "fit": "Unisex",
-      "features": ["Crew neckline", "Tear away tag", "Preshrunk fabric", "Classic comfortable fit"],
-      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    },
-    "display_name": "Singles Color Block Crewneck"
-  },
-  {
-    "product_key": "product_425342399",
-    "title": "Unisex Tee w/ Color Block Graphic",
-    "image": "assets/images/Unisex Tee w Color Block Graphic - Front - Black.jpg",
-    "display_price": "$30.00",
-    "variants": {
-      "Black": {
-        "image": "assets/images/Unisex Tee w Color Block Graphic - Front - Black.jpg",
-        "sizes": {
-          "XS": {
-            "variant_id": 5284973953,
-            "price_cents": 3000
-          },
-          "S": {
-            "variant_id": 5284973954,
-            "price_cents": 3000
-          },
-          "M": {
-            "variant_id": 5284973955,
-            "price_cents": 3000
-          },
-          "L": {
-            "variant_id": 5284973956,
-            "price_cents": 3000
-          },
-          "XL": {
-            "variant_id": 5284973957,
-            "price_cents": 3000
-          },
-          "2XL": {
-            "variant_id": 5284973958,
-            "price_cents": 3000
-          }
-        },
-        "mockups": ["assets/images/Unisex Tee w Color Block Graphic - Front - Black.jpg"]
-      }
-    },
-    "garment": {
-      "name": "Unisex T-shirt",
-      "material": "100% combed and ring-spun cotton",
-      "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
-      "fit": "Unisex",
-      "features": ["Side-seamed construction", "Tear away tag", "Preshrunk fabric", "Comfortable classic fit"],
-      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    },
-    "display_name": "Color Block Tee"
-  },
-  {
-    "product_key": "product_424594852",
-    "title": "Unisex Tee w/ Star Logo",
-    "image": "assets/images/Unisex Tee w Star Logo - Front - Black.jpg",
-    "display_price": "$30.00",
-    "variants": {
-      "Black": {
-        "image": "assets/images/Unisex Tee w Star Logo - Front - Black.jpg",
-        "sizes": {
-          "XS": {
-            "variant_id": 5634420422,
-            "price_cents": 3000
-          },
-          "S": {
-            "variant_id": 5634420423,
-            "price_cents": 3000
-          },
-          "M": {
-            "variant_id": 5634420424,
-            "price_cents": 3000
-          },
-          "L": {
-            "variant_id": 5634420425,
-            "price_cents": 3000
-          },
-          "XL": {
-            "variant_id": 5634420426,
-            "price_cents": 3000
-          },
-          "2XL": {
-            "variant_id": 5634420427,
-            "price_cents": 3000
-          }
-        },
-        "mockups": ["assets/images/Unisex Tee w Star Logo - Front - Black.jpg"]
+          "mockups": ["assets/images/Unisex Tee w Happiness Is Overrated Cover - Front - Black.jpg"]
+        }
       },
-      "Dark Grey Heather": {
-        "image": "assets/images/Unisex Tee w Star Logo - Front - Dark Grey Heather.jpg",
-        "sizes": {
-          "XS": {
-            "variant_id": 5634420428,
-            "price_cents": 3000
-          },
-          "S": {
-            "variant_id": 5634420429,
-            "price_cents": 3000
-          },
-          "M": {
-            "variant_id": 5634420430,
-            "price_cents": 3000
-          },
-          "L": {
-            "variant_id": 5634420431,
-            "price_cents": 3000
-          },
-          "XL": {
-            "variant_id": 5634420432,
-            "price_cents": 3000
-          },
-          "2XL": {
-            "variant_id": 5634420433,
-            "price_cents": 3000
-          }
-        },
-        "mockups": ["assets/images/Unisex Tee w Star Logo - Front - Dark Grey Heather.jpg"]
-      }
-    },
-    "garment": {
-      "name": "Unisex T-shirt",
-      "material": "100% combed and ring-spun cotton",
-      "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
-      "fit": "Unisex",
-      "features": ["Side-seamed construction", "Tear away tag", "Preshrunk fabric", "Comfortable classic fit"],
-      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    },
-    "display_name": "Star Logo Tee"
-  },
-  {
-    "product_key": "product_421296994",
-    "title": "Unisex Tee w/ Text",
-    "image": "assets/images/Unisex Tee w Text - Front - Black.jpg",
-    "display_price": "$30.00",
-    "variants": {
-      "Black": {
-        "image": "assets/images/Unisex Tee w Text - Front - Black.jpg",
-        "sizes": {
-          "XS": {
-            "variant_id": 5634425974,
-            "price_cents": 3000
-          },
-          "S": {
-            "variant_id": 5634425975,
-            "price_cents": 3000
-          },
-          "M": {
-            "variant_id": 5634425976,
-            "price_cents": 3000
-          },
-          "L": {
-            "variant_id": 5634425977,
-            "price_cents": 3000
-          },
-          "XL": {
-            "variant_id": 5634425978,
-            "price_cents": 3000
-          },
-          "2XL": {
-            "variant_id": 5634425979,
-            "price_cents": 3000
-          }
-        },
-        "mockups": ["assets/images/Unisex Tee w Text - Front - Black.jpg"]
+      "garment": {
+        "name": "Unisex T-shirt",
+        "material": "100% combed and ring-spun cotton",
+        "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
+        "fit": "Unisex",
+        "features": ["Side-seamed construction", "Tear away tag", "Preshrunk fabric", "Comfortable classic fit"],
+        "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
       },
-      "Dark Grey Heather": {
-        "image": "assets/images/Unisex Tee w Text - Front - Dark Grey Heather.jpg",
-        "sizes": {
-          "XS": {
-            "variant_id": 5634425980,
-            "price_cents": 3000
-          },
-          "S": {
-            "variant_id": 5634425981,
-            "price_cents": 3000
-          },
-          "M": {
-            "variant_id": 5634425982,
-            "price_cents": 3000
-          },
-          "L": {
-            "variant_id": 5634425983,
-            "price_cents": 3000
-          },
-          "XL": {
-            "variant_id": 5634425984,
-            "price_cents": 3000
-          },
-          "2XL": {
-            "variant_id": 5634425985,
-            "price_cents": 3000
-          }
-        },
-        "mockups": ["assets/images/Unisex Tee w Text - Front - Dark Grey Heather.jpg"]
-      }
+      "display_name": "Happiness Is Overrated Tee"
     },
-    "garment": {
-      "name": "Unisex T-shirt",
-      "material": "100% combed and ring-spun cotton",
-      "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
-      "fit": "Unisex",
-      "features": ["Side-seamed construction", "Tear away tag", "Preshrunk fabric", "Comfortable classic fit"],
-      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    },
-    "display_name": "Text Tee"
-  },
-  {
-    "product_key": "product_425119947",
-    "title": "Unisex Long Sleeve Tee w/ Color Block Graphic",
-    "image": "assets/images/Unisex Long Sleeve Tee w Color Block Graphic - Front - Black.jpg",
-    "display_price": "$35.00",
-    "variants": {
-      "Black": {
-        "image": "assets/images/Unisex Long Sleeve Tee w Color Block Graphic - Front - Black.jpg",
-        "sizes": {
-          "XS": {
-            "variant_id": 5634409656,
-            "price_cents": 3500
+    {
+      "product_key": "product_492419174",
+      "title": "Unisex Long Sleeve Tee w/ Happiness Is Overrated Cover",
+      "image": "assets/images/Unisex Long Sleeve Tee w Happiness Is Overrated Cover - Front - Black.jpg",
+      "display_price": "$35.00",
+      "variants": {
+        "Black": {
+          "image": "assets/images/Unisex Long Sleeve Tee w Happiness Is Overrated Cover - Front - Black.jpg",
+          "sizes": {
+            "XS": {
+              "variant_id": 5634401824,
+              "price_cents": 3500
+            },
+            "S": {
+              "variant_id": 5634401825,
+              "price_cents": 3500
+            },
+            "M": {
+              "variant_id": 5634401826,
+              "price_cents": 3500
+            },
+            "L": {
+              "variant_id": 5634401829,
+              "price_cents": 3500
+            },
+            "XL": {
+              "variant_id": 5634401830,
+              "price_cents": 3500
+            },
+            "2XL": {
+              "variant_id": 5634401831,
+              "price_cents": 3500
+            }
           },
-          "S": {
-            "variant_id": 5634409657,
-            "price_cents": 3500
-          },
-          "M": {
-            "variant_id": 5634409658,
-            "price_cents": 3500
-          },
-          "L": {
-            "variant_id": 5634409659,
-            "price_cents": 3500
-          },
-          "XL": {
-            "variant_id": 5634409660,
-            "price_cents": 3500
-          },
-          "2XL": {
-            "variant_id": 5634409661,
-            "price_cents": 3500
-          }
-        },
-        "mockups": ["assets/images/Unisex Long Sleeve Tee w Color Block Graphic - Front - Black.jpg"]
-      }
-    },
-    "garment": {
-      "name": "Unisex Long Sleeve T-shirt",
-      "material": "100% combed and ring-spun cotton",
-      "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
-      "fit": "Unisex",
-      "features": [
-        "Side-seamed construction",
-        "Tear away tag",
-        "Preshrunk fabric",
-        "Comfortable classic fit with full-length sleeves"
-      ],
-      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    },
-    "display_name": "Color Block Long Sleeve"
-  },
-  {
-    "product_key": "product_425120143",
-    "title": "Unisex Long Sleeve Tee w/ Text",
-    "image": "assets/images/Unisex Long Sleeve Tee w Text - Front - Black.jpg",
-    "display_price": "$35.00",
-    "variants": {
-      "Black": {
-        "image": "assets/images/Unisex Long Sleeve Tee w Text - Front - Black.jpg",
-        "sizes": {
-          "XS": {
-            "variant_id": 5634423364,
-            "price_cents": 3500
-          },
-          "S": {
-            "variant_id": 5634423365,
-            "price_cents": 3500
-          },
-          "M": {
-            "variant_id": 5634423367,
-            "price_cents": 3500
-          },
-          "L": {
-            "variant_id": 5634423368,
-            "price_cents": 3500
-          },
-          "XL": {
-            "variant_id": 5634423369,
-            "price_cents": 3500
-          },
-          "2XL": {
-            "variant_id": 5634423370,
-            "price_cents": 3500
-          }
-        },
-        "mockups": ["assets/images/Unisex Long Sleeve Tee w Text - Front - Black.jpg"]
+          "mockups": ["assets/images/Unisex Long Sleeve Tee w Happiness Is Overrated Cover - Front - Black.jpg"]
+        }
       },
-      "Dark Grey Heather": {
-        "image": "assets/images/Unisex Long Sleeve Tee w Text - Front - Dark Grey Heather.jpg",
-        "sizes": {
-          "XS": {
-            "variant_id": 5634423371,
-            "price_cents": 3500
-          },
-          "S": {
-            "variant_id": 5634423372,
-            "price_cents": 3500
-          },
-          "M": {
-            "variant_id": 5634423373,
-            "price_cents": 3500
-          },
-          "L": {
-            "variant_id": 5634423374,
-            "price_cents": 3500
-          },
-          "XL": {
-            "variant_id": 5634423375,
-            "price_cents": 3500
-          },
-          "2XL": {
-            "variant_id": 5634423376,
-            "price_cents": 3500
-          }
-        },
-        "mockups": ["assets/images/Unisex Long Sleeve Tee w Text - Front - Dark Grey Heather.jpg"]
-      }
-    },
-    "garment": {
-      "name": "Unisex Long Sleeve T-shirt",
-      "material": "100% combed and ring-spun cotton",
-      "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
-      "fit": "Unisex",
-      "features": [
-        "Side-seamed construction",
-        "Tear away tag",
-        "Preshrunk fabric",
-        "Comfortable classic fit with full-length sleeves"
-      ],
-      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    },
-    "display_name": "Text Long Sleeve"
-  },
-  {
-    "product_key": "product_425120097",
-    "title": "Unisex Long Sleeve Tee w/ Star Logo",
-    "image": "assets/images/Unisex Long Sleeve Tee w Star Logo - Front - Black.jpg",
-    "display_price": "$35.00",
-    "variants": {
-      "Black": {
-        "image": "assets/images/Unisex Long Sleeve Tee w Star Logo - Front - Black.jpg",
-        "sizes": {
-          "XS": {
-            "variant_id": 5634418723,
-            "price_cents": 3500
-          },
-          "S": {
-            "variant_id": 5634418724,
-            "price_cents": 3500
-          },
-          "M": {
-            "variant_id": 5634418725,
-            "price_cents": 3500
-          },
-          "L": {
-            "variant_id": 5634418726,
-            "price_cents": 3500
-          },
-          "XL": {
-            "variant_id": 5634418727,
-            "price_cents": 3500
-          },
-          "2XL": {
-            "variant_id": 5634418728,
-            "price_cents": 3500
-          }
-        },
-        "mockups": ["assets/images/Unisex Long Sleeve Tee w Star Logo - Front - Black.jpg"]
+      "garment": {
+        "name": "Unisex Long Sleeve T-shirt",
+        "material": "100% combed and ring-spun cotton",
+        "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
+        "fit": "Unisex",
+        "features": [
+          "Side-seamed construction",
+          "Tear away tag",
+          "Preshrunk fabric",
+          "Comfortable classic fit with full-length sleeves"
+        ],
+        "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
       },
-      "Dark Grey Heather": {
-        "image": "assets/images/Unisex Long Sleeve Tee w Star Logo - Front - Dark Grey Heather.jpg",
-        "sizes": {
-          "XS": {
-            "variant_id": 5634418729,
-            "price_cents": 3500
-          },
-          "S": {
-            "variant_id": 5634418730,
-            "price_cents": 3500
-          },
-          "M": {
-            "variant_id": 5634418731,
-            "price_cents": 3500
-          },
-          "L": {
-            "variant_id": 5634418732,
-            "price_cents": 3500
-          },
-          "XL": {
-            "variant_id": 5634418733,
-            "price_cents": 3500
-          },
-          "2XL": {
-            "variant_id": 5634418734,
-            "price_cents": 3500
-          }
-        },
-        "mockups": ["assets/images/Unisex Long Sleeve Tee w Star Logo - Front - Dark Grey Heather.jpg"]
-      }
+      "display_name": "Happiness Is Overrated Long Sleeve"
     },
-    "garment": {
-      "name": "Unisex Long Sleeve T-shirt",
-      "material": "100% combed and ring-spun cotton",
-      "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
-      "fit": "Unisex",
-      "features": [
-        "Side-seamed construction",
-        "Tear away tag",
-        "Preshrunk fabric",
-        "Comfortable classic fit with full-length sleeves"
-      ],
-      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    },
-    "display_name": "Star Logo Long Sleeve"
-  },
-  {
-    "product_key": "product_425256681",
-    "title": "Unisex Hoodie w/ Color Block Graphic",
-    "image": "assets/images/Unisex Hoodie w Color Block Graphic - Front - Black.jpg",
-    "display_price": "$50.00",
-    "variants": {
-      "Black": {
-        "image": "assets/images/Unisex Hoodie w Color Block Graphic - Front - Black.jpg",
-        "sizes": {
-          "S": {
-            "variant_id": 5634413617,
-            "price_cents": 5000
+    {
+      "product_key": "product_492420288",
+      "title": "Unisex Hoodie w/ Happiness Is Overrated Cover",
+      "image": "assets/images/Unisex Hoodie w Happiness Is Overrated Cover - Front - Black.jpg",
+      "display_price": "$50.00",
+      "variants": {
+        "Black": {
+          "image": "assets/images/Unisex Hoodie w Happiness Is Overrated Cover - Front - Black.jpg",
+          "sizes": {
+            "S": {
+              "variant_id": 5634405382,
+              "price_cents": 5000
+            },
+            "M": {
+              "variant_id": 5634405383,
+              "price_cents": 5000
+            },
+            "L": {
+              "variant_id": 5634405384,
+              "price_cents": 5000
+            },
+            "XL": {
+              "variant_id": 5634405385,
+              "price_cents": 5000
+            },
+            "2XL": {
+              "variant_id": 5634405386,
+              "price_cents": 5000
+            }
           },
-          "M": {
-            "variant_id": 5634413618,
-            "price_cents": 5000
-          },
-          "L": {
-            "variant_id": 5634413619,
-            "price_cents": 5000
-          },
-          "XL": {
-            "variant_id": 5634413620,
-            "price_cents": 5000
-          },
-          "2XL": {
-            "variant_id": 5634413621,
-            "price_cents": 5000
-          }
-        },
-        "mockups": ["assets/images/Unisex Hoodie w Color Block Graphic - Front - Black.jpg"]
-      }
-    },
-    "garment": {
-      "name": "Unisex Hoodie",
-      "material": "80% combed and ring-spun cotton, 20% polyester",
-      "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
-      "fit": "Unisex",
-      "features": [
-        "Double-lined drawcord hood",
-        "Front pouch pocket",
-        "Tear away tag",
-        "Preshrunk fabric",
-        "Comfortable warmth and style"
-      ],
-      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    },
-    "display_name": "Color Block Hoodie"
-  },
-  {
-    "product_key": "product_425256878",
-    "title": "Unisex Hoodie w/ Star Logo",
-    "image": "assets/images/Unisex Hoodie w Star Logo - Front - Black.jpg",
-    "display_price": "$50.00",
-    "variants": {
-      "Black": {
-        "image": "assets/images/Unisex Hoodie w Star Logo - Front - Black.jpg",
-        "sizes": {
-          "S": {
-            "variant_id": 5634416233,
-            "price_cents": 5000
-          },
-          "M": {
-            "variant_id": 5634416234,
-            "price_cents": 5000
-          },
-          "L": {
-            "variant_id": 5634416235,
-            "price_cents": 5000
-          },
-          "XL": {
-            "variant_id": 5634416236,
-            "price_cents": 5000
-          },
-          "2XL": {
-            "variant_id": 5634416237,
-            "price_cents": 5000
-          }
-        },
-        "mockups": ["assets/images/Unisex Hoodie w Star Logo - Front - Black.jpg"]
-      }
-    },
-    "garment": {
-      "name": "Unisex Hoodie",
-      "material": "80% combed and ring-spun cotton, 20% polyester",
-      "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
-      "fit": "Unisex",
-      "features": [
-        "Double-lined drawcord hood",
-        "Front pouch pocket",
-        "Tear away tag",
-        "Preshrunk fabric",
-        "Comfortable warmth and style"
-      ],
-      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    },
-    "display_name": "Star Logo Hoodie"
-  },
-  {
-    "product_key": "product_425256483",
-    "title": "Unisex Hoodie w/ Text",
-    "image": "assets/images/Unisex Hoodie w Text - Front - Black.jpg",
-    "display_price": "$50.00",
-    "variants": {
-      "Black": {
-        "image": "assets/images/Unisex Hoodie w Text - Front - Black.jpg",
-        "sizes": {
-          "S": {
-            "variant_id": 5634424707,
-            "price_cents": 5000
-          },
-          "M": {
-            "variant_id": 5634424708,
-            "price_cents": 5000
-          },
-          "L": {
-            "variant_id": 5634424709,
-            "price_cents": 5000
-          },
-          "XL": {
-            "variant_id": 5634424710,
-            "price_cents": 5000
-          },
-          "2XL": {
-            "variant_id": 5634424711,
-            "price_cents": 5000
-          }
-        },
-        "mockups": ["assets/images/Unisex Hoodie w Text - Front - Black.jpg"]
-      }
-    },
-    "garment": {
-      "name": "Unisex Hoodie",
-      "material": "80% combed and ring-spun cotton, 20% polyester",
-      "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
-      "fit": "Unisex",
-      "features": [
-        "Double-lined drawcord hood",
-        "Front pouch pocket",
-        "Tear away tag",
-        "Preshrunk fabric",
-        "Comfortable warmth and style"
-      ],
-      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    },
-    "display_name": "Text Hoodie"
-  },
-  {
-    "product_key": "product_425107540",
-    "title": "Unisex Crewneck Sweatshirt w/ Color Block Graphic",
-    "image": "assets/images/Unisex Crewneck Sweatshirt w Color Block Graphic - Front - Black.jpg",
-    "display_price": "$45.00",
-    "variants": {
-      "Black": {
-        "image": "assets/images/Unisex Crewneck Sweatshirt w Color Block Graphic - Front - Black.jpg",
-        "sizes": {
-          "S": {
-            "variant_id": 5634412181,
-            "price_cents": 4500
-          },
-          "M": {
-            "variant_id": 5634412182,
-            "price_cents": 4500
-          },
-          "L": {
-            "variant_id": 5634412183,
-            "price_cents": 4500
-          },
-          "XL": {
-            "variant_id": 5634412184,
-            "price_cents": 4500
-          },
-          "2XL": {
-            "variant_id": 5634412185,
-            "price_cents": 4500
-          }
-        },
-        "mockups": ["assets/images/Unisex Crewneck Sweatshirt w Color Block Graphic - Front - Black.jpg"]
-      }
-    },
-    "garment": {
-      "name": "Unisex Crewneck Sweatshirt",
-      "material": "80% combed and ring-spun cotton, 20% polyester",
-      "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
-      "fit": "Unisex",
-      "features": ["Crew neckline", "Tear away tag", "Preshrunk fabric", "Classic comfortable fit"],
-      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    },
-    "display_name": "Color Block Crewneck"
-  },
-  {
-    "product_key": "product_425107850",
-    "title": "Unisex Crewneck Sweatshirt w/ Text",
-    "image": "assets/images/Unisex Crewneck Sweatshirt w Text - Front - Black.jpg",
-    "display_price": "$45.00",
-    "variants": {
-      "Black": {
-        "image": "assets/images/Unisex Crewneck Sweatshirt w Text - Front - Black.jpg",
-        "sizes": {
-          "S": {
-            "variant_id": 5634421989,
-            "price_cents": 4500
-          },
-          "M": {
-            "variant_id": 5634421990,
-            "price_cents": 4500
-          },
-          "L": {
-            "variant_id": 5634421991,
-            "price_cents": 4500
-          },
-          "XL": {
-            "variant_id": 5634421992,
-            "price_cents": 4500
-          },
-          "2XL": {
-            "variant_id": 5634421993,
-            "price_cents": 4500
-          }
-        },
-        "mockups": ["assets/images/Unisex Crewneck Sweatshirt w Text - Front - Black.jpg"]
+          "mockups": ["assets/images/Unisex Hoodie w Happiness Is Overrated Cover - Front - Black.jpg"]
+        }
       },
-      "Pepper": {
-        "image": "assets/images/Unisex Crewneck Sweatshirt w Text - Front - Pepper.jpg",
-        "sizes": {
-          "S": {
-            "variant_id": 5634421994,
-            "price_cents": 4500
-          },
-          "M": {
-            "variant_id": 5634421995,
-            "price_cents": 4500
-          },
-          "L": {
-            "variant_id": 5634421996,
-            "price_cents": 4500
-          },
-          "XL": {
-            "variant_id": 5634421997,
-            "price_cents": 4500
-          },
-          "2XL": {
-            "variant_id": 5634421998,
-            "price_cents": 4500
-          }
-        },
-        "mockups": ["assets/images/Unisex Crewneck Sweatshirt w Text - Front - Pepper.jpg"]
-      }
-    },
-    "garment": {
-      "name": "Unisex Crewneck Sweatshirt",
-      "material": "80% combed and ring-spun cotton, 20% polyester",
-      "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
-      "fit": "Unisex",
-      "features": ["Crew neckline", "Tear away tag", "Preshrunk fabric", "Classic comfortable fit"],
-      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    },
-    "display_name": "Text Crewneck"
-  },
-  {
-    "product_key": "product_425107671",
-    "title": "Unisex Crewneck Sweatshirt w/ Star Logo",
-    "image": "assets/images/Unisex Crewneck Sweatshirt w Star Logo - Front - Black.jpg",
-    "display_price": "$45.00",
-    "variants": {
-      "Black": {
-        "image": "assets/images/Unisex Crewneck Sweatshirt w Star Logo - Front - Black.jpg",
-        "sizes": {
-          "S": {
-            "variant_id": 5634414786,
-            "price_cents": 4500
-          },
-          "M": {
-            "variant_id": 5634414787,
-            "price_cents": 4500
-          },
-          "L": {
-            "variant_id": 5634414788,
-            "price_cents": 4500
-          },
-          "XL": {
-            "variant_id": 5634414789,
-            "price_cents": 4500
-          },
-          "2XL": {
-            "variant_id": 5634414790,
-            "price_cents": 4500
-          }
-        },
-        "mockups": ["assets/images/Unisex Crewneck Sweatshirt w Star Logo - Front - Black.jpg"]
+      "garment": {
+        "name": "Unisex Hoodie",
+        "material": "80% combed and ring-spun cotton, 20% polyester",
+        "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
+        "fit": "Unisex",
+        "features": [
+          "Double-lined drawcord hood",
+          "Front pouch pocket",
+          "Tear away tag",
+          "Preshrunk fabric",
+          "Comfortable warmth and style"
+        ],
+        "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
       },
-      "Pepper": {
-        "image": "assets/images/Unisex Crewneck Sweatshirt w Star Logo - Front - Pepper.jpg",
-        "sizes": {
-          "S": {
-            "variant_id": 5634414791,
-            "price_cents": 4500
-          },
-          "M": {
-            "variant_id": 5634414792,
-            "price_cents": 4500
-          },
-          "L": {
-            "variant_id": 5634414793,
-            "price_cents": 4500
-          },
-          "XL": {
-            "variant_id": 5634414794,
-            "price_cents": 4500
-          },
-          "2XL": {
-            "variant_id": 5634414795,
-            "price_cents": 4500
-          }
-        },
-        "mockups": ["assets/images/Unisex Crewneck Sweatshirt w Star Logo - Front - Pepper.jpg"]
-      }
+      "display_name": "Happiness Is Overrated Hoodie"
     },
-    "garment": {
-      "name": "Unisex Crewneck Sweatshirt",
-      "material": "80% combed and ring-spun cotton, 20% polyester",
-      "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
-      "fit": "Unisex",
-      "features": ["Crew neckline", "Tear away tag", "Preshrunk fabric", "Classic comfortable fit"],
-      "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    },
-    "display_name": "Star Logo Crewneck"
-  },
-  {
-    "product_key": "product_424963286",
-    "title": "Snapback Hat w/ Embroidery Star Logo",
-    "image": "assets/images/Snapback Hat w Embroidery Star Logo - Front - Black.jpg",
-    "display_price": "$25.00",
-    "variants": {
-      "Black": {
-        "image": "assets/images/Snapback Hat w Embroidery Star Logo - Front - Black.jpg",
-        "sizes": {
-          "One Size": {
-            "variant_id": 5242015846,
-            "price_cents": 2500
-          }
-        },
-        "mockups": ["assets/images/Snapback Hat w Embroidery Star Logo - Front - Black.jpg"]
+    {
+      "product_key": "product_492420816",
+      "title": "Unisex Crewneck Sweatshirt w/ Happiness Is Overrated Cover",
+      "image": "assets/images/Unisex Crewneck Sweatshirt w Happiness Is Overrated Cover - Front - Black.jpg",
+      "display_price": "$45.00",
+      "variants": {
+        "Black": {
+          "image": "assets/images/Unisex Crewneck Sweatshirt w Happiness Is Overrated Cover - Front - Black.jpg",
+          "sizes": {
+            "S": {
+              "variant_id": 5634406713,
+              "price_cents": 4500
+            },
+            "M": {
+              "variant_id": 5634406714,
+              "price_cents": 4500
+            },
+            "L": {
+              "variant_id": 5634406715,
+              "price_cents": 4500
+            },
+            "XL": {
+              "variant_id": 5634406716,
+              "price_cents": 4500
+            },
+            "2XL": {
+              "variant_id": 5634406717,
+              "price_cents": 4500
+            }
+          },
+          "mockups": ["assets/images/Unisex Crewneck Sweatshirt w Happiness Is Overrated Cover - Front - Black.jpg"]
+        }
       },
-      "Black/ Silver": {
-        "image": "assets/images/Snapback Hat w Embroidery Star Logo - Front - Black Silver.jpg",
-        "sizes": {
-          "One Size": {
-            "variant_id": 5242015847,
-            "price_cents": 2500
-          }
-        },
-        "mockups": ["assets/images/Snapback Hat w Embroidery Star Logo - Front - Black Silver.jpg"]
-      }
-    },
-    "garment": {
-      "name": "Snapback Cap",
-      "material": "100% cotton twill",
-      "fit": "One size fits most",
-      "features": ["Structured 6-panel cap", "Adjustable snapback closure", "Curved bill", "Embroidered design"],
-      "care": "Spot clean or hand wash. Air dry."
-    },
-    "display_name": "Star Logo Snapback"
-  },
-  {
-    "product_key": "product_421115401",
-    "title": "Snapback Hat w/ Embroidery Text",
-    "image": "assets/images/Snapback Hat w Embroidery Text - Front - Black.jpg",
-    "display_price": "$25.00",
-    "variants": {
-      "Black": {
-        "image": "assets/images/Snapback Hat w Embroidery Text - Front - Black.jpg",
-        "sizes": {
-          "One Size": {
-            "variant_id": 5209549648,
-            "price_cents": 2500
-          }
-        },
-        "mockups": ["assets/images/Snapback Hat w Embroidery Text - Front - Black.jpg"]
+      "garment": {
+        "name": "Unisex Crewneck Sweatshirt",
+        "material": "80% combed and ring-spun cotton, 20% polyester",
+        "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
+        "fit": "Unisex",
+        "features": ["Crew neckline", "Tear away tag", "Preshrunk fabric", "Classic comfortable fit"],
+        "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
       },
-      "Black/ Silver": {
-        "image": "assets/images/Snapback Hat w Embroidery Text - Front - Black Silver.jpg",
-        "sizes": {
-          "One Size": {
-            "variant_id": 5209549649,
-            "price_cents": 2500
-          }
-        },
-        "mockups": ["assets/images/Snapback Hat w Embroidery Text - Front - Black Silver.jpg"]
-      }
+      "display_name": "Happiness Is Overrated Crewneck"
     },
-    "garment": {
-      "name": "Snapback Cap",
-      "material": "100% cotton twill",
-      "fit": "One size fits most",
-      "features": ["Structured 6-panel cap", "Adjustable snapback closure", "Curved bill", "Embroidered design"],
-      "care": "Spot clean or hand wash. Air dry."
-    },
-    "display_name": "Text Snapback"
-  },
-  {
-    "product_key": "product_421115397",
-    "title": "Trucker Cap w/ Star Logo",
-    "image": "assets/images/Trucker Cap w Star Logo - Front - Black & White.jpg",
-    "display_price": "$22.00",
-    "variants": {
-      "Black & White": {
-        "image": "assets/images/Trucker Cap w Star Logo - Front - Black & White.jpg",
-        "sizes": {
-          "One Size": {
-            "variant_id": 5209549634,
-            "price_cents": 2200
-          }
-        },
-        "mockups": ["assets/images/Trucker Cap w Star Logo - Front - Black & White.jpg"]
-      }
-    },
-    "garment": {
-      "name": "Trucker Cap",
-      "material": "100% cotton twill front, mesh back panels",
-      "fit": "One size fits most",
-      "features": [
-        "6-panel trucker style",
-        "Mesh back for breathability",
-        "Adjustable snapback closure",
-        "Curved bill",
-        "Embroidered design"
-      ],
-      "care": "Spot clean or hand wash. Air dry."
-    },
-    "display_name": "Star Logo Trucker Cap"
-  },
-  {
-    "product_key": "product_421115396",
-    "title": "Trucker Cap w/ Text",
-    "image": "assets/images/Trucker Cap w Text - Front - Black & White.jpg",
-    "display_price": "$22.00",
-    "variants": {
-      "Black & White": {
-        "image": "assets/images/Trucker Cap w Text - Front - Black & White.jpg",
-        "sizes": {
-          "One Size": {
-            "variant_id": 5209549633,
-            "price_cents": 2200
-          }
-        },
-        "mockups": ["assets/images/Trucker Cap w Text - Front - Black & White.jpg"]
-      }
-    },
-    "garment": {
-      "name": "Trucker Cap",
-      "material": "100% cotton twill front, mesh back panels",
-      "fit": "One size fits most",
-      "features": [
-        "6-panel trucker style",
-        "Mesh back for breathability",
-        "Adjustable snapback closure",
-        "Curved bill",
-        "Embroidered design"
-      ],
-      "care": "Spot clean or hand wash. Air dry."
-    },
-    "display_name": "Text Trucker Cap"
-  },
-  {
-    "product_key": "product_421115395",
-    "title": "Die-cut Sticker w/ Text",
-    "image": "assets/images/Die-cut Sticker w Text - Front - Satin.jpg",
-    "display_price": "$4.50",
-    "variants": {
-      "Satin": {
-        "image": "assets/images/Die-cut Sticker w Text - Front - Satin.jpg",
-        "sizes": {
-          "2x2": {
-            "variant_id": 5209549629,
-            "price_cents": 450
+    {
+      "product_key": "product_492435974",
+      "title": "Unisex Tee w/ Singles Color Block",
+      "image": "assets/images/Unisex Tee w Singles Color Block - Front - Black.jpg",
+      "display_price": "$30.00",
+      "variants": {
+        "Black": {
+          "image": "assets/images/Unisex Tee w Singles Color Block - Front - Black.jpg",
+          "sizes": {
+            "XS": {
+              "variant_id": 5634468018,
+              "price_cents": 3000
+            },
+            "S": {
+              "variant_id": 5634468019,
+              "price_cents": 3000
+            },
+            "M": {
+              "variant_id": 5634468020,
+              "price_cents": 3000
+            },
+            "L": {
+              "variant_id": 5634468021,
+              "price_cents": 3000
+            },
+            "XL": {
+              "variant_id": 5634468022,
+              "price_cents": 3000
+            },
+            "2XL": {
+              "variant_id": 5634468023,
+              "price_cents": 3000
+            }
           },
-          "3x3": {
-            "variant_id": 5209549630,
-            "price_cents": 550
-          }
-        },
-        "mockups": ["assets/images/Die-cut Sticker w Text - Front - Satin.jpg"]
-      }
+          "mockups": ["assets/images/Unisex Tee w Singles Color Block - Front - Black.jpg"]
+        }
+      },
+      "garment": {
+        "name": "Unisex T-shirt",
+        "material": "100% combed and ring-spun cotton",
+        "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
+        "fit": "Unisex",
+        "features": ["Side-seamed construction", "Tear away tag", "Preshrunk fabric", "Comfortable classic fit"],
+        "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
+      },
+      "display_name": "Singles Color Block Tee"
     },
-    "garment": {
-      "name": "Die-cut Vinyl Sticker",
-      "material": "Weather-resistant vinyl",
-      "features": [
-        "Die-cut shape",
-        "Weather-resistant and durable",
-        "UV-resistant inks",
-        "Dishwasher safe",
-        "Works on laptops, water bottles, cars, etc."
-      ],
-      "care": "Clean surface before applying. Apply firmly. Do not use abrasive cleaners."
-    },
-    "display_name": "Text Sticker"
-  },
-  {
-    "product_key": "product_421115394",
-    "title": "Die-cut Sticker w/ Star + Text",
-    "image": "assets/images/Die-cut Sticker w Star + Text - Front - Satin.jpg",
-    "display_price": "$4.50",
-    "variants": {
-      "Satin": {
-        "image": "assets/images/Die-cut Sticker w Star + Text - Front - Satin.jpg",
-        "sizes": {
-          "2x2": {
-            "variant_id": 5209549609,
-            "price_cents": 450
+    {
+      "product_key": "product_492436543",
+      "title": "Unisex Long Sleeve Tee w/ Singles Color Block",
+      "image": "assets/images/Unisex Long Sleeve Tee w Singles Color Block - Front - Black.jpg",
+      "display_price": "$35.00",
+      "variants": {
+        "Black": {
+          "image": "assets/images/Unisex Long Sleeve Tee w Singles Color Block - Front - Black.jpg",
+          "sizes": {
+            "XS": {
+              "variant_id": 5634469672,
+              "price_cents": 3500
+            },
+            "S": {
+              "variant_id": 5634469673,
+              "price_cents": 3500
+            },
+            "M": {
+              "variant_id": 5634469674,
+              "price_cents": 3500
+            },
+            "L": {
+              "variant_id": 5634469675,
+              "price_cents": 3500
+            },
+            "XL": {
+              "variant_id": 5634469676,
+              "price_cents": 3500
+            },
+            "2XL": {
+              "variant_id": 5634469677,
+              "price_cents": 3500
+            }
           },
-          "3x3": {
-            "variant_id": 5209549613,
-            "price_cents": 550
-          }
+          "mockups": ["assets/images/Unisex Long Sleeve Tee w Singles Color Block - Front - Black.jpg"]
+        }
+      },
+      "garment": {
+        "name": "Unisex Long Sleeve T-shirt",
+        "material": "100% combed and ring-spun cotton",
+        "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
+        "fit": "Unisex",
+        "features": [
+          "Side-seamed construction",
+          "Tear away tag",
+          "Preshrunk fabric",
+          "Comfortable classic fit with full-length sleeves"
+        ],
+        "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
+      },
+      "display_name": "Singles Color Block Long Sleeve"
+    },
+    {
+      "product_key": "product_492437437",
+      "title": "Unisex Hoodie w/ Singles Color Block",
+      "image": "assets/images/Unisex Hoodie w Singles Color Block - Front - Black.jpg",
+      "display_price": "$50.00",
+      "variants": {
+        "Black": {
+          "image": "assets/images/Unisex Hoodie w Singles Color Block - Front - Black.jpg",
+          "sizes": {
+            "S": {
+              "variant_id": 5634472430,
+              "price_cents": 5000
+            },
+            "M": {
+              "variant_id": 5634472431,
+              "price_cents": 5000
+            },
+            "L": {
+              "variant_id": 5634472432,
+              "price_cents": 5000
+            },
+            "XL": {
+              "variant_id": 5634472433,
+              "price_cents": 5000
+            },
+            "2XL": {
+              "variant_id": 5634472434,
+              "price_cents": 5000
+            }
+          },
+          "mockups": ["assets/images/Unisex Hoodie w Singles Color Block - Front - Black.jpg"]
+        }
+      },
+      "garment": {
+        "name": "Unisex Hoodie",
+        "material": "80% combed and ring-spun cotton, 20% polyester",
+        "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
+        "fit": "Unisex",
+        "features": [
+          "Double-lined drawcord hood",
+          "Front pouch pocket",
+          "Tear away tag",
+          "Preshrunk fabric",
+          "Comfortable warmth and style"
+        ],
+        "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
+      },
+      "display_name": "Singles Color Block Hoodie"
+    },
+    {
+      "product_key": "product_492436973",
+      "title": "Unisex Crewneck Sweatshirt w/ Singles Color Block",
+      "image": "assets/images/Unisex Crewneck Sweatshirt w Singles Color Block - Front - Black.jpg",
+      "display_price": "$45.00",
+      "variants": {
+        "Black": {
+          "image": "assets/images/Unisex Crewneck Sweatshirt w Singles Color Block - Front - Black.jpg",
+          "sizes": {
+            "S": {
+              "variant_id": 5634471074,
+              "price_cents": 4500
+            },
+            "M": {
+              "variant_id": 5634471075,
+              "price_cents": 4500
+            },
+            "L": {
+              "variant_id": 5634471076,
+              "price_cents": 4500
+            },
+            "XL": {
+              "variant_id": 5634471077,
+              "price_cents": 4500
+            },
+            "2XL": {
+              "variant_id": 5634471078,
+              "price_cents": 4500
+            }
+          },
+          "mockups": ["assets/images/Unisex Crewneck Sweatshirt w Singles Color Block - Front - Black.jpg"]
+        }
+      },
+      "garment": {
+        "name": "Unisex Crewneck Sweatshirt",
+        "material": "80% combed and ring-spun cotton, 20% polyester",
+        "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
+        "fit": "Unisex",
+        "features": ["Crew neckline", "Tear away tag", "Preshrunk fabric", "Classic comfortable fit"],
+        "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
+      },
+      "display_name": "Singles Color Block Crewneck"
+    },
+    {
+      "product_key": "product_425342399",
+      "title": "Unisex Tee w/ Color Block Graphic",
+      "image": "assets/images/Unisex Tee w Color Block Graphic - Front - Black.jpg",
+      "display_price": "$30.00",
+      "variants": {
+        "Black": {
+          "image": "assets/images/Unisex Tee w Color Block Graphic - Front - Black.jpg",
+          "sizes": {
+            "XS": {
+              "variant_id": 5284973953,
+              "price_cents": 3000
+            },
+            "S": {
+              "variant_id": 5284973954,
+              "price_cents": 3000
+            },
+            "M": {
+              "variant_id": 5284973955,
+              "price_cents": 3000
+            },
+            "L": {
+              "variant_id": 5284973956,
+              "price_cents": 3000
+            },
+            "XL": {
+              "variant_id": 5284973957,
+              "price_cents": 3000
+            },
+            "2XL": {
+              "variant_id": 5284973958,
+              "price_cents": 3000
+            }
+          },
+          "mockups": ["assets/images/Unisex Tee w Color Block Graphic - Front - Black.jpg"]
+        }
+      },
+      "garment": {
+        "name": "Unisex T-shirt",
+        "material": "100% combed and ring-spun cotton",
+        "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
+        "fit": "Unisex",
+        "features": ["Side-seamed construction", "Tear away tag", "Preshrunk fabric", "Comfortable classic fit"],
+        "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
+      },
+      "display_name": "Color Block Tee"
+    },
+    {
+      "product_key": "product_424594852",
+      "title": "Unisex Tee w/ Star Logo",
+      "image": "assets/images/Unisex Tee w Star Logo - Front - Black.jpg",
+      "display_price": "$30.00",
+      "variants": {
+        "Black": {
+          "image": "assets/images/Unisex Tee w Star Logo - Front - Black.jpg",
+          "sizes": {
+            "XS": {
+              "variant_id": 5634420422,
+              "price_cents": 3000
+            },
+            "S": {
+              "variant_id": 5634420423,
+              "price_cents": 3000
+            },
+            "M": {
+              "variant_id": 5634420424,
+              "price_cents": 3000
+            },
+            "L": {
+              "variant_id": 5634420425,
+              "price_cents": 3000
+            },
+            "XL": {
+              "variant_id": 5634420426,
+              "price_cents": 3000
+            },
+            "2XL": {
+              "variant_id": 5634420427,
+              "price_cents": 3000
+            }
+          },
+          "mockups": ["assets/images/Unisex Tee w Star Logo - Front - Black.jpg"]
         },
-        "mockups": ["assets/images/Die-cut Sticker w Star + Text - Front - Satin.jpg"]
-      }
+        "Dark Grey Heather": {
+          "image": "assets/images/Unisex Tee w Star Logo - Front - Dark Grey Heather.jpg",
+          "sizes": {
+            "XS": {
+              "variant_id": 5634420428,
+              "price_cents": 3000
+            },
+            "S": {
+              "variant_id": 5634420429,
+              "price_cents": 3000
+            },
+            "M": {
+              "variant_id": 5634420430,
+              "price_cents": 3000
+            },
+            "L": {
+              "variant_id": 5634420431,
+              "price_cents": 3000
+            },
+            "XL": {
+              "variant_id": 5634420432,
+              "price_cents": 3000
+            },
+            "2XL": {
+              "variant_id": 5634420433,
+              "price_cents": 3000
+            }
+          },
+          "mockups": ["assets/images/Unisex Tee w Star Logo - Front - Dark Grey Heather.jpg"]
+        }
+      },
+      "garment": {
+        "name": "Unisex T-shirt",
+        "material": "100% combed and ring-spun cotton",
+        "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
+        "fit": "Unisex",
+        "features": ["Side-seamed construction", "Tear away tag", "Preshrunk fabric", "Comfortable classic fit"],
+        "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
+      },
+      "display_name": "Star Logo Tee"
     },
-    "garment": {
-      "name": "Die-cut Vinyl Sticker",
-      "material": "Weather-resistant vinyl",
-      "features": [
-        "Die-cut shape",
-        "Weather-resistant and durable",
-        "UV-resistant inks",
-        "Dishwasher safe",
-        "Works on laptops, water bottles, cars, etc."
-      ],
-      "care": "Clean surface before applying. Apply firmly. Do not use abrasive cleaners."
+    {
+      "product_key": "product_421296994",
+      "title": "Unisex Tee w/ Text",
+      "image": "assets/images/Unisex Tee w Text - Front - Black.jpg",
+      "display_price": "$30.00",
+      "variants": {
+        "Black": {
+          "image": "assets/images/Unisex Tee w Text - Front - Black.jpg",
+          "sizes": {
+            "XS": {
+              "variant_id": 5634425974,
+              "price_cents": 3000
+            },
+            "S": {
+              "variant_id": 5634425975,
+              "price_cents": 3000
+            },
+            "M": {
+              "variant_id": 5634425976,
+              "price_cents": 3000
+            },
+            "L": {
+              "variant_id": 5634425977,
+              "price_cents": 3000
+            },
+            "XL": {
+              "variant_id": 5634425978,
+              "price_cents": 3000
+            },
+            "2XL": {
+              "variant_id": 5634425979,
+              "price_cents": 3000
+            }
+          },
+          "mockups": ["assets/images/Unisex Tee w Text - Front - Black.jpg"]
+        },
+        "Dark Grey Heather": {
+          "image": "assets/images/Unisex Tee w Text - Front - Dark Grey Heather.jpg",
+          "sizes": {
+            "XS": {
+              "variant_id": 5634425980,
+              "price_cents": 3000
+            },
+            "S": {
+              "variant_id": 5634425981,
+              "price_cents": 3000
+            },
+            "M": {
+              "variant_id": 5634425982,
+              "price_cents": 3000
+            },
+            "L": {
+              "variant_id": 5634425983,
+              "price_cents": 3000
+            },
+            "XL": {
+              "variant_id": 5634425984,
+              "price_cents": 3000
+            },
+            "2XL": {
+              "variant_id": 5634425985,
+              "price_cents": 3000
+            }
+          },
+          "mockups": ["assets/images/Unisex Tee w Text - Front - Dark Grey Heather.jpg"]
+        }
+      },
+      "garment": {
+        "name": "Unisex T-shirt",
+        "material": "100% combed and ring-spun cotton",
+        "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
+        "fit": "Unisex",
+        "features": ["Side-seamed construction", "Tear away tag", "Preshrunk fabric", "Comfortable classic fit"],
+        "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
+      },
+      "display_name": "Text Tee"
     },
-    "display_name": "Star + Text Sticker"
-  }
-]
+    {
+      "product_key": "product_425119947",
+      "title": "Unisex Long Sleeve Tee w/ Color Block Graphic",
+      "image": "assets/images/Unisex Long Sleeve Tee w Color Block Graphic - Front - Black.jpg",
+      "display_price": "$35.00",
+      "variants": {
+        "Black": {
+          "image": "assets/images/Unisex Long Sleeve Tee w Color Block Graphic - Front - Black.jpg",
+          "sizes": {
+            "XS": {
+              "variant_id": 5634409656,
+              "price_cents": 3500
+            },
+            "S": {
+              "variant_id": 5634409657,
+              "price_cents": 3500
+            },
+            "M": {
+              "variant_id": 5634409658,
+              "price_cents": 3500
+            },
+            "L": {
+              "variant_id": 5634409659,
+              "price_cents": 3500
+            },
+            "XL": {
+              "variant_id": 5634409660,
+              "price_cents": 3500
+            },
+            "2XL": {
+              "variant_id": 5634409661,
+              "price_cents": 3500
+            }
+          },
+          "mockups": ["assets/images/Unisex Long Sleeve Tee w Color Block Graphic - Front - Black.jpg"]
+        }
+      },
+      "garment": {
+        "name": "Unisex Long Sleeve T-shirt",
+        "material": "100% combed and ring-spun cotton",
+        "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
+        "fit": "Unisex",
+        "features": [
+          "Side-seamed construction",
+          "Tear away tag",
+          "Preshrunk fabric",
+          "Comfortable classic fit with full-length sleeves"
+        ],
+        "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
+      },
+      "display_name": "Color Block Long Sleeve"
+    },
+    {
+      "product_key": "product_425120143",
+      "title": "Unisex Long Sleeve Tee w/ Text",
+      "image": "assets/images/Unisex Long Sleeve Tee w Text - Front - Black.jpg",
+      "display_price": "$35.00",
+      "variants": {
+        "Black": {
+          "image": "assets/images/Unisex Long Sleeve Tee w Text - Front - Black.jpg",
+          "sizes": {
+            "XS": {
+              "variant_id": 5634423364,
+              "price_cents": 3500
+            },
+            "S": {
+              "variant_id": 5634423365,
+              "price_cents": 3500
+            },
+            "M": {
+              "variant_id": 5634423367,
+              "price_cents": 3500
+            },
+            "L": {
+              "variant_id": 5634423368,
+              "price_cents": 3500
+            },
+            "XL": {
+              "variant_id": 5634423369,
+              "price_cents": 3500
+            },
+            "2XL": {
+              "variant_id": 5634423370,
+              "price_cents": 3500
+            }
+          },
+          "mockups": ["assets/images/Unisex Long Sleeve Tee w Text - Front - Black.jpg"]
+        },
+        "Dark Grey Heather": {
+          "image": "assets/images/Unisex Long Sleeve Tee w Text - Front - Dark Grey Heather.jpg",
+          "sizes": {
+            "XS": {
+              "variant_id": 5634423371,
+              "price_cents": 3500
+            },
+            "S": {
+              "variant_id": 5634423372,
+              "price_cents": 3500
+            },
+            "M": {
+              "variant_id": 5634423373,
+              "price_cents": 3500
+            },
+            "L": {
+              "variant_id": 5634423374,
+              "price_cents": 3500
+            },
+            "XL": {
+              "variant_id": 5634423375,
+              "price_cents": 3500
+            },
+            "2XL": {
+              "variant_id": 5634423376,
+              "price_cents": 3500
+            }
+          },
+          "mockups": ["assets/images/Unisex Long Sleeve Tee w Text - Front - Dark Grey Heather.jpg"]
+        }
+      },
+      "garment": {
+        "name": "Unisex Long Sleeve T-shirt",
+        "material": "100% combed and ring-spun cotton",
+        "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
+        "fit": "Unisex",
+        "features": [
+          "Side-seamed construction",
+          "Tear away tag",
+          "Preshrunk fabric",
+          "Comfortable classic fit with full-length sleeves"
+        ],
+        "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
+      },
+      "display_name": "Text Long Sleeve"
+    },
+    {
+      "product_key": "product_425120097",
+      "title": "Unisex Long Sleeve Tee w/ Star Logo",
+      "image": "assets/images/Unisex Long Sleeve Tee w Star Logo - Front - Black.jpg",
+      "display_price": "$35.00",
+      "variants": {
+        "Black": {
+          "image": "assets/images/Unisex Long Sleeve Tee w Star Logo - Front - Black.jpg",
+          "sizes": {
+            "XS": {
+              "variant_id": 5634418723,
+              "price_cents": 3500
+            },
+            "S": {
+              "variant_id": 5634418724,
+              "price_cents": 3500
+            },
+            "M": {
+              "variant_id": 5634418725,
+              "price_cents": 3500
+            },
+            "L": {
+              "variant_id": 5634418726,
+              "price_cents": 3500
+            },
+            "XL": {
+              "variant_id": 5634418727,
+              "price_cents": 3500
+            },
+            "2XL": {
+              "variant_id": 5634418728,
+              "price_cents": 3500
+            }
+          },
+          "mockups": ["assets/images/Unisex Long Sleeve Tee w Star Logo - Front - Black.jpg"]
+        },
+        "Dark Grey Heather": {
+          "image": "assets/images/Unisex Long Sleeve Tee w Star Logo - Front - Dark Grey Heather.jpg",
+          "sizes": {
+            "XS": {
+              "variant_id": 5634418729,
+              "price_cents": 3500
+            },
+            "S": {
+              "variant_id": 5634418730,
+              "price_cents": 3500
+            },
+            "M": {
+              "variant_id": 5634418731,
+              "price_cents": 3500
+            },
+            "L": {
+              "variant_id": 5634418732,
+              "price_cents": 3500
+            },
+            "XL": {
+              "variant_id": 5634418733,
+              "price_cents": 3500
+            },
+            "2XL": {
+              "variant_id": 5634418734,
+              "price_cents": 3500
+            }
+          },
+          "mockups": ["assets/images/Unisex Long Sleeve Tee w Star Logo - Front - Dark Grey Heather.jpg"]
+        }
+      },
+      "garment": {
+        "name": "Unisex Long Sleeve T-shirt",
+        "material": "100% combed and ring-spun cotton",
+        "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
+        "fit": "Unisex",
+        "features": [
+          "Side-seamed construction",
+          "Tear away tag",
+          "Preshrunk fabric",
+          "Comfortable classic fit with full-length sleeves"
+        ],
+        "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
+      },
+      "display_name": "Star Logo Long Sleeve"
+    },
+    {
+      "product_key": "product_425256681",
+      "title": "Unisex Hoodie w/ Color Block Graphic",
+      "image": "assets/images/Unisex Hoodie w Color Block Graphic - Front - Black.jpg",
+      "display_price": "$50.00",
+      "variants": {
+        "Black": {
+          "image": "assets/images/Unisex Hoodie w Color Block Graphic - Front - Black.jpg",
+          "sizes": {
+            "S": {
+              "variant_id": 5634413617,
+              "price_cents": 5000
+            },
+            "M": {
+              "variant_id": 5634413618,
+              "price_cents": 5000
+            },
+            "L": {
+              "variant_id": 5634413619,
+              "price_cents": 5000
+            },
+            "XL": {
+              "variant_id": 5634413620,
+              "price_cents": 5000
+            },
+            "2XL": {
+              "variant_id": 5634413621,
+              "price_cents": 5000
+            }
+          },
+          "mockups": ["assets/images/Unisex Hoodie w Color Block Graphic - Front - Black.jpg"]
+        }
+      },
+      "garment": {
+        "name": "Unisex Hoodie",
+        "material": "80% combed and ring-spun cotton, 20% polyester",
+        "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
+        "fit": "Unisex",
+        "features": [
+          "Double-lined drawcord hood",
+          "Front pouch pocket",
+          "Tear away tag",
+          "Preshrunk fabric",
+          "Comfortable warmth and style"
+        ],
+        "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
+      },
+      "display_name": "Color Block Hoodie"
+    },
+    {
+      "product_key": "product_425256878",
+      "title": "Unisex Hoodie w/ Star Logo",
+      "image": "assets/images/Unisex Hoodie w Star Logo - Front - Black.jpg",
+      "display_price": "$50.00",
+      "variants": {
+        "Black": {
+          "image": "assets/images/Unisex Hoodie w Star Logo - Front - Black.jpg",
+          "sizes": {
+            "S": {
+              "variant_id": 5634416233,
+              "price_cents": 5000
+            },
+            "M": {
+              "variant_id": 5634416234,
+              "price_cents": 5000
+            },
+            "L": {
+              "variant_id": 5634416235,
+              "price_cents": 5000
+            },
+            "XL": {
+              "variant_id": 5634416236,
+              "price_cents": 5000
+            },
+            "2XL": {
+              "variant_id": 5634416237,
+              "price_cents": 5000
+            }
+          },
+          "mockups": ["assets/images/Unisex Hoodie w Star Logo - Front - Black.jpg"]
+        }
+      },
+      "garment": {
+        "name": "Unisex Hoodie",
+        "material": "80% combed and ring-spun cotton, 20% polyester",
+        "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
+        "fit": "Unisex",
+        "features": [
+          "Double-lined drawcord hood",
+          "Front pouch pocket",
+          "Tear away tag",
+          "Preshrunk fabric",
+          "Comfortable warmth and style"
+        ],
+        "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
+      },
+      "display_name": "Star Logo Hoodie"
+    },
+    {
+      "product_key": "product_425256483",
+      "title": "Unisex Hoodie w/ Text",
+      "image": "assets/images/Unisex Hoodie w Text - Front - Black.jpg",
+      "display_price": "$50.00",
+      "variants": {
+        "Black": {
+          "image": "assets/images/Unisex Hoodie w Text - Front - Black.jpg",
+          "sizes": {
+            "S": {
+              "variant_id": 5634424707,
+              "price_cents": 5000
+            },
+            "M": {
+              "variant_id": 5634424708,
+              "price_cents": 5000
+            },
+            "L": {
+              "variant_id": 5634424709,
+              "price_cents": 5000
+            },
+            "XL": {
+              "variant_id": 5634424710,
+              "price_cents": 5000
+            },
+            "2XL": {
+              "variant_id": 5634424711,
+              "price_cents": 5000
+            }
+          },
+          "mockups": ["assets/images/Unisex Hoodie w Text - Front - Black.jpg"]
+        }
+      },
+      "garment": {
+        "name": "Unisex Hoodie",
+        "material": "80% combed and ring-spun cotton, 20% polyester",
+        "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
+        "fit": "Unisex",
+        "features": [
+          "Double-lined drawcord hood",
+          "Front pouch pocket",
+          "Tear away tag",
+          "Preshrunk fabric",
+          "Comfortable warmth and style"
+        ],
+        "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
+      },
+      "display_name": "Text Hoodie"
+    },
+    {
+      "product_key": "product_425107540",
+      "title": "Unisex Crewneck Sweatshirt w/ Color Block Graphic",
+      "image": "assets/images/Unisex Crewneck Sweatshirt w Color Block Graphic - Front - Black.jpg",
+      "display_price": "$45.00",
+      "variants": {
+        "Black": {
+          "image": "assets/images/Unisex Crewneck Sweatshirt w Color Block Graphic - Front - Black.jpg",
+          "sizes": {
+            "S": {
+              "variant_id": 5634412181,
+              "price_cents": 4500
+            },
+            "M": {
+              "variant_id": 5634412182,
+              "price_cents": 4500
+            },
+            "L": {
+              "variant_id": 5634412183,
+              "price_cents": 4500
+            },
+            "XL": {
+              "variant_id": 5634412184,
+              "price_cents": 4500
+            },
+            "2XL": {
+              "variant_id": 5634412185,
+              "price_cents": 4500
+            }
+          },
+          "mockups": ["assets/images/Unisex Crewneck Sweatshirt w Color Block Graphic - Front - Black.jpg"]
+        }
+      },
+      "garment": {
+        "name": "Unisex Crewneck Sweatshirt",
+        "material": "80% combed and ring-spun cotton, 20% polyester",
+        "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
+        "fit": "Unisex",
+        "features": ["Crew neckline", "Tear away tag", "Preshrunk fabric", "Classic comfortable fit"],
+        "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
+      },
+      "display_name": "Color Block Crewneck"
+    },
+    {
+      "product_key": "product_425107850",
+      "title": "Unisex Crewneck Sweatshirt w/ Text",
+      "image": "assets/images/Unisex Crewneck Sweatshirt w Text - Front - Black.jpg",
+      "display_price": "$45.00",
+      "variants": {
+        "Black": {
+          "image": "assets/images/Unisex Crewneck Sweatshirt w Text - Front - Black.jpg",
+          "sizes": {
+            "S": {
+              "variant_id": 5634421989,
+              "price_cents": 4500
+            },
+            "M": {
+              "variant_id": 5634421990,
+              "price_cents": 4500
+            },
+            "L": {
+              "variant_id": 5634421991,
+              "price_cents": 4500
+            },
+            "XL": {
+              "variant_id": 5634421992,
+              "price_cents": 4500
+            },
+            "2XL": {
+              "variant_id": 5634421993,
+              "price_cents": 4500
+            }
+          },
+          "mockups": ["assets/images/Unisex Crewneck Sweatshirt w Text - Front - Black.jpg"]
+        },
+        "Pepper": {
+          "image": "assets/images/Unisex Crewneck Sweatshirt w Text - Front - Pepper.jpg",
+          "sizes": {
+            "S": {
+              "variant_id": 5634421994,
+              "price_cents": 4500
+            },
+            "M": {
+              "variant_id": 5634421995,
+              "price_cents": 4500
+            },
+            "L": {
+              "variant_id": 5634421996,
+              "price_cents": 4500
+            },
+            "XL": {
+              "variant_id": 5634421997,
+              "price_cents": 4500
+            },
+            "2XL": {
+              "variant_id": 5634421998,
+              "price_cents": 4500
+            }
+          },
+          "mockups": ["assets/images/Unisex Crewneck Sweatshirt w Text - Front - Pepper.jpg"]
+        }
+      },
+      "garment": {
+        "name": "Unisex Crewneck Sweatshirt",
+        "material": "80% combed and ring-spun cotton, 20% polyester",
+        "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
+        "fit": "Unisex",
+        "features": ["Crew neckline", "Tear away tag", "Preshrunk fabric", "Classic comfortable fit"],
+        "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
+      },
+      "display_name": "Text Crewneck"
+    },
+    {
+      "product_key": "product_425107671",
+      "title": "Unisex Crewneck Sweatshirt w/ Star Logo",
+      "image": "assets/images/Unisex Crewneck Sweatshirt w Star Logo - Front - Black.jpg",
+      "display_price": "$45.00",
+      "variants": {
+        "Black": {
+          "image": "assets/images/Unisex Crewneck Sweatshirt w Star Logo - Front - Black.jpg",
+          "sizes": {
+            "S": {
+              "variant_id": 5634414786,
+              "price_cents": 4500
+            },
+            "M": {
+              "variant_id": 5634414787,
+              "price_cents": 4500
+            },
+            "L": {
+              "variant_id": 5634414788,
+              "price_cents": 4500
+            },
+            "XL": {
+              "variant_id": 5634414789,
+              "price_cents": 4500
+            },
+            "2XL": {
+              "variant_id": 5634414790,
+              "price_cents": 4500
+            }
+          },
+          "mockups": ["assets/images/Unisex Crewneck Sweatshirt w Star Logo - Front - Black.jpg"]
+        },
+        "Pepper": {
+          "image": "assets/images/Unisex Crewneck Sweatshirt w Star Logo - Front - Pepper.jpg",
+          "sizes": {
+            "S": {
+              "variant_id": 5634414791,
+              "price_cents": 4500
+            },
+            "M": {
+              "variant_id": 5634414792,
+              "price_cents": 4500
+            },
+            "L": {
+              "variant_id": 5634414793,
+              "price_cents": 4500
+            },
+            "XL": {
+              "variant_id": 5634414794,
+              "price_cents": 4500
+            },
+            "2XL": {
+              "variant_id": 5634414795,
+              "price_cents": 4500
+            }
+          },
+          "mockups": ["assets/images/Unisex Crewneck Sweatshirt w Star Logo - Front - Pepper.jpg"]
+        }
+      },
+      "garment": {
+        "name": "Unisex Crewneck Sweatshirt",
+        "material": "80% combed and ring-spun cotton, 20% polyester",
+        "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
+        "fit": "Unisex",
+        "features": ["Crew neckline", "Tear away tag", "Preshrunk fabric", "Classic comfortable fit"],
+        "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
+      },
+      "display_name": "Star Logo Crewneck"
+    },
+    {
+      "product_key": "product_424963286",
+      "title": "Snapback Hat w/ Embroidery Star Logo",
+      "image": "assets/images/Snapback Hat w Embroidery Star Logo - Front - Black.jpg",
+      "display_price": "$25.00",
+      "variants": {
+        "Black": {
+          "image": "assets/images/Snapback Hat w Embroidery Star Logo - Front - Black.jpg",
+          "sizes": {
+            "One Size": {
+              "variant_id": 5242015846,
+              "price_cents": 2500
+            }
+          },
+          "mockups": ["assets/images/Snapback Hat w Embroidery Star Logo - Front - Black.jpg"]
+        },
+        "Black/ Silver": {
+          "image": "assets/images/Snapback Hat w Embroidery Star Logo - Front - Black Silver.jpg",
+          "sizes": {
+            "One Size": {
+              "variant_id": 5242015847,
+              "price_cents": 2500
+            }
+          },
+          "mockups": ["assets/images/Snapback Hat w Embroidery Star Logo - Front - Black Silver.jpg"],
+          "label": "Black / Silver"
+        }
+      },
+      "garment": {
+        "name": "Snapback Cap",
+        "material": "100% cotton twill",
+        "fit": "One size fits most",
+        "features": ["Structured 6-panel cap", "Adjustable snapback closure", "Curved bill", "Embroidered design"],
+        "care": "Spot clean or hand wash. Air dry."
+      },
+      "display_name": "Star Logo Snapback"
+    },
+    {
+      "product_key": "product_421115401",
+      "title": "Snapback Hat w/ Embroidery Text",
+      "image": "assets/images/Snapback Hat w Embroidery Text - Front - Black.jpg",
+      "display_price": "$25.00",
+      "variants": {
+        "Black": {
+          "image": "assets/images/Snapback Hat w Embroidery Text - Front - Black.jpg",
+          "sizes": {
+            "One Size": {
+              "variant_id": 5209549648,
+              "price_cents": 2500
+            }
+          },
+          "mockups": ["assets/images/Snapback Hat w Embroidery Text - Front - Black.jpg"]
+        },
+        "Black/ Silver": {
+          "image": "assets/images/Snapback Hat w Embroidery Text - Front - Black Silver.jpg",
+          "sizes": {
+            "One Size": {
+              "variant_id": 5209549649,
+              "price_cents": 2500
+            }
+          },
+          "mockups": ["assets/images/Snapback Hat w Embroidery Text - Front - Black Silver.jpg"],
+          "label": "Black / Silver"
+        }
+      },
+      "garment": {
+        "name": "Snapback Cap",
+        "material": "100% cotton twill",
+        "fit": "One size fits most",
+        "features": ["Structured 6-panel cap", "Adjustable snapback closure", "Curved bill", "Embroidered design"],
+        "care": "Spot clean or hand wash. Air dry."
+      },
+      "display_name": "Text Snapback"
+    },
+    {
+      "product_key": "product_421115397",
+      "title": "Trucker Cap w/ Star Logo",
+      "image": "assets/images/Trucker Cap w Star Logo - Front - Black & White.jpg",
+      "display_price": "$22.00",
+      "variants": {
+        "Black & White": {
+          "image": "assets/images/Trucker Cap w Star Logo - Front - Black & White.jpg",
+          "sizes": {
+            "One Size": {
+              "variant_id": 5209549634,
+              "price_cents": 2200
+            }
+          },
+          "mockups": ["assets/images/Trucker Cap w Star Logo - Front - Black & White.jpg"],
+          "label": "Black / White"
+        }
+      },
+      "garment": {
+        "name": "Trucker Cap",
+        "material": "100% cotton twill front, mesh back panels",
+        "fit": "One size fits most",
+        "features": [
+          "6-panel trucker style",
+          "Mesh back for breathability",
+          "Adjustable snapback closure",
+          "Curved bill",
+          "Embroidered design"
+        ],
+        "care": "Spot clean or hand wash. Air dry."
+      },
+      "display_name": "Star Logo Trucker Cap"
+    },
+    {
+      "product_key": "product_421115396",
+      "title": "Trucker Cap w/ Text",
+      "image": "assets/images/Trucker Cap w Text - Front - Black & White.jpg",
+      "display_price": "$22.00",
+      "variants": {
+        "Black & White": {
+          "image": "assets/images/Trucker Cap w Text - Front - Black & White.jpg",
+          "sizes": {
+            "One Size": {
+              "variant_id": 5209549633,
+              "price_cents": 2200
+            }
+          },
+          "mockups": ["assets/images/Trucker Cap w Text - Front - Black & White.jpg"],
+          "label": "Black / White"
+        }
+      },
+      "garment": {
+        "name": "Trucker Cap",
+        "material": "100% cotton twill front, mesh back panels",
+        "fit": "One size fits most",
+        "features": [
+          "6-panel trucker style",
+          "Mesh back for breathability",
+          "Adjustable snapback closure",
+          "Curved bill",
+          "Embroidered design"
+        ],
+        "care": "Spot clean or hand wash. Air dry."
+      },
+      "display_name": "Text Trucker Cap"
+    },
+    {
+      "product_key": "product_421115395",
+      "title": "Die-cut Sticker w/ Text",
+      "image": "assets/images/Die-cut Sticker w Text - Front - Satin.jpg",
+      "display_price": "$4.50",
+      "variants": {
+        "Satin": {
+          "image": "assets/images/Die-cut Sticker w Text - Front - Satin.jpg",
+          "sizes": {
+            "2x2": {
+              "variant_id": 5209549629,
+              "price_cents": 450
+            },
+            "3x3": {
+              "variant_id": 5209549630,
+              "price_cents": 550
+            }
+          },
+          "mockups": ["assets/images/Die-cut Sticker w Text - Front - Satin.jpg"]
+        }
+      },
+      "garment": {
+        "name": "Die-cut Vinyl Sticker",
+        "material": "Weather-resistant vinyl",
+        "features": [
+          "Die-cut shape",
+          "Weather-resistant and durable",
+          "UV-resistant inks",
+          "Dishwasher safe",
+          "Works on laptops, water bottles, cars, etc."
+        ],
+        "care": "Clean surface before applying. Apply firmly. Do not use abrasive cleaners."
+      },
+      "display_name": "Text Sticker"
+    },
+    {
+      "product_key": "product_421115394",
+      "title": "Die-cut Sticker w/ Star + Text",
+      "image": "assets/images/Die-cut Sticker w Star + Text - Front - Satin.jpg",
+      "display_price": "$4.50",
+      "variants": {
+        "Satin": {
+          "image": "assets/images/Die-cut Sticker w Star + Text - Front - Satin.jpg",
+          "sizes": {
+            "2x2": {
+              "variant_id": 5209549609,
+              "price_cents": 450
+            },
+            "3x3": {
+              "variant_id": 5209549613,
+              "price_cents": 550
+            }
+          },
+          "mockups": ["assets/images/Die-cut Sticker w Star + Text - Front - Satin.jpg"]
+        }
+      },
+      "garment": {
+        "name": "Die-cut Vinyl Sticker",
+        "material": "Weather-resistant vinyl",
+        "features": [
+          "Die-cut shape",
+          "Weather-resistant and durable",
+          "UV-resistant inks",
+          "Dishwasher safe",
+          "Works on laptops, water bottles, cars, etc."
+        ],
+        "care": "Clean surface before applying. Apply firmly. Do not use abrasive cleaners."
+      },
+      "display_name": "Star + Text Sticker"
+    }
+  ]
+}
