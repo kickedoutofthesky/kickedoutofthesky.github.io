@@ -35,24 +35,28 @@ describe("Form field focus style", () => {
     // Fields can only take focus once the cart has rendered (the summary is hidden until then)
     cy.get("[data-testid='cart-item']").should("be.visible");
     cy.get("#shipping-country option").should("have.length.greaterThan", 1);
+    cy.openShippingCountry();
     cy.get("#shipping-country").focus().should("have.focus");
     // Let any focus transition finish before taking the cart's style as the reference
-    cy.get("#shipping-country").should($el => expect(getComputedStyle($el[0]).boxShadow).to.include("225, 0, 152"));
-    cy.get("#shipping-country").then($el => {
-      const cartStyle = styleOf($el[0]);
-      expect(cartStyle.outlineStyle, "cart outline").to.eq("solid");
-      expect(cartStyle.outlineColor, "cart outline colour").to.eq("rgb(225, 0, 152)");
+    cy.accentRgb().then(accent => {
+      const accentParts = accent.slice(4, -1);
+      cy.get("#shipping-country").should($el => expect(getComputedStyle($el[0]).boxShadow).to.include(accentParts));
+      cy.get("#shipping-country").then($el => {
+        const cartStyle = styleOf($el[0]);
+        expect(cartStyle.outlineStyle, "cart outline").to.eq("solid");
+        expect(cartStyle.outlineColor, "cart outline colour").to.eq(accent);
 
-      cy.visitWith("/store/product.html?key=product_421296994");
-      cy.get("[data-testid='product-title']").should("be.visible");
-      ["#color", "#size", "#quantity"].forEach(selector => {
-        expectFocusedLike(selector, cartStyle);
-      });
+        cy.visitWith("/store/product.html?key=product_421296994");
+        cy.get("[data-testid='product-title']").should("be.visible");
+        ["#color", "#size", "#quantity"].forEach(selector => {
+          expectFocusedLike(selector, cartStyle);
+        });
 
-      cy.visitWith("/store/order-status.html", { onBeforeLoad: win => win.sessionStorage.clear() });
-      cy.get("#search-form").should("be.visible");
-      ["#printful-order-id", "#email"].forEach(selector => {
-        expectFocusedLike(selector, cartStyle);
+        cy.visitWith("/store/order-status.html", { onBeforeLoad: win => win.sessionStorage.clear() });
+        cy.get("#search-form").should("be.visible");
+        ["#printful-order-id", "#email"].forEach(selector => {
+          expectFocusedLike(selector, cartStyle);
+        });
       });
     });
   });

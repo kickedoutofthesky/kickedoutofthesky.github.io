@@ -61,7 +61,7 @@ function createCartBurst() {
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
+      color: var(--accent-contrast);
       font-weight: bold;
       font-size: 1.2rem;
       z-index: 9999;

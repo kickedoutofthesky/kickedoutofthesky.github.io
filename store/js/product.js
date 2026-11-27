@@ -34,6 +34,135 @@ let dragStartY = 0;
 let dragStartPanX = 0;
 let dragStartPanY = 0;
 
+// Size guide data for different garment types
+const GARMENT_SIZE_GUIDES = {
+  "Unisex T-shirt": {
+    name: "T-Shirt",
+    sizes: [
+      { size: "XS", chestIn: "15.75", chestCm: "40", lengthIn: "27", lengthCm: "68.5" },
+      { size: "S", chestIn: "17.75", chestCm: "45", lengthIn: "28", lengthCm: "71" },
+      { size: "M", chestIn: "19.75", chestCm: "50", lengthIn: "28.5", lengthCm: "72.5" },
+      { size: "L", chestIn: "21.75", chestCm: "55", lengthIn: "29", lengthCm: "73.5" },
+      { size: "XL", chestIn: "23.75", chestCm: "60", lengthIn: "29.5", lengthCm: "75" },
+      { size: "2XL", chestIn: "25.75", chestCm: "65", lengthIn: "30", lengthCm: "76" },
+    ],
+  },
+  "Unisex Long Sleeve T-shirt": {
+    name: "Long Sleeve T-Shirt",
+    sizes: [
+      { size: "XS", chestIn: "15.75", chestCm: "40", lengthIn: "27", lengthCm: "68.5" },
+      { size: "S", chestIn: "17.75", chestCm: "45", lengthIn: "28", lengthCm: "71" },
+      { size: "M", chestIn: "19.75", chestCm: "50", lengthIn: "28.5", lengthCm: "72.5" },
+      { size: "L", chestIn: "21.75", chestCm: "55", lengthIn: "29", lengthCm: "73.5" },
+      { size: "XL", chestIn: "23.75", chestCm: "60", lengthIn: "29.5", lengthCm: "75" },
+      { size: "2XL", chestIn: "25.75", chestCm: "65", lengthIn: "30", lengthCm: "76" },
+    ],
+  },
+  "Unisex Crewneck Sweatshirt": {
+    name: "Crewneck Sweatshirt",
+    sizes: [
+      { size: "S", chestIn: "19.5", chestCm: "49.5", lengthIn: "27", lengthCm: "68.5" },
+      { size: "M", chestIn: "21.5", chestCm: "54.5", lengthIn: "28", lengthCm: "71" },
+      { size: "L", chestIn: "23.5", chestCm: "59.5", lengthIn: "29", lengthCm: "73.5" },
+      { size: "XL", chestIn: "25.5", chestCm: "64.5", lengthIn: "30", lengthCm: "76" },
+      { size: "2XL", chestIn: "27.5", chestCm: "69.5", lengthIn: "31", lengthCm: "78.5" },
+    ],
+  },
+  "Unisex Hoodie": {
+    name: "Hoodie",
+    sizes: [
+      { size: "S", chestIn: "19.5", chestCm: "49.5", lengthIn: "27.75", lengthCm: "70.5" },
+      { size: "M", chestIn: "21.5", chestCm: "54.5", lengthIn: "28.75", lengthCm: "73" },
+      { size: "L", chestIn: "23.5", chestCm: "59.5", lengthIn: "29.75", lengthCm: "75.5" },
+      { size: "XL", chestIn: "25.5", chestCm: "64.5", lengthIn: "30.75", lengthCm: "78" },
+      { size: "2XL", chestIn: "27.5", chestCm: "69.5", lengthIn: "31.75", lengthCm: "80.5" },
+    ],
+  },
+};
+
+// Get size guide for current product based on garment name
+function getSizeGuideForProduct() {
+  if (!currentProduct) return null;
+  const garmentName = currentProduct.garment?.name;
+  return garmentName ? GARMENT_SIZE_GUIDES[garmentName] : null;
+}
+
+// Show size guide modal
+function showSizeGuide() {
+  const modal = document.getElementById("size-guide-modal");
+  if (!modal) return;
+
+  const sizeGuide = getSizeGuideForProduct();
+  if (!sizeGuide) {
+    // Hide the button if no guide exists
+    return;
+  }
+
+  const content = document.getElementById("size-guide-content");
+  if (content) {
+    const tableHtml = `
+      <p style="margin-bottom: 20px; color: #ccc;">Measurements are approximate. Fit may vary by fabric.</p>
+      <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+        <thead>
+          <tr style="border-bottom: 2px solid var(--accent);">
+            <th style="padding: 12px; text-align: left; color: var(--accent);">Size</th>
+            <th style="padding: 12px; text-align: center;">Chest (in)</th>
+            <th style="padding: 12px; text-align: center;">Chest (cm)</th>
+            <th style="padding: 12px; text-align: center;">Length (in)</th>
+            <th style="padding: 12px; text-align: center;">Length (cm)</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${sizeGuide.sizes
+            .map(
+              (row, idx) => `
+            <tr style="border-bottom: 1px solid #333; background: ${idx % 2 === 0 ? "#0a0a0a" : "#1a1a1a"};">
+              <td style="padding: 12px; font-weight: bold; color: var(--accent);">${row.size}</td>
+              <td style="padding: 12px; text-align: center;">${row.chestIn}"</td>
+              <td style="padding: 12px; text-align: center;">${row.chestCm} cm</td>
+              <td style="padding: 12px; text-align: center;">${row.lengthIn}"</td>
+              <td style="padding: 12px; text-align: center;">${row.lengthCm} cm</td>
+            </tr>
+          `
+            )
+            .join("")}
+        </tbody>
+      </table>
+    `;
+    content.innerHTML = tableHtml;
+  }
+
+  modal.style.display = "flex";
+
+  // Focus the close button for accessibility and Escape key support
+  const closeBtn = modal.querySelector('button[data-action="close-size-guide"]');
+  if (closeBtn) {
+    closeBtn.focus();
+  }
+
+  // Handle Escape key
+  const handleEscape = e => {
+    if (e.key === "Escape") {
+      closeSizeGuide();
+      document.removeEventListener("keydown", handleEscape);
+    }
+  };
+  document.addEventListener("keydown", handleEscape);
+  modal.dataset.escapeListener = "true";
+}
+
+// Close size guide modal
+function closeSizeGuide() {
+  const modal = document.getElementById("size-guide-modal");
+  if (modal) {
+    modal.style.display = "none";
+    // Clean up escape listener
+    if (modal.dataset.escapeListener) {
+      delete modal.dataset.escapeListener;
+    }
+  }
+}
+
 // Get the list of images for the current color (mockups array or fallback to single image)
 function getColorImages() {
   if (!currentProduct) return [];
@@ -444,13 +573,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     // Add ProductSchema markup
     try {
       const priceRange = getPriceRange(product);
+      const schemaName = product.display_name || product.title;
       const schemaScript = document.createElement("script");
       schemaScript.type = "application/ld+json";
       schemaScript.textContent = JSON.stringify({
         "@context": "https://schema.org/",
         "@type": "Product",
-        name: product.title,
-        description: `${product.title} - Official Kicked Out of the Sky merchandise. Available in multiple colors and sizes.`,
+        name: schemaName,
+        description: `${schemaName} - Official Kicked Out of the Sky merchandise. Available in multiple colors and sizes.`,
         image: `https://www.kickedoutofthesky.com/store/${encodeURI(product.image)}`,
         brand: {
           "@type": "Brand",
@@ -477,15 +607,21 @@ document.addEventListener("DOMContentLoaded", async () => {
       const productImageUrl = `${baseUrl}${encodeURI(product.image)}`;
       const productDescription = `${product.title} - Official Kicked Out of the Sky merchandise. Available in multiple colors and sizes.`;
 
-      document.title = `${product.title} | Kicked Out of the Sky Store`;
+      document.title = `${product.display_name || product.title} | Kicked Out of the Sky Store`;
 
       const metaUpdates = {
         'meta[name="description"]': { attr: "content", value: productDescription },
-        'meta[property="og:title"]': { attr: "content", value: `${product.title} | Kicked Out of the Sky Store` },
+        'meta[property="og:title"]': {
+          attr: "content",
+          value: `${product.display_name || product.title} | Kicked Out of the Sky Store`,
+        },
         'meta[property="og:description"]': { attr: "content", value: productDescription },
         'meta[property="og:url"]': { attr: "content", value: productUrl },
         'meta[property="og:image"]': { attr: "content", value: productImageUrl },
-        'meta[name="twitter:title"]': { attr: "content", value: `${product.title} | Kicked Out of the Sky Store` },
+        'meta[name="twitter:title"]': {
+          attr: "content",
+          value: `${product.display_name || product.title} | Kicked Out of the Sky Store`,
+        },
         'meta[name="twitter:description"]': { attr: "content", value: productDescription },
         'link[rel="canonical"]': { attr: "href", value: productUrl },
       };
@@ -514,7 +650,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         <div class="col-md-7">
             <div class="product-detail-image" style="position: relative;">
               <div id="product-image-container" style="position: relative; overflow: hidden; border-radius: 0.375rem; width: 100%; height: 100%;">
-                <img loading="lazy" id="product-image" data-testid="product-image" src="${encodeURI(defaultImage)}" alt="${product.title}" class="rounded" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.1s ease; transform-origin: center center; user-select: none; -webkit-user-drag: none;">
+                <img loading="lazy" id="product-image" data-testid="product-image" src="${encodeURI(defaultImage)}" alt="${product.display_name || product.title}" class="rounded" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.1s ease; transform-origin: center center; user-select: none; -webkit-user-drag: none;">
               </div>
 
               <!-- Zoom Level Display (above zoom controls) -->
@@ -549,7 +685,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           </div>
           <div class="col-md-5">
             <div class="product-detail-info" style="text-align: left;">
-              <h1 class="mb-3" data-testid="product-title">${product.title}</h1>
+              <h1 class="mb-3" data-testid="product-title">${product.display_name || product.title}</h1>
               <p class="product-detail-price fs-4 mb-4 text-accent" id="price-display" data-testid="product-price">${priceDisplay}</p>
 
               <form style="margin-bottom: 30px;">
@@ -580,10 +716,23 @@ document.addEventListener("DOMContentLoaded", async () => {
                 </div>
               </div>
 
-              <button type="button" id="add-to-cart-btn" class="btn btn-warning btn-lg fw-bold" onclick="addToCart()" disabled>
+              <button type="button" id="add-to-cart-btn" class="btn btn-warning btn-lg fw-bold" onclick="addToCart()" aria-describedby="size-hint-text" disabled>
                 Add to Cart
               </button>
+              <div id="size-hint-text" class="form-text" style="display: none; margin-top: 12px; color: #999;">
+                Choose a size to add to cart.
+              </div>
+              <p class="form-text" style="margin-top: 16px; color: #999; font-size: 0.95rem;">
+                Made to order. Ships worldwide in about 3–6 business days after production.
+              </p>
               </form>
+
+              <!-- Size Guide -->
+              <div style="margin-bottom: 24px;">
+                <button type="button" id="size-guide-btn" class="btn btn-sm btn-outline-secondary" style="text-decoration: none; padding: 6px 12px; font-size: 0.95rem;">
+                  Size Guide
+                </button>
+              </div>
 
               <!-- Garment Specifications -->
               ${generateGarmentSection(product)}
@@ -591,6 +740,58 @@ document.addEventListener("DOMContentLoaded", async () => {
           </div>
         </div>
     `;
+
+    // Add size guide modal to the page
+    const sizeGuideModal = document.createElement("div");
+    sizeGuideModal.id = "size-guide-modal";
+    sizeGuideModal.setAttribute("role", "dialog");
+    sizeGuideModal.setAttribute("aria-modal", "true");
+    sizeGuideModal.setAttribute("aria-labelledby", "size-guide-title");
+    sizeGuideModal.style.cssText = `
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    `;
+    sizeGuideModal.innerHTML = `
+      <div style="background: #1a1a1a; color: #fff; border-radius: 8px; padding: 32px; max-width: 600px; max-height: 80vh; overflow-y: auto; position: relative;">
+        <button data-action="close-size-guide" style="position: absolute; top: 16px; right: 16px; background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; padding: 0; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">×</button>
+        <h2 style="margin-bottom: 24px; color: var(--accent);" id="size-guide-title">Size Guide</h2>
+        <div id="size-guide-content"></div>
+      </div>
+    `;
+    document.body.appendChild(sizeGuideModal);
+
+    // Close modal when clicking outside
+    sizeGuideModal.addEventListener("click", e => {
+      if (e.target === sizeGuideModal) {
+        closeSizeGuide();
+      }
+    });
+
+    // Set up Size Guide button and modal close button event listeners
+    const sizeGuideBtn = document.getElementById("size-guide-btn");
+    const closeModalBtn = sizeGuideModal.querySelector('button[data-action="close-size-guide"]');
+
+    if (sizeGuideBtn) {
+      // Hide size guide button if no size guide available
+      const sizeGuide = getSizeGuideForProduct();
+      if (!sizeGuide) {
+        sizeGuideBtn.style.display = "none";
+      } else {
+        sizeGuideBtn.addEventListener("click", showSizeGuide);
+      }
+    }
+
+    if (closeModalBtn) {
+      closeModalBtn.addEventListener("click", closeSizeGuide);
+    }
 
     // Check for pre-selected variant from URL (e.g. from cart click)
     const urlColor = params.get("color");
@@ -749,6 +950,7 @@ function checkFormComplete() {
   const colorSelect = document.getElementById("color");
   const sizeSelect = document.getElementById("size");
   const button = document.getElementById("add-to-cart-btn");
+  const sizeHint = document.getElementById("size-hint-text");
 
   if (!sizeSelect || !button) return;
 
@@ -761,8 +963,10 @@ function checkFormComplete() {
   // Enable button only if both are valid
   if (colorValid && sizeValid) {
     button.disabled = false;
+    if (sizeHint) sizeHint.style.display = "none";
   } else {
     button.disabled = true;
+    if (sizeHint && !sizeValid) sizeHint.style.display = "block";
   }
 }
 

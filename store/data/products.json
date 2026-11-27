@@ -39,11 +39,12 @@
     "garment": {
       "name": "Unisex T-shirt",
       "material": "100% combed and ring-spun cotton",
-      "weight": "6 oz/yd² (203 g/m²)",
+      "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
       "fit": "Unisex",
       "features": ["Side-seamed construction", "Tear away tag", "Preshrunk fabric", "Comfortable classic fit"],
       "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    }
+    },
+    "display_name": "Happiness Is Overrated Tee"
   },
   {
     "product_key": "product_492419174",
@@ -85,7 +86,7 @@
     "garment": {
       "name": "Unisex Long Sleeve T-shirt",
       "material": "100% combed and ring-spun cotton",
-      "weight": "6 oz/yd² (203 g/m²)",
+      "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
       "fit": "Unisex",
       "features": [
         "Side-seamed construction",
@@ -94,7 +95,8 @@
         "Comfortable classic fit with full-length sleeves"
       ],
       "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    }
+    },
+    "display_name": "Happiness Is Overrated Long Sleeve"
   },
   {
     "product_key": "product_492420288",
@@ -132,7 +134,7 @@
     "garment": {
       "name": "Unisex Hoodie",
       "material": "80% combed and ring-spun cotton, 20% polyester",
-      "weight": "9 oz/yd² (305 g/m²)",
+      "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
       "fit": "Unisex",
       "features": [
         "Double-lined drawcord hood",
@@ -142,7 +144,8 @@
         "Comfortable warmth and style"
       ],
       "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    }
+    },
+    "display_name": "Happiness Is Overrated Hoodie"
   },
   {
     "product_key": "product_492420816",
@@ -180,11 +183,12 @@
     "garment": {
       "name": "Unisex Crewneck Sweatshirt",
       "material": "80% combed and ring-spun cotton, 20% polyester",
-      "weight": "9 oz/yd² (305 g/m²)",
+      "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
       "fit": "Unisex",
       "features": ["Crew neckline", "Tear away tag", "Preshrunk fabric", "Classic comfortable fit"],
       "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    }
+    },
+    "display_name": "Happiness Is Overrated Crewneck"
   },
   {
     "product_key": "product_492435974",
@@ -226,11 +230,12 @@
     "garment": {
       "name": "Unisex T-shirt",
       "material": "100% combed and ring-spun cotton",
-      "weight": "6 oz/yd² (203 g/m²)",
+      "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
       "fit": "Unisex",
       "features": ["Side-seamed construction", "Tear away tag", "Preshrunk fabric", "Comfortable classic fit"],
       "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    }
+    },
+    "display_name": "Singles Color Block Tee"
   },
   {
     "product_key": "product_492436543",
@@ -272,7 +277,7 @@
     "garment": {
       "name": "Unisex Long Sleeve T-shirt",
       "material": "100% combed and ring-spun cotton",
-      "weight": "6 oz/yd² (203 g/m²)",
+      "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
       "fit": "Unisex",
       "features": [
         "Side-seamed construction",
@@ -281,7 +286,8 @@
         "Comfortable classic fit with full-length sleeves"
       ],
       "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    }
+    },
+    "display_name": "Singles Color Block Long Sleeve"
   },
   {
     "product_key": "product_492437437",
@@ -319,7 +325,7 @@
     "garment": {
       "name": "Unisex Hoodie",
       "material": "80% combed and ring-spun cotton, 20% polyester",
-      "weight": "9 oz/yd² (305 g/m²)",
+      "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
       "fit": "Unisex",
       "features": [
         "Double-lined drawcord hood",
@@ -329,7 +335,8 @@
         "Comfortable warmth and style"
       ],
       "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    }
+    },
+    "display_name": "Singles Color Block Hoodie"
   },
   {
     "product_key": "product_492436973",
@@ -367,11 +374,12 @@
     "garment": {
       "name": "Unisex Crewneck Sweatshirt",
       "material": "80% combed and ring-spun cotton, 20% polyester",
-      "weight": "9 oz/yd² (305 g/m²)",
+      "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
       "fit": "Unisex",
       "features": ["Crew neckline", "Tear away tag", "Preshrunk fabric", "Classic comfortable fit"],
       "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    }
+    },
+    "display_name": "Singles Color Block Crewneck"
   },
   {
     "product_key": "product_425342399",
@@ -413,11 +421,12 @@
     "garment": {
       "name": "Unisex T-shirt",
       "material": "100% combed and ring-spun cotton",
-      "weight": "6 oz/yd² (203 g/m²)",
+      "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
       "fit": "Unisex",
       "features": ["Side-seamed construction", "Tear away tag", "Preshrunk fabric", "Comfortable classic fit"],
       "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    }
+    },
+    "display_name": "Color Block Tee"
   },
   {
     "product_key": "product_424594852",
@@ -489,11 +498,12 @@
     "garment": {
       "name": "Unisex T-shirt",
       "material": "100% combed and ring-spun cotton",
-      "weight": "6 oz/yd² (203 g/m²)",
+      "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
       "fit": "Unisex",
       "features": ["Side-seamed construction", "Tear away tag", "Preshrunk fabric", "Comfortable classic fit"],
       "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    }
+    },
+    "display_name": "Star Logo Tee"
   },
   {
     "product_key": "product_421296994",
@@ -565,11 +575,12 @@
     "garment": {
       "name": "Unisex T-shirt",
       "material": "100% combed and ring-spun cotton",
-      "weight": "6 oz/yd² (203 g/m²)",
+      "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
       "fit": "Unisex",
       "features": ["Side-seamed construction", "Tear away tag", "Preshrunk fabric", "Comfortable classic fit"],
       "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    }
+    },
+    "display_name": "Text Tee"
   },
   {
     "product_key": "product_425119947",
@@ -611,7 +622,7 @@
     "garment": {
       "name": "Unisex Long Sleeve T-shirt",
       "material": "100% combed and ring-spun cotton",
-      "weight": "6 oz/yd² (203 g/m²)",
+      "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
       "fit": "Unisex",
       "features": [
         "Side-seamed construction",
@@ -620,7 +631,8 @@
         "Comfortable classic fit with full-length sleeves"
       ],
       "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    }
+    },
+    "display_name": "Color Block Long Sleeve"
   },
   {
     "product_key": "product_425120143",
@@ -692,7 +704,7 @@
     "garment": {
       "name": "Unisex Long Sleeve T-shirt",
       "material": "100% combed and ring-spun cotton",
-      "weight": "6 oz/yd² (203 g/m²)",
+      "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
       "fit": "Unisex",
       "features": [
         "Side-seamed construction",
@@ -701,7 +713,8 @@
         "Comfortable classic fit with full-length sleeves"
       ],
       "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    }
+    },
+    "display_name": "Text Long Sleeve"
   },
   {
     "product_key": "product_425120097",
@@ -773,7 +786,7 @@
     "garment": {
       "name": "Unisex Long Sleeve T-shirt",
       "material": "100% combed and ring-spun cotton",
-      "weight": "6 oz/yd² (203 g/m²)",
+      "weight": "6 oz/yd\u00b2 (203 g/m\u00b2)",
       "fit": "Unisex",
       "features": [
         "Side-seamed construction",
@@ -782,7 +795,8 @@
         "Comfortable classic fit with full-length sleeves"
       ],
       "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    }
+    },
+    "display_name": "Star Logo Long Sleeve"
   },
   {
     "product_key": "product_425256681",
@@ -820,7 +834,7 @@
     "garment": {
       "name": "Unisex Hoodie",
       "material": "80% combed and ring-spun cotton, 20% polyester",
-      "weight": "9 oz/yd² (305 g/m²)",
+      "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
       "fit": "Unisex",
       "features": [
         "Double-lined drawcord hood",
@@ -830,7 +844,8 @@
         "Comfortable warmth and style"
       ],
       "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    }
+    },
+    "display_name": "Color Block Hoodie"
   },
   {
     "product_key": "product_425256878",
@@ -868,7 +883,7 @@
     "garment": {
       "name": "Unisex Hoodie",
       "material": "80% combed and ring-spun cotton, 20% polyester",
-      "weight": "9 oz/yd² (305 g/m²)",
+      "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
       "fit": "Unisex",
       "features": [
         "Double-lined drawcord hood",
@@ -878,7 +893,8 @@
         "Comfortable warmth and style"
       ],
       "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    }
+    },
+    "display_name": "Star Logo Hoodie"
   },
   {
     "product_key": "product_425256483",
@@ -916,7 +932,7 @@
     "garment": {
       "name": "Unisex Hoodie",
       "material": "80% combed and ring-spun cotton, 20% polyester",
-      "weight": "9 oz/yd² (305 g/m²)",
+      "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
       "fit": "Unisex",
       "features": [
         "Double-lined drawcord hood",
@@ -926,7 +942,8 @@
         "Comfortable warmth and style"
       ],
       "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    }
+    },
+    "display_name": "Text Hoodie"
   },
   {
     "product_key": "product_425107540",
@@ -964,11 +981,12 @@
     "garment": {
       "name": "Unisex Crewneck Sweatshirt",
       "material": "80% combed and ring-spun cotton, 20% polyester",
-      "weight": "9 oz/yd² (305 g/m²)",
+      "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
       "fit": "Unisex",
       "features": ["Crew neckline", "Tear away tag", "Preshrunk fabric", "Classic comfortable fit"],
       "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    }
+    },
+    "display_name": "Color Block Crewneck"
   },
   {
     "product_key": "product_425107850",
@@ -1032,11 +1050,12 @@
     "garment": {
       "name": "Unisex Crewneck Sweatshirt",
       "material": "80% combed and ring-spun cotton, 20% polyester",
-      "weight": "9 oz/yd² (305 g/m²)",
+      "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
       "fit": "Unisex",
       "features": ["Crew neckline", "Tear away tag", "Preshrunk fabric", "Classic comfortable fit"],
       "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    }
+    },
+    "display_name": "Text Crewneck"
   },
   {
     "product_key": "product_425107671",
@@ -1100,11 +1119,12 @@
     "garment": {
       "name": "Unisex Crewneck Sweatshirt",
       "material": "80% combed and ring-spun cotton, 20% polyester",
-      "weight": "9 oz/yd² (305 g/m²)",
+      "weight": "9 oz/yd\u00b2 (305 g/m\u00b2)",
       "fit": "Unisex",
       "features": ["Crew neckline", "Tear away tag", "Preshrunk fabric", "Classic comfortable fit"],
       "care": "Machine wash cold with like colors. Tumble dry low. Avoid bleach."
-    }
+    },
+    "display_name": "Star Logo Crewneck"
   },
   {
     "product_key": "product_424963286",
@@ -1139,7 +1159,8 @@
       "fit": "One size fits most",
       "features": ["Structured 6-panel cap", "Adjustable snapback closure", "Curved bill", "Embroidered design"],
       "care": "Spot clean or hand wash. Air dry."
-    }
+    },
+    "display_name": "Star Logo Snapback"
   },
   {
     "product_key": "product_421115401",
@@ -1174,7 +1195,8 @@
       "fit": "One size fits most",
       "features": ["Structured 6-panel cap", "Adjustable snapback closure", "Curved bill", "Embroidered design"],
       "care": "Spot clean or hand wash. Air dry."
-    }
+    },
+    "display_name": "Text Snapback"
   },
   {
     "product_key": "product_421115397",
@@ -1205,7 +1227,8 @@
         "Embroidered design"
       ],
       "care": "Spot clean or hand wash. Air dry."
-    }
+    },
+    "display_name": "Star Logo Trucker Cap"
   },
   {
     "product_key": "product_421115396",
@@ -1236,7 +1259,8 @@
         "Embroidered design"
       ],
       "care": "Spot clean or hand wash. Air dry."
-    }
+    },
+    "display_name": "Text Trucker Cap"
   },
   {
     "product_key": "product_421115395",
@@ -1270,7 +1294,8 @@
         "Works on laptops, water bottles, cars, etc."
       ],
       "care": "Clean surface before applying. Apply firmly. Do not use abrasive cleaners."
-    }
+    },
+    "display_name": "Text Sticker"
   },
   {
     "product_key": "product_421115394",
@@ -1304,6 +1329,7 @@
         "Works on laptops, water bottles, cars, etc."
       ],
       "care": "Clean surface before applying. Apply firmly. Do not use abrasive cleaners."
-    }
+    },
+    "display_name": "Star + Text Sticker"
   }
 ]

@@ -23,6 +23,36 @@ describe("Main site", () => {
       cy.get("@consoleError").should("not.have.been.called");
     });
 
+    it("uses our own feature video thumbnail and maxres side thumbnails with an hqdefault fallback", () => {
+      // EmFTUu78lZg has no maxres image (404); 7zPW4Q5THXU gets YouTube's tiny placeholder.
+      cy.intercept("GET", "https://i.ytimg.com/vi/EmFTUu78lZg/maxresdefault.jpg", { statusCode: 404 });
+      cy.intercept("GET", "https://i.ytimg.com/vi/7zPW4Q5THXU/maxresdefault.jpg", req => {
+        req.redirect("/img/down_arrow.png");
+      });
+      cy.intercept("GET", "https://i.ytimg.com/vi/*/hqdefault.jpg", req => req.redirect("/img/og-image.jpg"));
+      cy.visitWith("/");
+
+      cy.get(".video-feature .yt-facade[data-id='q2F5YubcJwg'] picture source[type='image/webp']")
+        .should("have.attr", "srcset")
+        .and("include", "better-part-of-me-video-1920.webp 1920w");
+      cy.get(".video-feature .yt-facade img")
+        .should("have.attr", "alt", "Better Part Of Me (Official Lyric Video) thumbnail")
+        .and("have.attr", "src", "img/better-part-of-me-video-960.jpg")
+        .and($img => expect($img[0].currentSrc).to.not.include("ytimg.com"));
+
+      cy.get(".yt-facade[data-id='LFMK7ynZ4wE'] img")
+        .should("have.attr", "src", "https://i.ytimg.com/vi/LFMK7ynZ4wE/maxresdefault.jpg")
+        .and("have.attr", "width", "1280")
+        .and("have.attr", "height", "720");
+
+      ["EmFTUu78lZg", "7zPW4Q5THXU"].forEach(id => {
+        cy.get(`.yt-facade[data-id='${id}'] img`)
+          .should("have.attr", "width", "1280")
+          .scrollIntoView()
+          .should("have.attr", "src", `https://i.ytimg.com/vi/${id}/hqdefault.jpg`);
+      });
+    });
+
     it("has the title, description, canonical, favicon and social sharing tags", () => {
       cy.visitWith("/");
       cy.title().should("eq", "Kicked Out Of The Sky | Pop Punk / Alt Rock | Official Website");
@@ -31,7 +61,20 @@ describe("Main site", () => {
       cy.get("link[rel='canonical']").should("have.attr", "href", "https://www.kickedoutofthesky.com");
       cy.get("link[rel='icon']").should("have.attr", "href", "/img/star-64.ico");
       cy.get("meta[property='og:title']").should("have.attr", "content").and("eq", "Kicked Out Of The Sky");
-      cy.get("meta[property='og:description']").should("have.attr", "content").and("not.be.empty");
+      const DESCRIPTION =
+        "Pop punk from LA-born, Lisbon-based Matt Bachman. New single Not Alone out December 11 — pre-save now.";
+      cy.get("meta[name='description']").should("have.attr", "content", DESCRIPTION);
+      cy.get("meta[name='keywords']")
+        .should("have.attr", "content")
+        .and("include", "Not Alone")
+        .and("not.include", "Better Part Of Me");
+      cy.get("meta[property='og:description']").should("have.attr", "content", DESCRIPTION);
+      cy.get("meta[name='twitter:description']").should("have.attr", "content", DESCRIPTION);
+      cy.get("meta[property='og:image']").should(
+        "have.attr",
+        "content",
+        "https://www.kickedoutofthesky.com/img/og-image.jpg"
+      );
       cy.get("meta[property='og:image']")
         .should("have.attr", "content")
         .and("match", /^https:\/\//);
@@ -81,14 +124,260 @@ describe("Main site", () => {
       });
     });
 
-    it("shows the out-now hero state and a listen button", () => {
-      cy.visitWith("/");
-      cy.get("#heroLabel").should("have.text", "OUT NOW");
-      cy.get(".hero-date").should("not.exist");
-      cy.get("#heroCta")
-        .should("have.attr", "href", "https://listen.kickedoutofthesky.com/betterpartofme")
-        .and("have.text", "Listen");
-      cy.get("#countdown").should("not.exist");
+    describe("Not Alone hero", () => {
+      const NOT_ALONE_URL = "https://listen.kickedoutofthesky.com/notalone";
+      const RELEASE_AT = "2026-12-11T00:00:00Z";
+      // Only Date is faked so timers (video, fades) keep running
+      const visitAt = iso => {
+        cy.clock(new Date(iso).getTime(), ["Date"]);
+        cy.visitWith("/");
+      };
+      const tickerText = () => cy.get("#tickerTrack span").first().invoke("text");
+
+      it("shows the pre-save state before release", () => {
+        visitAt("2026-12-10T23:59:00Z");
+        cy.get("#heroLabel").should("have.text", "NEW SINGLE");
+        cy.get("#heroTitle").should("have.text", "NOT ALONE");
+        cy.get("#heroDate").should("be.visible").and("have.text", "OUT DECEMBER 11");
+        cy.accentRgb().then(accent => cy.get("#heroDate").should("have.css", "color", accent));
+        cy.get("#hero .hero-actions a").should("have.length", 1);
+        cy.get("#heroCta").should("have.attr", "href", NOT_ALONE_URL).and("have.text", "Pre-save");
+        cy.get("#hero .social-row a").should("have.length.at.least", 5);
+        cy.get("#countdown").should("be.visible");
+        tickerText().should("include", "NOT ALONE \u2736 OUT 11.12.2026 \u2736 PRE-SAVE NOW \u2736");
+      });
+
+      it("switches to the out-now state from release", () => {
+        visitAt("2026-12-11T00:00:00Z");
+        cy.get("#heroLabel").should("have.text", "OUT NOW");
+        cy.get("#heroTitle").should("have.text", "NOT ALONE");
+        cy.get("#heroDate").should("not.be.visible");
+        cy.get("#hero .hero-actions a").should("have.length", 1);
+        cy.get("#heroCta").should("have.attr", "href", NOT_ALONE_URL).and("have.text", "Listen");
+        tickerText().should("include", "NOT ALONE \u2736 OUT NOW \u2736").and("not.include", "PRE-SAVE");
+      });
+
+      const digits = () =>
+        cy.get("#countdown .countdown-digits span").then($s => [...$s].map(el => el.textContent).join(":"));
+
+      it("counts down to release with a screen-reader sentence instead of ticking digits", () => {
+        cy.clock(new Date("2026-12-07T21:56:55Z").getTime(), ["Date", "setTimeout", "clearTimeout"]);
+        cy.visitWith("/");
+        cy.get("#countdown").should("be.visible");
+        cy.get("#countdown .countdown-digits").should("have.attr", "aria-hidden", "true");
+        cy.get("#countdown small").then($l =>
+          expect([...$l].map(el => el.textContent)).to.deep.eq(["DAYS", "HRS", "MIN", "SEC"])
+        );
+        digits().should("eq", "03:02:03:05");
+        cy.get("#countdownText").should("have.text", "Not Alone is out in 3 days").and("not.have.attr", "aria-live");
+        cy.tick(5000);
+        digits().should("eq", "03:02:03:00");
+        // The countdown sits between the date line and the Pre-save button
+        cy.get("#heroDate").next().should("have.id", "countdown");
+        cy.get("#countdown").next().find("#heroCta").should("exist");
+      });
+
+      it("rolls over to OUT NOW at release without a reload", () => {
+        cy.clock(new Date("2026-12-10T23:59:57Z").getTime(), ["Date", "setTimeout", "clearTimeout"]);
+        cy.visitWith("/");
+        digits().should("eq", "00:00:00:03");
+        cy.tick(2000);
+        digits().should("eq", "00:00:00:01");
+        cy.tick(1000);
+        cy.get("#countdown").should("not.be.visible");
+        cy.get("#heroDate").should("not.be.visible");
+        cy.get("#heroLabel").should("have.text", "OUT NOW");
+        cy.get("#heroCta").should("have.text", "Listen");
+      });
+
+      it("has no countdown after release", () => {
+        visitAt("2026-12-11T09:00:00Z");
+        cy.get("#heroCta").should("have.text", "Listen");
+        cy.get("#countdown").should("not.be.visible");
+      });
+
+      const rectOf = sel => cy.get(sel).then($el => $el[0].getBoundingClientRect());
+
+      // Hero block = top of cover/label to bottom of the social icons; maxPct of the viewport height
+      [
+        [320, 568, 60],
+        [375, 667, 55],
+        [390, 844, 45],
+        [430, 932, 45],
+      ].forEach(([width, height, maxPct]) => {
+        [false, true].forEach(withBanner => {
+          const when = withBanner ? "with the cookie banner open" : "after consent";
+          it(`keeps the hero compact with Pre-save on the first screen at ${width}x${height} ${when}`, () => {
+            cy.viewport(width, height);
+            cy.clock(new Date("2026-12-01T12:00:00Z").getTime(), ["Date"]);
+            cy.visitWith("/", { consent: withBanner ? null : "declined" });
+            cy.get("#countdown").should("be.visible");
+            if (withBanner) cy.get("#cookie-consent-banner").should("be.visible");
+            cy.document().should(doc => {
+              const r = sel => doc.querySelector(sel).getBoundingClientRect();
+              expect(doc.documentElement.scrollWidth, "no horizontal scroll").to.be.at.most(
+                doc.documentElement.clientWidth + 1
+              );
+              const boxes = [...doc.querySelectorAll("#countdown .countdown-digits > div")].map(b =>
+                b.getBoundingClientRect()
+              );
+              expect(new Set(boxes.map(b => Math.round(b.top))).size, "countdown on one line").to.eq(1);
+              boxes.forEach(b => expect(b.right).to.be.at.most(width));
+              const socials = [...doc.querySelectorAll("#hero .social-row li")].map(li =>
+                Math.round(li.getBoundingClientRect().top)
+              );
+              expect(new Set(socials).size, "socials on one line").to.eq(1);
+
+              // Compact row: cover left of label/title/date
+              const cover = r("#heroCover");
+              expect(cover.width, "cover size").to.be.within(84, 110);
+              expect(cover.right, "cover left of title").to.be.at.most(r("#heroTitle").left);
+              expect(cover.right, "cover left of date").to.be.at.most(r("#heroDate").left);
+
+              const top = Math.min(cover.top, r("#heroLabel").top);
+              const bottom = r("#hero .social-row").bottom;
+              if (!withBanner) {
+                const headerBottom = r("#navbarMain").bottom;
+                expect(top, "hero block below the header").to.be.at.least(headerBottom + 16);
+                expect(((bottom - top) / height) * 100, "hero block % of screen").to.be.at.most(maxPct);
+              }
+              const banner = doc.getElementById("cookie-consent-banner");
+              const cta = r("#heroCta");
+              expect(cta.top, "Pre-save top").to.be.at.least(0);
+              expect(cta.bottom, "Pre-save bottom").to.be.at.most(banner ? banner.getBoundingClientRect().top : height);
+              expect(cta.height, "Pre-save tap target").to.be.at.least(44);
+            });
+          });
+        });
+      });
+
+      it("uses tablet sizes at 768x1024", () => {
+        cy.viewport(768, 1024);
+        visitAt("2026-12-01T12:00:00Z");
+        cy.get("#heroTitle").should($t => expect(parseFloat(getComputedStyle($t[0]).fontSize)).to.be.at.most(45));
+        rectOf("#heroCover").then(cover => {
+          rectOf("#heroTitle").then(title => {
+            expect(cover.width, "cover size").to.be.within(180, 220);
+            expect(cover.right, "cover beside the text").to.be.at.most(title.left);
+          });
+        });
+        cy.document().should(doc =>
+          expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth + 1)
+        );
+      });
+
+      [
+        [1024, 768],
+        [1280, 800],
+        [1440, 900],
+        [1920, 1080],
+        [2560, 1440],
+      ].forEach(([width, height]) => {
+        it(`lines the cover up with the label and Pre-save, right-aligned with the nav, at ${width}x${height}`, () => {
+          cy.viewport(width, height);
+          visitAt("2026-12-01T12:00:00Z");
+          // home.js sizes the cover once the text has laid out
+          cy.document().should(doc => {
+            const r = sel => doc.querySelector(sel).getBoundingClientRect();
+            const cover = r("#heroCover");
+            const label = r("#heroLabel");
+            const cta = r("#heroCta");
+            expect(Math.abs(cover.top - label.top), "cover top vs label top").to.be.at.most(4);
+            expect(Math.abs(cover.bottom - cta.bottom), "cover bottom vs Pre-save bottom").to.be.at.most(8);
+            expect(cover.right, "cover left of the text").to.be.at.most(r("#heroTitle").left);
+
+            const socials = [...doc.querySelectorAll("#hero .social-row li")].map(li =>
+              Math.round(li.getBoundingClientRect().top)
+            );
+            expect(new Set(socials).size, "socials on one row").to.eq(1);
+
+            const navRight = Math.max(
+              ...[...doc.querySelectorAll("#siteNav a")].map(a => a.getBoundingClientRect().right)
+            );
+            const text = r("#hero .hero-text");
+            const groupRight = Math.max(cover.right, text.right);
+            const groupLeft = Math.min(cover.left, text.left);
+            expect(Math.abs(groupRight - navRight), "group right edge vs nav right edge").to.be.at.most(4);
+            expect(groupLeft, "Matt's side (left 40%) clear").to.be.at.least(r("#hero").width * 0.4);
+            expect(text.width, "text column").to.be.at.least(278);
+
+            expect(doc.documentElement.scrollWidth, "no horizontal scroll").to.be.at.most(
+              doc.documentElement.clientWidth + 1
+            );
+            if (width >= 1440) expect(cta.height, "Pre-save height").to.be.within(52, 60);
+          });
+        });
+      });
+
+      it("scales the hero up on big screens", () => {
+        cy.viewport(1920, 1080);
+        visitAt("2026-12-01T12:00:00Z");
+        cy.get("#heroTitle").should($t => expect(parseFloat(getComputedStyle($t[0]).fontSize)).to.be.at.least(64));
+        cy.get("#heroCover").should($c => expect($c[0].getBoundingClientRect().width).to.be.at.least(320));
+      });
+
+      ["2026-12-01T12:00:00Z", "2026-12-11T09:00:00Z"].forEach(iso => {
+        it(`links the cover to the Not Alone page (${iso < RELEASE_AT ? "before" : "after"} release)`, () => {
+          visitAt(iso);
+          cy.get("#heroCover")
+            .should("have.attr", "href", NOT_ALONE_URL)
+            .and("have.attr", "aria-label", "Pre-save Not Alone");
+          cy.get("#heroCover img")
+            .should("have.attr", "alt", "Not Alone single cover art")
+            .and($img => expect($img[0].naturalWidth, "loaded").to.be.greaterThan(0));
+        });
+      });
+
+      it("uses the store display names for the Merch card images", () => {
+        cy.visitWith("/");
+        cy.fixture("../../store/data/products.json").then(products => {
+          cy.get("#merch .merch-tile").each($tile => {
+            const key = new URL($tile.attr("href"), "http://x").searchParams.get("key");
+            const product = products.find(p => p.product_key === key);
+            cy.wrap($tile).find("img").should("have.attr", "alt", product.display_name);
+            cy.wrap($tile).find("span").should("have.text", product.display_name);
+          });
+        });
+      });
+
+      it("leaves Better Part Of Me as the featured single in the Music section", () => {
+        visitAt("2026-12-10T12:00:00Z");
+        cy.get("#featureLabel").should("have.text", "OUT NOW");
+        cy.get("#featureCta")
+          .should("have.attr", "href", "https://listen.kickedoutofthesky.com/betterpartofme")
+          .invoke("text")
+          .invoke("trim")
+          .should("eq", "Listen");
+        cy.get("#signup .not-alone-btn").should("have.attr", "href", NOT_ALONE_URL);
+      });
+    });
+
+    [1440, 2560].forEach(width => {
+      it(`runs the Merch background edge to edge and centres every section heading at ${width}px`, () => {
+        cy.viewport(width, 900);
+        cy.visitWith("/");
+        cy.get("#merch").scrollIntoView();
+        cy.document().then(doc => {
+          const vw = doc.documentElement.clientWidth;
+          const merch = doc.getElementById("merch");
+          const rect = merch.getBoundingClientRect();
+          expect(rect.left, "merch left").to.eq(0);
+          expect(rect.width, "merch width").to.be.closeTo(vw, 1);
+          // Resolve var(--bg-soft) to rgb() so it compares with the computed background
+          const probe = doc.createElement("div");
+          probe.style.background = "var(--bg-soft)";
+          doc.body.appendChild(probe);
+          const bgSoft = getComputedStyle(probe).backgroundColor;
+          probe.remove();
+          expect(getComputedStyle(merch).backgroundColor, "grey background").to.eq(bgSoft);
+          ["music", "videos", "merch", "contact"].forEach(id => {
+            const h = doc.querySelector(`#${id} .section-title`).getBoundingClientRect();
+            expect(Math.abs(h.left + h.width / 2 - vw / 2), `${id} heading centre`).to.be.at.most(2);
+          });
+          const grid = doc.querySelector("#merch .merch-grid").getBoundingClientRect();
+          expect(Math.abs(grid.left + grid.width / 2 - vw / 2), "merch grid centre").to.be.at.most(2);
+        });
+      });
     });
 
     it("loads YouTube only after the thumbnail is clicked", () => {

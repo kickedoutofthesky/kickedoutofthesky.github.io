@@ -118,9 +118,10 @@ describe("Store funnel tracking", () => {
       const first = [];
       cy.visitWith(STRIPE_URL, { consent: "accepted", onBeforeLoad: recordPixel(first) });
       cy.wait("@orderDetails");
-      cy.contains("Order Successful");
-      cy.then(() => {
-        const purchases = events(first, "Purchase");
+      // "Order Successful" is static; wait for the order line the page renders just before it fires Purchase
+      cy.get("#order-items > div").should("have.length", 1);
+      cy.wrap(first).should(calls => {
+        const purchases = events(calls, "Purchase");
         expect(purchases).to.have.length(1);
         expect(purchases[0][2]).to.deep.equal({
           value: 59.99,
@@ -134,7 +135,7 @@ describe("Store funnel tracking", () => {
       const second = [];
       cy.visitWith(STRIPE_URL, { consent: "accepted", onBeforeLoad: recordPixel(second) });
       cy.wait("@orderDetails");
-      cy.contains("Order Successful");
+      cy.get("#order-items > div").should("have.length", 1);
       cy.then(() => expect(events(second, "Purchase")).to.have.length(0));
     });
   });

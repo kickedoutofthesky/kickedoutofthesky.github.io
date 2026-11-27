@@ -64,8 +64,8 @@ function buildPage({ title, description, url, imageUrl, redirectUrl, productKey 
     let targetUrl;
 
     if (hostname === 'localhost' || hostname === '127.0.0.1') {
-      // Development environment - stay on localhost
-      targetUrl = 'http://localhost:3000/store/product.html?key=${productKey}';
+      // Development/CI - stay on whichever local server (and port) served this page
+      targetUrl = window.location.origin + '/store/product.html?key=${productKey}';
     } else {
       // Production environment - use live site
       targetUrl = '${redirectUrl}';
@@ -99,7 +99,7 @@ for (const product of products) {
   const shareUrl = `${BASE_URL}/store/p/${product.product_key}/`;
 
   const html = buildPage({
-    title: `${product.title} - Kicked Out of the Sky`,
+    title: `${product.display_name || product.title} - Kicked Out of the Sky`,
     description: `Shop ${product.title}. Official Kicked Out of the Sky merchandise.`,
     url: shareUrl,
     imageUrl,

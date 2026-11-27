@@ -48,10 +48,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       card.innerHTML = `
         <div class="product-image" data-testid="product-image">
-          <img loading="lazy" src="${product.image}" alt="${product.title}" style="${isSticker ? "transform: scale(1.75);" : ""}" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22250%22%3E%3Crect fill=%22%23666%22 width=%22280%22 height=%22250%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2218%22 fill=%22%23fff%22%3EImage not available%3C/text%3E%3C/svg%3E'">
+          <img loading="lazy" src="${product.image}" alt="${product.display_name || product.title}" style="${isSticker ? "transform: scale(1.75);" : ""}" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%22250%22%3E%3Crect fill=%22%23666%22 width=%22280%22 height=%22250%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2218%22 fill=%22%23fff%22%3EImage not available%3C/text%3E%3C/svg%3E'">
         </div>
         <div class="product-info">
-          <h3 class="product-name" data-testid="product-title">${product.title}</h3>
+          <h3 class="product-name" data-testid="product-title">${product.display_name || product.title}</h3>
           <p class="product-price" data-testid="product-price">${displayPrice}</p>
           <a href="product.html?key=${product.product_key}" class="btn btn-warning btn-sm">
             View Details

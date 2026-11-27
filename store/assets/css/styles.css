@@ -43,7 +43,7 @@ body {
 
 .filter-btn.active {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-contrast);
   border-color: var(--accent);
   font-weight: 700;
 }
@@ -122,6 +122,9 @@ main {
 
 .product-info {
   padding: 15px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .product-name {
@@ -136,6 +139,13 @@ main {
   color: #ffffff;
   font-weight: bold;
   margin-bottom: 10px;
+}
+
+.product-info .btn {
+  margin-top: auto;
+  display: block;
+  width: 100%;
+  text-align: center;
 }
 
 .product-description {
@@ -227,7 +237,7 @@ main {
 
 .btn-warning {
   background-color: var(--accent) !important;
-  color: #ffffff !important;
+  color: var(--accent-contrast) !important;
   border: 1px solid var(--accent) !important;
   font-weight: normal !important;
 }
@@ -235,7 +245,7 @@ main {
 .btn-warning:hover {
   background-color: var(--accent-hover) !important;
   border-color: var(--accent-hover) !important;
-  color: #ffffff !important;
+  color: var(--accent-contrast) !important;
 }
 
 .btn-warning:focus-visible {
@@ -970,14 +980,14 @@ textarea[aria-invalid="true"]:focus {
 .btn-warning i {
   background-color: var(--accent) !important;
   border-color: var(--accent) !important;
-  color: #fff !important;
+  color: var(--accent-contrast) !important;
 }
 
 .btn-warning:hover,
 .btn-warning:focus-visible {
   background-color: var(--accent-hover) !important;
   border-color: var(--accent-hover) !important;
-  color: #fff !important;
+  color: var(--accent-contrast) !important;
 }
 
 .btn-warning:focus-visible {

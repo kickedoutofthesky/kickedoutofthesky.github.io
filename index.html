@@ -22,11 +22,11 @@
     <meta name="author" content="Let Go Media" />
     <meta
       name="description"
-      content="Pop punk from LA-born, Lisbon-based Matt Bachman. New single Better Part Of Me out now."
+      content="Pop punk from LA-born, Lisbon-based Matt Bachman. New single Not Alone out December 11 — pre-save now."
     />
     <meta
       name="keywords"
-      content="Kicked Out Of The Sky, pop punk, alt rock, pop punk band, alternative rock, new pop punk music, Better Part Of Me, official band site, music merch"
+      content="Kicked Out Of The Sky, pop punk, alt rock, pop punk band, alternative rock, new pop punk music, Not Alone, official band site, music merch"
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://www.kickedoutofthesky.com" />
@@ -35,7 +35,7 @@
     <meta property="og:title" content="Kicked Out Of The Sky" />
     <meta
       property="og:description"
-      content="Pop punk from LA-born, Lisbon-based Matt Bachman. New single Better Part Of Me out now."
+      content="Pop punk from LA-born, Lisbon-based Matt Bachman. New single Not Alone out December 11 — pre-save now."
     />
     <meta property="og:image" content="https://www.kickedoutofthesky.com/img/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -48,7 +48,7 @@
     <meta name="twitter:title" content="Kicked Out Of The Sky" />
     <meta
       name="twitter:description"
-      content="Pop punk from LA-born, Lisbon-based Matt Bachman. New single Better Part Of Me out now."
+      content="Pop punk from LA-born, Lisbon-based Matt Bachman. New single Not Alone out December 11 — pre-save now."
     />
     <meta name="twitter:image" content="https://www.kickedoutofthesky.com/img/og-image.jpg" />
     <meta property="og:locale" content="en_US" />
@@ -336,6 +336,7 @@
     <script src="js/cookie-consent.js"></script>
     <script src="js/click-ids.js"></script>
     <script src="/js/signup-events.js"></script>
+    <script src="js/not-alone-button.js"></script>
 
     <!-- MailerLite Universal -->
     <script>
@@ -427,73 +428,120 @@
           <div class="hero-scrim" aria-hidden="true"></div>
           <div class="hero-grain" aria-hidden="true"></div>
           <div class="hero-content">
-            <p id="heroLabel" class="label">NEW SINGLE</p>
-            <p class="hero-title" role="heading" aria-level="2">BETTER PART OF ME</p>
-            <div class="hero-actions">
-              <a id="heroCta" class="btn-main" href="https://listen.kickedoutofthesky.com/betterpartofme">Listen</a>
+            <a
+              id="heroCover"
+              class="hero-cover"
+              href="https://listen.kickedoutofthesky.com/notalone"
+              aria-label="Pre-save Not Alone"
+            >
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="img/not-alone-cover-400.webp 400w, img/not-alone-cover-800.webp 800w"
+                  sizes="(min-width: 768px) 300px, 150px"
+                />
+                <img
+                  src="img/not-alone-cover-400.jpg"
+                  srcset="img/not-alone-cover-400.jpg 400w, img/not-alone-cover-800.jpg 800w"
+                  sizes="(min-width: 768px) 300px, 150px"
+                  alt="Not Alone single cover art"
+                  width="800"
+                  height="800"
+                  loading="eager"
+                />
+              </picture>
+            </a>
+            <div class="hero-text">
+              <p id="heroLabel" class="label">NEW SINGLE</p>
+              <p id="heroTitle" class="hero-title" role="heading" aria-level="2">NOT ALONE</p>
+              <p id="heroDate" class="hero-date">OUT DECEMBER 11</p>
+              <div id="countdown" class="countdown is-pending">
+                <div class="countdown-digits" aria-hidden="true">
+                  <div>
+                    <span id="cdDays">00</span>
+                    <small>DAYS</small>
+                  </div>
+                  <div>
+                    <span id="cdHours">00</span>
+                    <small>HRS</small>
+                  </div>
+                  <div>
+                    <span id="cdMins">00</span>
+                    <small>MIN</small>
+                  </div>
+                  <div>
+                    <span id="cdSecs">00</span>
+                    <small>SEC</small>
+                  </div>
+                </div>
+                <p id="countdownText" class="sr-only"></p>
+              </div>
+              <div class="hero-actions">
+                <a id="heroCta" class="btn-main" href="https://listen.kickedoutofthesky.com/notalone">Pre-save</a>
+              </div>
+              <ul class="social-row" aria-label="Social links">
+                <li>
+                  <a
+                    href="https://www.instagram.com/kickedoutofthesky"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                  >
+                    <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.facebook.com/kickedoutofthesky"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook"
+                  >
+                    <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.tiktok.com/@kickedoutofthesky"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="TikTok"
+                  >
+                    <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.youtube.com/@kickedoutofthesky"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="YouTube"
+                  >
+                    <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://open.spotify.com/artist/3aq85ymj618zLFqxGNmFqZ?si=BXqug7ZxQf6AObafrnqTdQ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Spotify"
+                  >
+                    <i class="fa-brands fa-spotify" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://music.apple.com/us/artist/kicked-out-of-the-sky/1550766782"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Apple Music"
+                  >
+                    <i class="fa-brands fa-apple" aria-hidden="true"></i>
+                  </a>
+                </li>
+              </ul>
             </div>
-            <ul class="social-row" aria-label="Social links">
-              <li>
-                <a
-                  href="https://www.instagram.com/kickedoutofthesky"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                >
-                  <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.facebook.com/kickedoutofthesky"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Facebook"
-                >
-                  <i class="fa-brands fa-facebook" aria-hidden="true"></i>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.tiktok.com/@kickedoutofthesky"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="TikTok"
-                >
-                  <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.youtube.com/@kickedoutofthesky"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="YouTube"
-                >
-                  <i class="fa-brands fa-youtube" aria-hidden="true"></i>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://open.spotify.com/artist/3aq85ymj618zLFqxGNmFqZ?si=BXqug7ZxQf6AObafrnqTdQ"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Spotify"
-                >
-                  <i class="fa-brands fa-spotify" aria-hidden="true"></i>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://music.apple.com/us/artist/kicked-out-of-the-sky/1550766782"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Apple Music"
-                >
-                  <i class="fa-brands fa-apple" aria-hidden="true"></i>
-                </a>
-              </li>
-            </ul>
           </div>
         </section>
 
@@ -517,7 +565,7 @@
               />
             </a>
             <div class="feature-text">
-              <p id="featureLabel" class="label">NEW SINGLE</p>
+              <p id="featureLabel" class="label">OUT NOW</p>
               <h3>Better Part Of Me</h3>
               <div class="btn-row">
                 <a id="featureCta" class="btn-main" href="https://listen.kickedoutofthesky.com/betterpartofme">
@@ -695,8 +743,11 @@
             </p>
             <div class="signup-form">
               <div class="ml-embedded" data-form="VU76Kw"></div>
+              <p class="signup-note">No spam. Just new music, about once a month.</p>
+              <p class="signup-button">
+                <a class="not-alone-btn btn-outline" href="https://listen.kickedoutofthesky.com/notalone"></a>
+              </p>
             </div>
-            <p class="signup-note">No spam. Just new music, about once a month.</p>
           </div>
         </section>
 
@@ -713,13 +764,23 @@
                 data-title="Kicked Out Of The Sky - Better Part Of Me (Official Lyric Video)"
                 aria-label="Play video: Better Part Of Me (Official Lyric Video)"
               >
-                <img
-                  src="https://i.ytimg.com/vi/q2F5YubcJwg/hqdefault.jpg"
-                  alt="Better Part Of Me (Official Lyric Video) thumbnail"
-                  loading="lazy"
-                  width="480"
-                  height="360"
-                />
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="img/better-part-of-me-video-960.webp 960w, img/better-part-of-me-video-1920.webp 1920w"
+                    sizes="(max-width: 767px) 100vw, 1120px"
+                  />
+                  <img
+                    src="img/better-part-of-me-video-960.jpg"
+                    srcset="img/better-part-of-me-video-960.jpg 960w, img/better-part-of-me-video-1920.jpg 1920w"
+                    sizes="(max-width: 767px) 100vw, 1120px"
+                    alt="Better Part Of Me (Official Lyric Video) thumbnail"
+                    loading="eager"
+                    fetchpriority="low"
+                    width="1920"
+                    height="1080"
+                  />
+                </picture>
                 <span class="play" aria-hidden="true"></span>
               </button>
             </div>
@@ -733,11 +794,11 @@
                 aria-label="Play video: Wasting My Life Away (Official Music Video)"
               >
                 <img
-                  src="https://i.ytimg.com/vi/EmFTUu78lZg/hqdefault.jpg"
+                  src="https://i.ytimg.com/vi/EmFTUu78lZg/maxresdefault.jpg"
                   alt="Wasting My Life Away (Official Music Video) thumbnail"
                   loading="lazy"
-                  width="480"
-                  height="360"
+                  width="1280"
+                  height="720"
                 />
                 <span class="play" aria-hidden="true"></span>
               </button>
@@ -750,11 +811,11 @@
                 aria-label="Play video: Levity of Lies (Official Video)"
               >
                 <img
-                  src="https://i.ytimg.com/vi/7zPW4Q5THXU/hqdefault.jpg"
+                  src="https://i.ytimg.com/vi/7zPW4Q5THXU/maxresdefault.jpg"
                   alt="Levity of Lies (Official Video) thumbnail"
                   loading="lazy"
-                  width="480"
-                  height="360"
+                  width="1280"
+                  height="720"
                 />
                 <span class="play" aria-hidden="true"></span>
               </button>
@@ -767,11 +828,11 @@
                 aria-label="Play video: Kicked Out Of The Sky (Official Video)"
               >
                 <img
-                  src="https://i.ytimg.com/vi/LFMK7ynZ4wE/hqdefault.jpg"
+                  src="https://i.ytimg.com/vi/LFMK7ynZ4wE/maxresdefault.jpg"
                   alt="Kicked Out Of The Sky (Official Video) thumbnail"
                   loading="lazy"
-                  width="480"
-                  height="360"
+                  width="1280"
+                  height="720"
                 />
                 <span class="play" aria-hidden="true"></span>
               </button>
@@ -786,7 +847,7 @@
             <a class="merch-tile" href="/store/product.html?key=product_492437437">
               <img
                 src="store/assets/images/Unisex%20Hoodie%20w%20Singles%20Color%20Block%20-%20Front%20-%20Black.jpg"
-                alt="Unisex Hoodie with Singles Color Block"
+                alt="Singles Color Block Hoodie"
                 width="600"
                 height="600"
                 loading="lazy"
@@ -796,7 +857,7 @@
             <a class="merch-tile" href="/store/product.html?key=product_425342399">
               <img
                 src="store/assets/images/Unisex%20Tee%20w%20Color%20Block%20Graphic%20-%20Front%20-%20Black.jpg"
-                alt="Unisex Tee with Color Block Graphic"
+                alt="Color Block Tee"
                 width="600"
                 height="600"
                 loading="lazy"
@@ -806,7 +867,7 @@
             <a class="merch-tile" href="/store/product.html?key=product_492419174">
               <img
                 src="store/assets/images/Unisex%20Long%20Sleeve%20Tee%20w%20Happiness%20Is%20Overrated%20Cover%20-%20Front%20-%20Black.jpg"
-                alt="Unisex Long Sleeve Tee with Happiness Is Overrated Cover"
+                alt="Happiness Is Overrated Long Sleeve"
                 width="600"
                 height="600"
                 loading="lazy"
@@ -820,7 +881,17 @@
         <!-- Contact -->
         <section id="contact" class="section contact">
           <h2 class="section-title">Contact</h2>
+          <p class="contact-description">
+            Booking, press or just saying hi — we read everything and reply within a few days.
+          </p>
           <form id="contactForm" accept-charset="utf-8" method="post">
+            <div
+              id="contactMessage"
+              class="contact-message"
+              role="alert"
+              aria-live="polite"
+              style="display: none"
+            ></div>
             <div class="field">
               <label for="name">Name</label>
               <input id="name" type="text" name="Name" required />
@@ -951,13 +1022,19 @@
           data: formData,
         })
           .done(function (data) {
-            alert("Your email has been sent to kickedoutofthesky@gmail.com");
+            var messageEl = $("#contactMessage");
+            messageEl.text("Thanks! Your message is on its way.").addClass("success").removeClass("error").show();
             $("#name").val("");
             $("#email").val("");
             $("#message").val("");
           })
           .fail(function (jqXHR, textStatus, errorThrown) {
-            alert("There was an error sending your message. Please try again.");
+            var messageEl = $("#contactMessage");
+            messageEl
+              .text("There was an error sending your message. Please try again.")
+              .addClass("error")
+              .removeClass("success")
+              .show();
             console.error("Form submission error:", textStatus, errorThrown);
           });
       });

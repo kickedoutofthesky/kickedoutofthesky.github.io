@@ -8,7 +8,7 @@
   top: -100%;
   left: 0;
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-contrast);
   padding: 8px 16px;
   z-index: 10000;
   font-weight: 600;
@@ -362,7 +362,7 @@ h2 {
 
 #contact .btn-light {
   background-color: var(--accent) !important;
-  color: #ffffff !important;
+  color: var(--accent-contrast) !important;
   border: 1px solid var(--accent) !important;
   border-radius: 4px !important;
   transition: all 0.3s ease !important;
@@ -372,7 +372,7 @@ h2 {
 #contact .btn-light:hover {
   background-color: var(--accent-hover) !important;
   border-color: var(--accent-hover) !important;
-  color: #ffffff !important;
+  color: var(--accent-contrast) !important;
 }
 
 /* ============================================================
@@ -442,7 +442,7 @@ h2 {
 
 .date-box {
   background-color: var(--accent);
-  color: #ffffff;
+  color: var(--accent-contrast);
   border-radius: 8px;
   padding: 12px;
   text-align: center;

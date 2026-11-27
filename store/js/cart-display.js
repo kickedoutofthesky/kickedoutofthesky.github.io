@@ -14,6 +14,8 @@ let shippingCalculationTimeout = null;
 let shippingRequestId = 0;
 // True only when the backend says it can't ship to the selected country
 let shippingUnavailable = false;
+// Track whether the one-line view is currently shown
+let showingCountryLine = false;
 
 // Make sure cart is ready before displaying
 function waitForCart(callback) {
@@ -52,11 +54,33 @@ async function loadProducts() {
 
 async function loadCountries() {
   try {
-    // Use local allowed countries data instead of API call
+    // Try to load from API first
+    const baseUrl = window.__API_URL__;
+    if (baseUrl) {
+      const response = await fetch(`${baseUrl}/api/shipping-countries`, {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        if (data.countries && Array.isArray(data.countries)) {
+          countryCodes = data.countries.map(c => c.code);
+          populateCountrySelect();
+          return;
+        }
+      }
+    }
+
+    // Fall back to local allowed countries if API fails
+    console.warn("Failed to load countries from API, using fallback list");
     countryCodes = Object.keys(COUNTRY_NAMES);
     populateCountrySelect();
   } catch (error) {
     console.error("Error loading countries:", error);
+    // Fall back to local list on any error
+    countryCodes = Object.keys(COUNTRY_NAMES);
+    populateCountrySelect();
   }
 }
 
@@ -87,6 +111,17 @@ function updateCheckoutButtonState() {
 
   // Disable if: no country, a country we can't ship to, no terms, or already checking out
   checkoutBtn.disabled = !countrySelected || shippingUnavailable || !termsAccepted || isCheckingOut;
+
+  // Update hint text to show which issues are preventing checkout
+  const countryHint = document.getElementById("country-hint");
+  const termsHint = document.getElementById("terms-hint");
+  const hintText = document.getElementById("checkout-hint-text");
+
+  if (countryHint && termsHint && hintText) {
+    countryHint.style.display = !countrySelected ? "inline" : "none";
+    termsHint.style.display = !termsAccepted ? "inline" : "none";
+    hintText.style.display = !countrySelected || !termsAccepted ? "block" : "none";
+  }
 }
 
 // Resolve cart items to Printful sync variant IDs; items that can't be resolved are skipped
@@ -144,6 +179,16 @@ function getShippingErrorMessage(apiError) {
 
 function setShippingUnavailable(value) {
   shippingUnavailable = value;
+  if (value) {
+    // If shipping is unavailable, show dropdown with error message
+    hideCountryLine();
+  } else if (showingCountryLine) {
+    // If it was unavailable but now it's available, show line if we were showing it before
+    const select = document.getElementById("shipping-country");
+    if (select && select.value) {
+      showCountryLine(select.value);
+    }
+  }
   updateShippingToLine();
   updateCheckoutButtonState();
 }
@@ -263,42 +308,80 @@ function debouncedCalculateShipping() {
 function setupCountrySelector() {
   const select = document.getElementById("shipping-country");
   const termsCheckbox = document.getElementById("terms-checkbox");
+  const changeBtn = document.getElementById("shipping-country-change-btn");
 
   if (select) {
-    // Restore previously selected country from localStorage with try/catch for private browsing
+    // Determine initial country: saved choice first, then locale
+    let initialCountry = null;
+
     try {
-      const savedCountry = localStorage.getItem("selectedShippingCountry");
-      if (savedCountry && select.querySelector(`option[value="${savedCountry}"]`)) {
-        select.value = savedCountry;
-        console.log(`✓ Cart: Restored country from storage: ${savedCountry}`);
-        updateShippingToLine();
-        // Calculate shipping for restored country
-        calculateShippingEstimate(savedCountry);
+      const savedCountry = localStorage.getItem("kots_ship_country");
+      // Only use saved country if it's still in the list
+      if (savedCountry && countryCodes.includes(savedCountry)) {
+        initialCountry = savedCountry;
+        console.log(`✓ Cart: Using saved country: ${savedCountry}`);
       }
     } catch {
-      // Private browsing or localStorage disabled - silently continue
-      console.warn("localStorage unavailable, proceeding without saved country");
+      console.warn("localStorage unavailable");
     }
 
+    // If no saved country, try locale detection
+    if (!initialCountry) {
+      const locale = navigator.language || navigator.userLanguage || "";
+      const localeCountry = locale.split("-")[1]?.toUpperCase();
+      if (localeCountry && countryCodes.includes(localeCountry)) {
+        initialCountry = localeCountry;
+        console.log(`✓ Cart: Detected country from locale: ${localeCountry}`);
+      }
+    }
+
+    // Set the value and determine whether to show line or dropdown
+    if (initialCountry) {
+      select.value = initialCountry;
+      showCountryLine(initialCountry);
+      calculateShippingEstimate(initialCountry);
+    } else {
+      hideCountryLine();
+    }
+
+    // Change button click handler
+    if (changeBtn) {
+      changeBtn.addEventListener("click", e => {
+        e.preventDefault();
+        hideCountryLine();
+        select.focus();
+      });
+    }
+
+    // Dropdown change handler
     select.addEventListener("change", () => {
       if (!isCheckingOut) {
-        // Save customer's chosen country to localStorage with try/catch for private browsing
+        const selectedCountry = select.value;
+
+        // Save choice to localStorage
         try {
-          if (select.value) {
-            localStorage.setItem("selectedShippingCountry", select.value);
-            console.log(`✓ Cart: Updated shipping country to ${select.value}`);
+          if (selectedCountry) {
+            localStorage.setItem("kots_ship_country", selectedCountry);
+            console.log(`✓ Cart: Saved country choice: ${selectedCountry}`);
           }
         } catch {
-          // Private browsing or localStorage disabled - silently continue
           console.warn("localStorage unavailable, country not persisted");
         }
 
-        // Clear notices that belonged to the previous country until the new estimate arrives
+        // Clear notices and recalculate
         hideCheckoutError();
         currentShippingCost = null;
-        updateShippingEstimateDisplay(null, select.value ? "Calculating..." : null);
         setShippingUnavailable(false);
-        debouncedCalculateShipping();
+
+        if (selectedCountry) {
+          // Show one-line view and calculate shipping
+          showCountryLine(selectedCountry);
+          debouncedCalculateShipping();
+        } else {
+          // Show dropdown with no estimate
+          hideCountryLine();
+          updateShippingEstimateDisplay(null, null);
+        }
       }
     });
   }
@@ -312,11 +395,47 @@ function setupCountrySelector() {
   updateCheckoutButtonState();
 }
 
+function showCountryLine(countryCode) {
+  const line = document.getElementById("shipping-country-line");
+  const dropdown = document.getElementById("shipping-country-dropdown-wrapper");
+  const text = document.getElementById("shipping-country-text");
+
+  if (!line || !text) return;
+
+  const countryName = getCountryName(countryCode);
+
+  if (shippingUnavailable) {
+    // Show dropdown with error message if country can't be shipped to
+    hideCountryLine();
+    return;
+  }
+
+  text.textContent = `Shipping to ${countryName}`;
+  line.style.display = "flex";
+  if (dropdown) {
+    dropdown.style.display = "none";
+  }
+  showingCountryLine = true;
+}
+
+function hideCountryLine() {
+  const line = document.getElementById("shipping-country-line");
+  const dropdown = document.getElementById("shipping-country-dropdown-wrapper");
+
+  if (line) {
+    line.style.display = "none";
+  }
+  if (dropdown) {
+    dropdown.style.display = "block";
+  }
+  showingCountryLine = false;
+}
+
 function updateShippingToLine() {
   const select = document.getElementById("shipping-country");
   const shippingToEl = document.getElementById("shipping-to-line");
 
-  if (!shippingToEl || !select || !select.value) {
+  if (!shippingToEl || !select || !select.value || showingCountryLine) {
     if (shippingToEl) shippingToEl.style.display = "none";
     return;
   }
@@ -389,7 +508,7 @@ function displayCart() {
         <img loading="lazy" src="${image}" alt="${product.title}" style="width: 100%; height: 100%; object-fit: cover; image-rendering: auto;${itemIsSticker ? " transform: scale(1.75);" : ""}">
       </div>
       <div class="cart-item-details" style="text-align: left;">
-        <h4 style="color: #fff; margin-bottom: 8px;" data-testid="item-name">${product.title}</h4>
+        <h4 style="color: #fff; margin-bottom: 8px;" data-testid="item-name">${product.display_name || product.title}</h4>
         <p style="color: #ccc; font-size: 0.9rem; margin: 4px 0;">Color: ${item.color}</p>
         <p style="color: #ccc; font-size: 0.9rem; margin: 4px 0;">Size: ${item.size}</p>
         <div class="cart-item-qty-row" style="display: flex; gap: 10px; align-items: center; margin-top: 15px;">

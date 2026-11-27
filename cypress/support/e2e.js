@@ -57,10 +57,12 @@ beforeEach(() => {
  *   pass null to leave it unset)
  * - cart: array of { productKey, color, size, quantity } stored as "kots_cart"
  */
-Cypress.Commands.add("visitWith", (path, { consent = "declined", cart, ...options } = {}) => {
+// locale stubs navigator.language (the cart preselects the shipping country from its region)
+Cypress.Commands.add("visitWith", (path, { consent = "declined", cart, locale, ...options } = {}) => {
   cy.visit(path, {
     ...options,
     onBeforeLoad(win) {
+      if (locale) Object.defineProperty(win.navigator, "language", { value: locale, configurable: true });
       if (consent) win.localStorage.setItem("cookie_consent", consent);
       if (cart) win.localStorage.setItem("kots_cart", JSON.stringify(cart));
       if (options.onBeforeLoad) options.onBeforeLoad(win);
@@ -83,8 +85,19 @@ Cypress.Commands.add("chooseVariant", ({ color, size, quantity } = {}) => {
 });
 
 // Select a shipping country on the cart page and wait for the estimate to settle
+// A known country (saved choice or locale) collapses the dropdown into "Shipping to X · Change".
+Cypress.Commands.add("openShippingCountry", () => {
+  cy.get("#shipping-country option").should("have.length.greaterThan", 1);
+  cy.get("body").then($body => {
+    if ($body.find("#shipping-country-change-btn:visible").length) {
+      cy.get("#shipping-country-change-btn").click();
+    }
+  });
+});
+
 Cypress.Commands.add("selectShippingCountry", (countryCode = "US") => {
   cy.get("#shipping-country option").should("have.length.greaterThan", 1);
+  cy.openShippingCountry();
   cy.get("#shipping-country").select(countryCode);
   cy.wait("@calculateShipping");
   cy.get("#shipping-estimate").should("not.have.text", "Calculating...");
@@ -128,3 +141,12 @@ if (!app.document.head.querySelector("[data-hide-command-log-request]")) {
 
   app.document.head.appendChild(style);
 }
+
+// The page's accent colour as computed CSS reports it ("rgb(r, g, b)"), read from --accent-rgb in css/theme.css
+Cypress.Commands.add("accentRgb", () =>
+  cy.document().then(doc => {
+    const rgb = getComputedStyle(doc.documentElement).getPropertyValue("--accent-rgb").trim();
+    expect(rgb, "--accent-rgb").to.match(/^\d+,\s*\d+,\s*\d+$/);
+    return `rgb(${rgb.split(/\s*,\s*/).join(", ")})`;
+  })
+);

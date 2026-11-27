@@ -231,9 +231,43 @@ body.home {
 .hero-content {
   position: relative;
   width: 100%;
-  padding: 0 20px 56px;
+  /* --consent-offset: cookie banner height while it's open (set in home.js) */
+  padding: 0 20px calc(56px + var(--consent-offset, 0px));
   max-width: 1400px;
   margin: 0 auto;
+}
+/* Single cover: above the text on phones, beside it from 768px */
+.hero-cover {
+  display: block;
+  flex: none;
+  width: clamp(96px, 22vh, 150px);
+  width: clamp(96px, 22svh, 150px);
+  margin-bottom: 16px;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+.hero-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero-text {
+  min-width: 0;
+}
+@media (min-width: 768px) {
+  .hero-content {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .hero-cover {
+    width: clamp(180px, 20vw, 300px);
+    margin-bottom: 0;
+  }
+  .hero-text {
+    flex: 1;
+  }
 }
 .label {
   margin: 0 0 8px;
@@ -250,6 +284,52 @@ body.home {
   font-size: clamp(2rem, 9vw, 3.6rem);
   overflow-wrap: anywhere;
   line-height: 1.05;
+}
+.hero-date {
+  margin: -16px 0 24px;
+  color: var(--accent);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1rem, 3.5vw, 1.25rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+/* Pre-release countdown. Invisible but space-holding until home.js fills it in, so nothing shifts. */
+.countdown {
+  margin: -8px 0 24px;
+}
+.countdown[hidden] {
+  display: none;
+}
+.countdown.is-pending {
+  visibility: hidden;
+}
+.countdown-digits {
+  display: flex;
+  gap: clamp(10px, 3.5vw, 18px);
+}
+.countdown-digits div {
+  min-width: clamp(44px, 13vw, 56px);
+  text-align: center;
+}
+.countdown-digits span {
+  display: block;
+  color: var(--text);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 7.5vw, 2.2rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.countdown-digits small {
+  display: block;
+  margin-top: 4px;
+  color: var(--text);
+  opacity: 0.8;
+  font-family: var(--font-head);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 .hero-actions,
 .btn-row {
@@ -303,7 +383,7 @@ body.home {
 }
 .btn-main {
   background: var(--rhodamine);
-  color: #fff !important;
+  color: var(--accent-contrast) !important;
 }
 .btn-main:hover {
   background: var(--accent-hover);
@@ -451,9 +531,13 @@ body.home {
   margin: 0 auto;
 }
 .home .signup-note {
-  margin: 12px 0 0;
+  margin: 0 0 16px;
   color: var(--muted);
   font-size: 0.85rem;
+}
+.signup-button {
+  margin-top: 16px;
+  text-align: center;
 }
 
 /* MailerLite embedded form, restyled to match the site */
@@ -525,7 +609,7 @@ body.home {
   width: 100% !important;
   height: 50px !important;
   background: var(--rhodamine) !important;
-  color: #fff !important;
+  color: var(--accent-contrast) !important;
   border: 2px solid var(--rhodamine) !important;
   border-radius: 0 !important;
   font-size: 1rem !important;
@@ -547,7 +631,7 @@ body.home {
 }
 #signup #mlb2-8448360#mlb2-8448360 .ml-block-form .ml-button-horizontal button.primary {
   background-color: var(--rhodamine) !important;
-  color: #fff !important;
+  color: var(--accent-contrast) !important;
   border-color: var(--rhodamine) !important;
 }
 #signup #mlb2-8448360#mlb2-8448360 .ml-block-form .ml-button-horizontal button.primary:hover {
@@ -582,6 +666,11 @@ body.home {
   cursor: pointer;
   overflow: hidden;
 }
+.yt-facade picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .yt-facade img {
   width: 100%;
   height: 100%;
@@ -594,13 +683,22 @@ body.home {
 }
 .play {
   position: absolute;
-  top: 50%;
-  left: 50%;
   width: 68px;
   height: 68px;
-  transform: translate(-50%, -50%);
   border-radius: 50%;
   background: var(--rhodamine);
+}
+
+.video-feature .play {
+  bottom: 16px;
+  left: 16px;
+  transform: none;
+}
+
+.video-side .play {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 .play::after {
   content: "";
@@ -610,7 +708,7 @@ body.home {
   transform: translate(-50%, -50%);
   border-style: solid;
   border-width: 12px 0 12px 20px;
-  border-color: transparent transparent transparent #fff;
+  border-color: transparent transparent transparent var(--accent-contrast);
 }
 
 /* Merch */
@@ -620,6 +718,12 @@ body.home {
 }
 .merch > * {
   max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+/* ".home h2 { margin: 0 }" outranks ".merch > *", so the heading needs its auto margins restated */
+.home .merch > .section-title {
   margin-left: auto;
   margin-right: auto;
 }
@@ -659,6 +763,37 @@ body.home {
 .contact form {
   max-width: 560px;
   margin: 0 auto;
+}
+
+.contact-description {
+  text-align: center;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 560px;
+  margin: 0 auto 40px;
+}
+
+.contact-message {
+  max-width: 560px;
+  margin: 0 auto 20px;
+  padding: 12px 16px;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.contact-message.success {
+  background: rgba(76, 175, 80, 0.1);
+  color: #4caf50;
+  border: 1px solid #4caf50;
+}
+
+.contact-message.error {
+  background: rgba(244, 67, 54, 0.1);
+  color: #f44336;
+  border: 1px solid #f44336;
 }
 .field {
   margin-bottom: 18px;
@@ -803,8 +938,9 @@ body.home {
   }
   .hero-content {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: center;
+    gap: 32px;
     width: calc(50% - max(40px, 5vw));
     max-width: none;
     margin: 0 0 0 50%;
@@ -812,6 +948,227 @@ body.home {
   }
   .hero-title {
     font-size: clamp(2rem, 3.6vw, 3.6rem);
+  }
+  /* The text column is narrower beside the cover */
+  .countdown-digits {
+    gap: clamp(8px, 1.2vw, 18px);
+  }
+  .countdown-digits div {
+    min-width: clamp(38px, 3.6vw, 56px);
+  }
+  .countdown-digits span {
+    font-size: clamp(1.4rem, 2.2vw, 2.2rem);
+  }
+}
+
+/* Hero Pre-save: at most 52px tall */
+#heroCta {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  min-height: 0;
+  line-height: 1.5;
+}
+
+/* Portrait phones: cover beside label/title/date, countdown, Pre-save and socials full width below */
+@media (max-width: 767px) and (orientation: portrait) {
+  .hero-content {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 14px;
+    align-items: center;
+    padding-bottom: calc(40px + var(--consent-offset, 0px));
+  }
+  .hero-text {
+    display: contents;
+  }
+  .hero-cover {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: clamp(84px, 24vw, 110px);
+    margin: 0;
+  }
+  .hero-text > .label,
+  .hero-title,
+  .hero-date {
+    grid-column: 2;
+  }
+  .hero-text > .label {
+    align-self: end;
+    margin: 0 0 6px;
+  }
+  .hero-title {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+    margin: 0 0 6px;
+  }
+  .hero-date {
+    align-self: start;
+    margin: 0;
+    font-size: 0.8rem;
+  }
+  .countdown,
+  .hero-actions,
+  .hero-text > .social-row {
+    grid-column: 1 / -1;
+  }
+  .countdown {
+    margin: 14px 0 12px;
+  }
+  .countdown-digits {
+    gap: 12px;
+  }
+  .countdown-digits div {
+    min-width: 0;
+  }
+  .countdown-digits span {
+    font-size: clamp(1.15rem, 5.5vw, 1.4rem);
+  }
+  .countdown-digits small {
+    margin-top: 2px;
+    font-size: 0.6rem;
+  }
+  #heroCta {
+    min-height: 44px;
+    padding: 12px 22px;
+    font-size: 0.85rem;
+    line-height: 1.2;
+  }
+  .hero-text > .social-row {
+    margin-top: 10px;
+  }
+}
+@media (max-width: 360px) and (orientation: portrait) {
+  .hero-text > .social-row {
+    gap: 2px;
+  }
+  .hero-text > .social-row a {
+    width: 42px;
+    height: 42px;
+    font-size: 1.15rem;
+  }
+}
+
+/* Tablets */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-title {
+    font-size: clamp(2.2rem, 5vw, 2.8rem);
+  }
+  .countdown-digits span {
+    font-size: 1.6rem;
+  }
+  .countdown-digits div {
+    min-width: 44px;
+  }
+  .hero-cover {
+    width: 200px;
+  }
+}
+/* Tablets using the side layout: start the cover + text group further left so the text column has room */
+@media (min-width: 768px) and (max-width: 1023px) and (min-width: 821px),
+  (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
+  .hero-content {
+    width: calc(62% - max(40px, 5vw));
+    margin-left: 38%;
+  }
+  .hero-cover {
+    width: clamp(140px, 18vw, 200px);
+  }
+}
+
+/* Tablet and desktop: cover top lines up with the label; socials stay on one row */
+@media (min-width: 768px) {
+  .hero-content {
+    align-items: flex-start;
+  }
+  .hero-text > .social-row {
+    flex-wrap: nowrap;
+  }
+}
+
+/* Desktop: the cover + text group is right-aligned in the header's 1400px container (its right edge
+   meets the nav's), never enters the left 40% of the hero (Matt), and scales up on big screens.
+   home.js sizes the cover to the label-to-Pre-save height; the clamp is the no-JS size. */
+@media (min-width: 1024px) {
+  .hero-content {
+    justify-content: flex-end;
+    gap: clamp(24px, 2.2vw, 48px);
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: calc(var(--header-h) + 24px) 40px 40px
+      max(40px, calc(40vw - max(0px, (100vw - 1400px) / 2)));
+  }
+  .hero-cover {
+    width: clamp(200px, 18vw, 420px);
+  }
+  .hero-text {
+    flex: 0 1 auto;
+    min-width: 280px;
+  }
+  .hero-text > .label {
+    font-size: clamp(0.8rem, 0.7vw, 1.1rem);
+    margin-bottom: clamp(6px, 0.6vw, 12px);
+  }
+  .hero-title {
+    font-size: clamp(2.4rem, 3.6vw, 4.5rem);
+    margin-bottom: clamp(20px, 2vw, 40px);
+  }
+  .hero-date {
+    font-size: clamp(1rem, 1.3vw, 1.75rem);
+    margin: calc(-1 * clamp(12px, 1.1vw, 22px)) 0 clamp(16px, 1.6vw, 32px);
+  }
+  .countdown {
+    margin: calc(-1 * clamp(4px, 0.5vw, 10px)) 0 clamp(16px, 1.6vw, 32px);
+  }
+  .countdown-digits {
+    gap: clamp(8px, 1.2vw, 24px);
+  }
+  .countdown-digits div {
+    min-width: clamp(38px, 3.6vw, 80px);
+  }
+  .countdown-digits span {
+    font-size: clamp(1.4rem, 2.2vw, 3rem);
+  }
+  .countdown-digits small {
+    font-size: clamp(0.65rem, 0.6vw, 0.9rem);
+  }
+  #heroCta {
+    font-size: clamp(0.95rem, 0.9vw, 1.3rem);
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  /* Tighter stack so the cover (which matches its height) stays near 190px and the text column has room */
+  .hero-text > .social-row {
+    gap: 2px;
+  }
+  .hero-text > .label {
+    margin-bottom: 4px;
+  }
+  .hero-title {
+    font-size: 2.2rem;
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+  .hero-date {
+    margin: -6px 0 10px;
+  }
+  .countdown {
+    margin: 0 0 10px;
+  }
+  .countdown-digits span {
+    font-size: 1.35rem;
+  }
+  .countdown-digits small {
+    margin-top: 2px;
+  }
+  #heroCta {
+    min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}
+@media (min-width: 1440px) {
+  #heroCta {
+    min-height: 52px;
   }
 }
 

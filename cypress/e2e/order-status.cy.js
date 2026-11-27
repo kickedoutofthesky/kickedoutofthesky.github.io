@@ -114,11 +114,11 @@ describe("Order status page", () => {
       cy.get("#processing-section").within(() => {
         cy.contains("h3", `Order #${ORDER_ID}`);
         cy.get(".status-badge").should("have.text", "Shipped");
-        cy.contains("Unisex Tee w/ Text - Black - M");
+        cy.contains("Text Tee - Black - M");
         cy.contains("Qty: 2 × $25.00 each");
-        // Line total uses the cart's yellow
-        cy.contains("div", /^\$50\.00$/).should("have.css", "color", "rgb(225, 0, 152)");
-        cy.get("img[alt='Unisex Tee w/ Text']").should("exist");
+        // Line total uses the accent colour, like the cart
+        cy.accentRgb().then(accent => cy.contains("div", /^\$50\.00$/).should("have.css", "color", accent));
+        cy.get("img[alt='Text Tee']").should("exist");
         cy.contains("Subtotal:").next().should("have.text", "$50.00");
         cy.contains("Shipping:").next().should("have.text", "$9.99");
         cy.contains("Total:").next().should("have.text", "$59.99");
