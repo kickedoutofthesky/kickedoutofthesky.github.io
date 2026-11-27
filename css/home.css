@@ -236,6 +236,39 @@ body.home {
   max-width: 1400px;
   margin: 0 auto;
 }
+/* Single cover: above the text on phones, beside it from 768px */
+.hero-cover {
+  display: block;
+  flex: none;
+  width: clamp(96px, 22vh, 150px);
+  width: clamp(96px, 22svh, 150px);
+  margin-bottom: 16px;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+.hero-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero-text {
+  min-width: 0;
+}
+@media (min-width: 768px) {
+  .hero-content {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .hero-cover {
+    width: clamp(180px, 20vw, 300px);
+    margin-bottom: 0;
+  }
+  .hero-text {
+    flex: 1;
+  }
+}
 .label {
   margin: 0 0 8px;
   color: var(--accent-2);
@@ -254,7 +287,7 @@ body.home {
 }
 .hero-date {
   margin: -16px 0 24px;
-  color: var(--text);
+  color: var(--accent);
   font-family: var(--font-head);
   font-weight: 700;
   font-size: clamp(1rem, 3.5vw, 1.25rem);
@@ -680,14 +713,19 @@ body.home {
 
 /* Merch */
 .home .merch {
-  max-width: 1200px;
-  margin: 0 auto;
+  max-width: none;
   background: var(--bg-soft);
 }
 .merch > * {
+  max-width: 1120px;
   margin-left: auto;
   margin-right: auto;
   width: 100%;
+}
+/* ".home h2 { margin: 0 }" outranks ".merch > *", so the heading needs its auto margins restated */
+.home .merch > .section-title {
+  margin-left: auto;
+  margin-right: auto;
 }
 .merch-grid {
   display: grid;
@@ -900,8 +938,9 @@ body.home {
   }
   .hero-content {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: center;
+    gap: 32px;
     width: calc(50% - max(40px, 5vw));
     max-width: none;
     margin: 0 0 0 50%;
@@ -909,6 +948,227 @@ body.home {
   }
   .hero-title {
     font-size: clamp(2rem, 3.6vw, 3.6rem);
+  }
+  /* The text column is narrower beside the cover */
+  .countdown-digits {
+    gap: clamp(8px, 1.2vw, 18px);
+  }
+  .countdown-digits div {
+    min-width: clamp(38px, 3.6vw, 56px);
+  }
+  .countdown-digits span {
+    font-size: clamp(1.4rem, 2.2vw, 2.2rem);
+  }
+}
+
+/* Hero Pre-save: at most 52px tall */
+#heroCta {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  min-height: 0;
+  line-height: 1.5;
+}
+
+/* Portrait phones: cover beside label/title/date, countdown, Pre-save and socials full width below */
+@media (max-width: 767px) and (orientation: portrait) {
+  .hero-content {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 14px;
+    align-items: center;
+    padding-bottom: calc(40px + var(--consent-offset, 0px));
+  }
+  .hero-text {
+    display: contents;
+  }
+  .hero-cover {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: clamp(84px, 24vw, 110px);
+    margin: 0;
+  }
+  .hero-text > .label,
+  .hero-title,
+  .hero-date {
+    grid-column: 2;
+  }
+  .hero-text > .label {
+    align-self: end;
+    margin: 0 0 6px;
+  }
+  .hero-title {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+    margin: 0 0 6px;
+  }
+  .hero-date {
+    align-self: start;
+    margin: 0;
+    font-size: 0.8rem;
+  }
+  .countdown,
+  .hero-actions,
+  .hero-text > .social-row {
+    grid-column: 1 / -1;
+  }
+  .countdown {
+    margin: 14px 0 12px;
+  }
+  .countdown-digits {
+    gap: 12px;
+  }
+  .countdown-digits div {
+    min-width: 0;
+  }
+  .countdown-digits span {
+    font-size: clamp(1.15rem, 5.5vw, 1.4rem);
+  }
+  .countdown-digits small {
+    margin-top: 2px;
+    font-size: 0.6rem;
+  }
+  #heroCta {
+    min-height: 44px;
+    padding: 12px 22px;
+    font-size: 0.85rem;
+    line-height: 1.2;
+  }
+  .hero-text > .social-row {
+    margin-top: 10px;
+  }
+}
+@media (max-width: 360px) and (orientation: portrait) {
+  .hero-text > .social-row {
+    gap: 2px;
+  }
+  .hero-text > .social-row a {
+    width: 42px;
+    height: 42px;
+    font-size: 1.15rem;
+  }
+}
+
+/* Tablets */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-title {
+    font-size: clamp(2.2rem, 5vw, 2.8rem);
+  }
+  .countdown-digits span {
+    font-size: 1.6rem;
+  }
+  .countdown-digits div {
+    min-width: 44px;
+  }
+  .hero-cover {
+    width: 200px;
+  }
+}
+/* Tablets using the side layout: start the cover + text group further left so the text column has room */
+@media (min-width: 768px) and (max-width: 1023px) and (min-width: 821px),
+  (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
+  .hero-content {
+    width: calc(62% - max(40px, 5vw));
+    margin-left: 38%;
+  }
+  .hero-cover {
+    width: clamp(140px, 18vw, 200px);
+  }
+}
+
+/* Tablet and desktop: cover top lines up with the label; socials stay on one row */
+@media (min-width: 768px) {
+  .hero-content {
+    align-items: flex-start;
+  }
+  .hero-text > .social-row {
+    flex-wrap: nowrap;
+  }
+}
+
+/* Desktop: the cover + text group is right-aligned in the header's 1400px container (its right edge
+   meets the nav's), never enters the left 40% of the hero (Matt), and scales up on big screens.
+   home.js sizes the cover to the label-to-Pre-save height; the clamp is the no-JS size. */
+@media (min-width: 1024px) {
+  .hero-content {
+    justify-content: flex-end;
+    gap: clamp(24px, 2.2vw, 48px);
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: calc(var(--header-h) + 24px) 40px 40px
+      max(40px, calc(40vw - max(0px, (100vw - 1400px) / 2)));
+  }
+  .hero-cover {
+    width: clamp(200px, 18vw, 420px);
+  }
+  .hero-text {
+    flex: 0 1 auto;
+    min-width: 280px;
+  }
+  .hero-text > .label {
+    font-size: clamp(0.8rem, 0.7vw, 1.1rem);
+    margin-bottom: clamp(6px, 0.6vw, 12px);
+  }
+  .hero-title {
+    font-size: clamp(2.4rem, 3.6vw, 4.5rem);
+    margin-bottom: clamp(20px, 2vw, 40px);
+  }
+  .hero-date {
+    font-size: clamp(1rem, 1.3vw, 1.75rem);
+    margin: calc(-1 * clamp(12px, 1.1vw, 22px)) 0 clamp(16px, 1.6vw, 32px);
+  }
+  .countdown {
+    margin: calc(-1 * clamp(4px, 0.5vw, 10px)) 0 clamp(16px, 1.6vw, 32px);
+  }
+  .countdown-digits {
+    gap: clamp(8px, 1.2vw, 24px);
+  }
+  .countdown-digits div {
+    min-width: clamp(38px, 3.6vw, 80px);
+  }
+  .countdown-digits span {
+    font-size: clamp(1.4rem, 2.2vw, 3rem);
+  }
+  .countdown-digits small {
+    font-size: clamp(0.65rem, 0.6vw, 0.9rem);
+  }
+  #heroCta {
+    font-size: clamp(0.95rem, 0.9vw, 1.3rem);
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  /* Tighter stack so the cover (which matches its height) stays near 190px and the text column has room */
+  .hero-text > .social-row {
+    gap: 2px;
+  }
+  .hero-text > .label {
+    margin-bottom: 4px;
+  }
+  .hero-title {
+    font-size: 2.2rem;
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+  .hero-date {
+    margin: -6px 0 10px;
+  }
+  .countdown {
+    margin: 0 0 10px;
+  }
+  .countdown-digits span {
+    font-size: 1.35rem;
+  }
+  .countdown-digits small {
+    margin-top: 2px;
+  }
+  #heroCta {
+    min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}
+@media (min-width: 1440px) {
+  #heroCta {
+    min-height: 52px;
   }
 }
 

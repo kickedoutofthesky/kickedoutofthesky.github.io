@@ -126,6 +126,7 @@ describe("Main site", () => {
 
     describe("Not Alone hero", () => {
       const NOT_ALONE_URL = "https://listen.kickedoutofthesky.com/notalone";
+      const RELEASE_AT = "2026-12-11T00:00:00Z";
       // Only Date is faked so timers (video, fades) keep running
       const visitAt = iso => {
         cy.clock(new Date(iso).getTime(), ["Date"]);
@@ -138,6 +139,7 @@ describe("Main site", () => {
         cy.get("#heroLabel").should("have.text", "NEW SINGLE");
         cy.get("#heroTitle").should("have.text", "NOT ALONE");
         cy.get("#heroDate").should("be.visible").and("have.text", "OUT DECEMBER 11");
+        cy.accentRgb().then(accent => cy.get("#heroDate").should("have.css", "color", accent));
         cy.get("#hero .hero-actions a").should("have.length", 1);
         cy.get("#heroCta").should("have.attr", "href", NOT_ALONE_URL).and("have.text", "Pre-save");
         cy.get("#hero .social-row a").should("have.length.at.least", 5);
@@ -194,41 +196,135 @@ describe("Main site", () => {
         cy.get("#countdown").should("not.be.visible");
       });
 
+      const rectOf = sel => cy.get(sel).then($el => $el[0].getBoundingClientRect());
+
+      // Hero block = top of cover/label to bottom of the social icons; maxPct of the viewport height
       [
-        [320, 640],
-        [375, 667],
-        [390, 844],
-      ].forEach(([width, height]) => {
-        it(`fits the countdown on one line and keeps Pre-save on the first screen at ${width}x${height}`, () => {
-          cy.viewport(width, height);
-          visitAt("2026-12-01T12:00:00Z");
-          cy.get("#countdown").should("be.visible");
-          cy.get("#countdown .countdown-digits > div").then($boxes => {
-            const tops = new Set([...$boxes].map(b => Math.round(b.getBoundingClientRect().top)));
-            expect(tops.size, "one row").to.eq(1);
-            [...$boxes].forEach(b => expect(b.getBoundingClientRect().right).to.be.at.most(width));
-          });
-          cy.document().should(doc =>
-            expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth + 1)
-          );
-          cy.get("#heroCta").should($cta => {
-            const rect = $cta[0].getBoundingClientRect();
-            expect(rect.top, "Pre-save top").to.be.at.least(0);
-            expect(rect.bottom, "Pre-save bottom").to.be.at.most(height);
+        [320, 568, 60],
+        [375, 667, 55],
+        [390, 844, 45],
+        [430, 932, 45],
+      ].forEach(([width, height, maxPct]) => {
+        [false, true].forEach(withBanner => {
+          const when = withBanner ? "with the cookie banner open" : "after consent";
+          it(`keeps the hero compact with Pre-save on the first screen at ${width}x${height} ${when}`, () => {
+            cy.viewport(width, height);
+            cy.clock(new Date("2026-12-01T12:00:00Z").getTime(), ["Date"]);
+            cy.visitWith("/", { consent: withBanner ? null : "declined" });
+            cy.get("#countdown").should("be.visible");
+            if (withBanner) cy.get("#cookie-consent-banner").should("be.visible");
+            cy.document().should(doc => {
+              const r = sel => doc.querySelector(sel).getBoundingClientRect();
+              expect(doc.documentElement.scrollWidth, "no horizontal scroll").to.be.at.most(
+                doc.documentElement.clientWidth + 1
+              );
+              const boxes = [...doc.querySelectorAll("#countdown .countdown-digits > div")].map(b =>
+                b.getBoundingClientRect()
+              );
+              expect(new Set(boxes.map(b => Math.round(b.top))).size, "countdown on one line").to.eq(1);
+              boxes.forEach(b => expect(b.right).to.be.at.most(width));
+              const socials = [...doc.querySelectorAll("#hero .social-row li")].map(li =>
+                Math.round(li.getBoundingClientRect().top)
+              );
+              expect(new Set(socials).size, "socials on one line").to.eq(1);
+
+              // Compact row: cover left of label/title/date
+              const cover = r("#heroCover");
+              expect(cover.width, "cover size").to.be.within(84, 110);
+              expect(cover.right, "cover left of title").to.be.at.most(r("#heroTitle").left);
+              expect(cover.right, "cover left of date").to.be.at.most(r("#heroDate").left);
+
+              const top = Math.min(cover.top, r("#heroLabel").top);
+              const bottom = r("#hero .social-row").bottom;
+              if (!withBanner) {
+                const headerBottom = r("#navbarMain").bottom;
+                expect(top, "hero block below the header").to.be.at.least(headerBottom + 16);
+                expect(((bottom - top) / height) * 100, "hero block % of screen").to.be.at.most(maxPct);
+              }
+              const banner = doc.getElementById("cookie-consent-banner");
+              const cta = r("#heroCta");
+              expect(cta.top, "Pre-save top").to.be.at.least(0);
+              expect(cta.bottom, "Pre-save bottom").to.be.at.most(banner ? banner.getBoundingClientRect().top : height);
+              expect(cta.height, "Pre-save tap target").to.be.at.least(44);
+            });
           });
         });
       });
 
-      it("keeps Pre-save above the cookie banner on a first visit at 375x667", () => {
-        cy.viewport(375, 667);
-        cy.clock(new Date("2026-12-01T12:00:00Z").getTime(), ["Date"]);
-        cy.visitWith("/", { consent: null });
-        cy.get("#cookie-consent-banner").should("be.visible");
-        cy.get("#heroCta").should($cta => {
-          const banner = $cta[0].ownerDocument.getElementById("cookie-consent-banner").getBoundingClientRect();
-          const cta = $cta[0].getBoundingClientRect();
-          expect(cta.top, "Pre-save top").to.be.at.least(0);
-          expect(cta.bottom, "Pre-save bottom").to.be.at.most(banner.top);
+      it("uses tablet sizes at 768x1024", () => {
+        cy.viewport(768, 1024);
+        visitAt("2026-12-01T12:00:00Z");
+        cy.get("#heroTitle").should($t => expect(parseFloat(getComputedStyle($t[0]).fontSize)).to.be.at.most(45));
+        rectOf("#heroCover").then(cover => {
+          rectOf("#heroTitle").then(title => {
+            expect(cover.width, "cover size").to.be.within(180, 220);
+            expect(cover.right, "cover beside the text").to.be.at.most(title.left);
+          });
+        });
+        cy.document().should(doc =>
+          expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth + 1)
+        );
+      });
+
+      [
+        [1024, 768],
+        [1280, 800],
+        [1440, 900],
+        [1920, 1080],
+        [2560, 1440],
+      ].forEach(([width, height]) => {
+        it(`lines the cover up with the label and Pre-save, right-aligned with the nav, at ${width}x${height}`, () => {
+          cy.viewport(width, height);
+          visitAt("2026-12-01T12:00:00Z");
+          // home.js sizes the cover once the text has laid out
+          cy.document().should(doc => {
+            const r = sel => doc.querySelector(sel).getBoundingClientRect();
+            const cover = r("#heroCover");
+            const label = r("#heroLabel");
+            const cta = r("#heroCta");
+            expect(Math.abs(cover.top - label.top), "cover top vs label top").to.be.at.most(4);
+            expect(Math.abs(cover.bottom - cta.bottom), "cover bottom vs Pre-save bottom").to.be.at.most(8);
+            expect(cover.right, "cover left of the text").to.be.at.most(r("#heroTitle").left);
+
+            const socials = [...doc.querySelectorAll("#hero .social-row li")].map(li =>
+              Math.round(li.getBoundingClientRect().top)
+            );
+            expect(new Set(socials).size, "socials on one row").to.eq(1);
+
+            const navRight = Math.max(
+              ...[...doc.querySelectorAll("#siteNav a")].map(a => a.getBoundingClientRect().right)
+            );
+            const text = r("#hero .hero-text");
+            const groupRight = Math.max(cover.right, text.right);
+            const groupLeft = Math.min(cover.left, text.left);
+            expect(Math.abs(groupRight - navRight), "group right edge vs nav right edge").to.be.at.most(4);
+            expect(groupLeft, "Matt's side (left 40%) clear").to.be.at.least(r("#hero").width * 0.4);
+            expect(text.width, "text column").to.be.at.least(278);
+
+            expect(doc.documentElement.scrollWidth, "no horizontal scroll").to.be.at.most(
+              doc.documentElement.clientWidth + 1
+            );
+            if (width >= 1440) expect(cta.height, "Pre-save height").to.be.within(52, 60);
+          });
+        });
+      });
+
+      it("scales the hero up on big screens", () => {
+        cy.viewport(1920, 1080);
+        visitAt("2026-12-01T12:00:00Z");
+        cy.get("#heroTitle").should($t => expect(parseFloat(getComputedStyle($t[0]).fontSize)).to.be.at.least(64));
+        cy.get("#heroCover").should($c => expect($c[0].getBoundingClientRect().width).to.be.at.least(320));
+      });
+
+      ["2026-12-01T12:00:00Z", "2026-12-11T09:00:00Z"].forEach(iso => {
+        it(`links the cover to the Not Alone page (${iso < RELEASE_AT ? "before" : "after"} release)`, () => {
+          visitAt(iso);
+          cy.get("#heroCover")
+            .should("have.attr", "href", NOT_ALONE_URL)
+            .and("have.attr", "aria-label", "Pre-save Not Alone");
+          cy.get("#heroCover img")
+            .should("have.attr", "alt", "Not Alone single cover art")
+            .and($img => expect($img[0].naturalWidth, "loaded").to.be.greaterThan(0));
         });
       });
 
@@ -253,6 +349,34 @@ describe("Main site", () => {
           .invoke("trim")
           .should("eq", "Listen");
         cy.get("#signup .not-alone-btn").should("have.attr", "href", NOT_ALONE_URL);
+      });
+    });
+
+    [1440, 2560].forEach(width => {
+      it(`runs the Merch background edge to edge and centres every section heading at ${width}px`, () => {
+        cy.viewport(width, 900);
+        cy.visitWith("/");
+        cy.get("#merch").scrollIntoView();
+        cy.document().then(doc => {
+          const vw = doc.documentElement.clientWidth;
+          const merch = doc.getElementById("merch");
+          const rect = merch.getBoundingClientRect();
+          expect(rect.left, "merch left").to.eq(0);
+          expect(rect.width, "merch width").to.be.closeTo(vw, 1);
+          // Resolve var(--bg-soft) to rgb() so it compares with the computed background
+          const probe = doc.createElement("div");
+          probe.style.background = "var(--bg-soft)";
+          doc.body.appendChild(probe);
+          const bgSoft = getComputedStyle(probe).backgroundColor;
+          probe.remove();
+          expect(getComputedStyle(merch).backgroundColor, "grey background").to.eq(bgSoft);
+          ["music", "videos", "merch", "contact"].forEach(id => {
+            const h = doc.querySelector(`#${id} .section-title`).getBoundingClientRect();
+            expect(Math.abs(h.left + h.width / 2 - vw / 2), `${id} heading centre`).to.be.at.most(2);
+          });
+          const grid = doc.querySelector("#merch .merch-grid").getBoundingClientRect();
+          expect(Math.abs(grid.left + grid.width / 2 - vw / 2), "merch grid centre").to.be.at.most(2);
+        });
       });
     });
 
