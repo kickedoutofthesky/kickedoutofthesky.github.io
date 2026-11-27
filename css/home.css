@@ -231,7 +231,8 @@ body.home {
 .hero-content {
   position: relative;
   width: 100%;
-  padding: 0 20px 56px;
+  /* --consent-offset: cookie banner height while it's open (set in home.js) */
+  padding: 0 20px calc(56px + var(--consent-offset, 0px));
   max-width: 1400px;
   margin: 0 auto;
 }
@@ -258,6 +259,43 @@ body.home {
   font-weight: 700;
   font-size: clamp(1rem, 3.5vw, 1.25rem);
   letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+/* Pre-release countdown. Invisible but space-holding until home.js fills it in, so nothing shifts. */
+.countdown {
+  margin: -8px 0 24px;
+}
+.countdown[hidden] {
+  display: none;
+}
+.countdown.is-pending {
+  visibility: hidden;
+}
+.countdown-digits {
+  display: flex;
+  gap: clamp(10px, 3.5vw, 18px);
+}
+.countdown-digits div {
+  min-width: clamp(44px, 13vw, 56px);
+  text-align: center;
+}
+.countdown-digits span {
+  display: block;
+  color: var(--text);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 7.5vw, 2.2rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.countdown-digits small {
+  display: block;
+  margin-top: 4px;
+  color: var(--text);
+  opacity: 0.8;
+  font-family: var(--font-head);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 .hero-actions,

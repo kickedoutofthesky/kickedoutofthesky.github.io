@@ -15,6 +15,12 @@ function loadHomeAt(iso) {
       <p id="heroLabel" class="label">NEW SINGLE</p>
       <p id="heroTitle" class="hero-title">NOT ALONE</p>
       <p id="heroDate" class="hero-date">OUT DECEMBER 11</p>
+      <div id="countdown" class="countdown is-pending">
+        <div aria-hidden="true">
+          <span id="cdDays">00</span><span id="cdHours">00</span><span id="cdMins">00</span><span id="cdSecs">00</span>
+        </div>
+        <p id="countdownText" class="sr-only"></p>
+      </div>
       <div class="hero-actions"><a id="heroCta" class="btn-main" href="${NOT_ALONE_URL}">Pre-save</a></div>
     </section>
     <div id="tickerTrack"></div>
@@ -52,13 +58,58 @@ describe("Homepage hero release state (Not Alone)", () => {
     expect($("tickerTrack").dataset.text).toBe("NOT ALONE \u2736 OUT NOW \u2736");
   });
 
-  test("flips to the out-now state if the page is open at release time", () => {
-    loadHomeAt("2026-12-10T23:59:00Z");
-    expect($("heroCta").textContent).toBe("Pre-save");
-    jest.advanceTimersByTime(2 * 60 * 1000);
+  const digits = () => ["cdDays", "cdHours", "cdMins", "cdSecs"].map(id => $(id).textContent).join(":");
+
+  test("counts down in two-digit days, hours, minutes and seconds a few days out", () => {
+    loadHomeAt("2026-12-07T21:56:55.400Z");
+    expect($("countdown").hidden).toBe(false);
+    expect($("countdown").classList.contains("is-pending")).toBe(false);
+    // 3d 2h 3m 4.6s left; partial seconds round up
+    expect(digits()).toBe("03:02:03:05");
+    expect($("countdownText").textContent).toBe("Not Alone is out in 3 days");
+
+    jest.advanceTimersByTime(600);
+    expect(digits()).toBe("03:02:03:04");
+    jest.advanceTimersByTime(5000);
+    expect(digits()).toBe("03:02:02:59");
+  });
+
+  test("screen-reader text changes at most once a minute", () => {
+    loadHomeAt("2026-12-10T22:58:30Z");
+    expect($("countdownText").textContent).toBe("Not Alone is out in 1 hour");
+    const values = new Set();
+    for (let i = 0; i < 60; i++) {
+      jest.advanceTimersByTime(1000);
+      values.add($("countdownText").textContent);
+    }
+    expect(values.size).toBeLessThanOrEqual(2);
+    jest.setSystemTime(new Date("2026-12-10T23:59:20Z"));
+    jest.advanceTimersByTime(1000);
+    expect($("countdownText").textContent).toBe("Not Alone is out in less than a minute");
+  });
+
+  test("rolls over to the out-now state at release without a reload, never showing 00:00:00:00", () => {
+    loadHomeAt("2026-12-10T23:59:57Z");
+    expect(digits()).toBe("00:00:00:03");
+    const seen = [];
+    for (let i = 0; i < 3; i++) {
+      jest.advanceTimersByTime(1000);
+      if (!$("countdown").hidden) seen.push(digits());
+    }
+    expect(seen).toEqual(["00:00:00:02", "00:00:00:01"]);
+    expect($("countdown").hidden).toBe(true);
+    expect($("heroDate").hidden).toBe(true);
     expect($("heroLabel").textContent).toBe("OUT NOW");
     expect($("heroCta").textContent).toBe("Listen");
-    expect($("heroDate").hidden).toBe(true);
+    expect($("tickerTrack").dataset.text).toBe("NOT ALONE \u2736 OUT NOW \u2736");
+    // Stops ticking once released
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  test("after release the countdown stays hidden", () => {
+    loadHomeAt("2026-12-12T10:00:00Z");
+    expect($("countdown").hidden).toBe(true);
+    expect($("heroCta").textContent).toBe("Listen");
   });
 
   test("does not touch the Music section's featured single", () => {

@@ -137,7 +137,7 @@ describe("Main site", () => {
         cy.get("#hero .hero-actions a").should("have.length", 1);
         cy.get("#heroCta").should("have.attr", "href", NOT_ALONE_URL).and("have.text", "Pre-save");
         cy.get("#hero .social-row a").should("have.length.at.least", 5);
-        cy.get("#countdown").should("not.exist");
+        cy.get("#countdown").should("be.visible");
         tickerText().should("include", "NOT ALONE \u2736 OUT 11.12.2026 \u2736 PRE-SAVE NOW \u2736");
       });
 
@@ -149,6 +149,83 @@ describe("Main site", () => {
         cy.get("#hero .hero-actions a").should("have.length", 1);
         cy.get("#heroCta").should("have.attr", "href", NOT_ALONE_URL).and("have.text", "Listen");
         tickerText().should("include", "NOT ALONE \u2736 OUT NOW \u2736").and("not.include", "PRE-SAVE");
+      });
+
+      const digits = () =>
+        cy.get("#countdown .countdown-digits span").then($s => [...$s].map(el => el.textContent).join(":"));
+
+      it("counts down to release with a screen-reader sentence instead of ticking digits", () => {
+        cy.clock(new Date("2026-12-07T21:56:55Z").getTime(), ["Date", "setTimeout", "clearTimeout"]);
+        cy.visitWith("/");
+        cy.get("#countdown").should("be.visible");
+        cy.get("#countdown .countdown-digits").should("have.attr", "aria-hidden", "true");
+        cy.get("#countdown small").then($l =>
+          expect([...$l].map(el => el.textContent)).to.deep.eq(["DAYS", "HRS", "MIN", "SEC"])
+        );
+        digits().should("eq", "03:02:03:05");
+        cy.get("#countdownText").should("have.text", "Not Alone is out in 3 days").and("not.have.attr", "aria-live");
+        cy.tick(5000);
+        digits().should("eq", "03:02:03:00");
+        // The countdown sits between the date line and the Pre-save button
+        cy.get("#heroDate").next().should("have.id", "countdown");
+        cy.get("#countdown").next().find("#heroCta").should("exist");
+      });
+
+      it("rolls over to OUT NOW at release without a reload", () => {
+        cy.clock(new Date("2026-12-10T23:59:57Z").getTime(), ["Date", "setTimeout", "clearTimeout"]);
+        cy.visitWith("/");
+        digits().should("eq", "00:00:00:03");
+        cy.tick(2000);
+        digits().should("eq", "00:00:00:01");
+        cy.tick(1000);
+        cy.get("#countdown").should("not.be.visible");
+        cy.get("#heroDate").should("not.be.visible");
+        cy.get("#heroLabel").should("have.text", "OUT NOW");
+        cy.get("#heroCta").should("have.text", "Listen");
+      });
+
+      it("has no countdown after release", () => {
+        visitAt("2026-12-11T09:00:00Z");
+        cy.get("#heroCta").should("have.text", "Listen");
+        cy.get("#countdown").should("not.be.visible");
+      });
+
+      [
+        [320, 640],
+        [375, 667],
+        [390, 844],
+      ].forEach(([width, height]) => {
+        it(`fits the countdown on one line and keeps Pre-save on the first screen at ${width}x${height}`, () => {
+          cy.viewport(width, height);
+          visitAt("2026-12-01T12:00:00Z");
+          cy.get("#countdown").should("be.visible");
+          cy.get("#countdown .countdown-digits > div").then($boxes => {
+            const tops = new Set([...$boxes].map(b => Math.round(b.getBoundingClientRect().top)));
+            expect(tops.size, "one row").to.eq(1);
+            [...$boxes].forEach(b => expect(b.getBoundingClientRect().right).to.be.at.most(width));
+          });
+          cy.document().should(doc =>
+            expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth + 1)
+          );
+          cy.get("#heroCta").should($cta => {
+            const rect = $cta[0].getBoundingClientRect();
+            expect(rect.top, "Pre-save top").to.be.at.least(0);
+            expect(rect.bottom, "Pre-save bottom").to.be.at.most(height);
+          });
+        });
+      });
+
+      it("keeps Pre-save above the cookie banner on a first visit at 375x667", () => {
+        cy.viewport(375, 667);
+        cy.clock(new Date("2026-12-01T12:00:00Z").getTime(), ["Date"]);
+        cy.visitWith("/", { consent: null });
+        cy.get("#cookie-consent-banner").should("be.visible");
+        cy.get("#heroCta").should($cta => {
+          const banner = $cta[0].ownerDocument.getElementById("cookie-consent-banner").getBoundingClientRect();
+          const cta = $cta[0].getBoundingClientRect();
+          expect(cta.top, "Pre-save top").to.be.at.least(0);
+          expect(cta.bottom, "Pre-save bottom").to.be.at.most(banner.top);
+        });
       });
 
       it("leaves Better Part Of Me as the featured single in the Music section", () => {
