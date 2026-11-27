@@ -119,6 +119,29 @@
 
   tick();
 
+  // Desktop: size the cover so its top and bottom line up with the label and the Pre-save button
+  var desktop = window.matchMedia("(min-width: 1024px)");
+  function sizeCover() {
+    var cover = $("heroCover");
+    var label = $("heroLabel");
+    var cta = $("heroCta");
+    if (!cover || !label || !cta) return;
+    if (!desktop.matches) {
+      cover.style.width = "";
+      return;
+    }
+    var height = Math.round(cta.getBoundingClientRect().bottom - label.getBoundingClientRect().top);
+    if (height > 0 && cover.style.width !== height + "px") cover.style.width = height + "px";
+  }
+  var heroText = document.querySelector("#hero .hero-text");
+  if (heroText && "ResizeObserver" in window) {
+    new ResizeObserver(sizeCover).observe(heroText);
+  } else {
+    window.addEventListener("resize", sizeCover, { passive: true });
+  }
+  if (desktop.addEventListener) desktop.addEventListener("change", sizeCover);
+  sizeCover();
+
   // Lift the hero content just enough that Pre-save sits above the cookie banner while it's open
   // (the social icons below it may go under the banner until it's dismissed)
   var hero = $("hero");

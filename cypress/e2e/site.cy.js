@@ -266,26 +266,54 @@ describe("Main site", () => {
         );
       });
 
-      it("puts the cover to the left of the text on desktop", () => {
-        cy.viewport(1440, 900);
-        visitAt("2026-12-01T12:00:00Z");
-        rectOf("#heroCover").then(cover => {
-          rectOf("#heroTitle").then(title => {
-            expect(cover.right, "cover left of title").to.be.at.most(title.left);
-            expect(cover.width, "cover size").to.be.within(280, 320);
-            expect(title.left - cover.right, "gap").to.be.within(24, 40);
-            expect(parseFloat(getComputedStyle(cy.$$("#heroTitle")[0]).fontSize), "title").to.be.closeTo(52, 1);
-          });
-          rectOf("#hero .hero-text").then(text => {
-            const coverMid = cover.top + cover.height / 2;
-            const textMid = text.top + text.height / 2;
-            expect(Math.abs(coverMid - textMid), "vertically centred").to.be.at.most(4);
+      [
+        [1024, 768],
+        [1280, 800],
+        [1440, 900],
+        [1920, 1080],
+        [2560, 1440],
+      ].forEach(([width, height]) => {
+        it(`lines the cover up with the label and Pre-save, right-aligned with the nav, at ${width}x${height}`, () => {
+          cy.viewport(width, height);
+          visitAt("2026-12-01T12:00:00Z");
+          // home.js sizes the cover once the text has laid out
+          cy.document().should(doc => {
+            const r = sel => doc.querySelector(sel).getBoundingClientRect();
+            const cover = r("#heroCover");
+            const label = r("#heroLabel");
+            const cta = r("#heroCta");
+            expect(Math.abs(cover.top - label.top), "cover top vs label top").to.be.at.most(4);
+            expect(Math.abs(cover.bottom - cta.bottom), "cover bottom vs Pre-save bottom").to.be.at.most(8);
+            expect(cover.right, "cover left of the text").to.be.at.most(r("#heroTitle").left);
+
+            const socials = [...doc.querySelectorAll("#hero .social-row li")].map(li =>
+              Math.round(li.getBoundingClientRect().top)
+            );
+            expect(new Set(socials).size, "socials on one row").to.eq(1);
+
+            const navRight = Math.max(
+              ...[...doc.querySelectorAll("#siteNav a")].map(a => a.getBoundingClientRect().right)
+            );
+            const text = r("#hero .hero-text");
+            const groupRight = Math.max(cover.right, text.right);
+            const groupLeft = Math.min(cover.left, text.left);
+            expect(Math.abs(groupRight - navRight), "group right edge vs nav right edge").to.be.at.most(4);
+            expect(groupLeft, "Matt's side (left 40%) clear").to.be.at.least(r("#hero").width * 0.4);
+            expect(text.width, "text column").to.be.at.least(278);
+
+            expect(doc.documentElement.scrollWidth, "no horizontal scroll").to.be.at.most(
+              doc.documentElement.clientWidth + 1
+            );
+            if (width >= 1440) expect(cta.height, "Pre-save height").to.be.within(52, 60);
           });
         });
-        cy.get("#heroCta").should($cta => expect($cta[0].getBoundingClientRect().height).to.be.at.most(52));
-        cy.document().should(doc =>
-          expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth + 1)
-        );
+      });
+
+      it("scales the hero up on big screens", () => {
+        cy.viewport(1920, 1080);
+        visitAt("2026-12-01T12:00:00Z");
+        cy.get("#heroTitle").should($t => expect(parseFloat(getComputedStyle($t[0]).fontSize)).to.be.at.least(64));
+        cy.get("#heroCover").should($c => expect($c[0].getBoundingClientRect().width).to.be.at.least(320));
       });
 
       ["2026-12-01T12:00:00Z", "2026-12-11T09:00:00Z"].forEach(iso => {

@@ -1074,6 +1074,104 @@ body.home {
   }
 }
 
+/* Tablet and desktop: cover top lines up with the label; socials stay on one row */
+@media (min-width: 768px) {
+  .hero-content {
+    align-items: flex-start;
+  }
+  .hero-text > .social-row {
+    flex-wrap: nowrap;
+  }
+}
+
+/* Desktop: the cover + text group is right-aligned in the header's 1400px container (its right edge
+   meets the nav's), never enters the left 40% of the hero (Matt), and scales up on big screens.
+   home.js sizes the cover to the label-to-Pre-save height; the clamp is the no-JS size. */
+@media (min-width: 1024px) {
+  .hero-content {
+    justify-content: flex-end;
+    gap: clamp(24px, 2.2vw, 48px);
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: calc(var(--header-h) + 24px) 40px 40px
+      max(40px, calc(40vw - max(0px, (100vw - 1400px) / 2)));
+  }
+  .hero-cover {
+    width: clamp(200px, 18vw, 420px);
+  }
+  .hero-text {
+    flex: 0 1 auto;
+    min-width: 280px;
+  }
+  .hero-text > .label {
+    font-size: clamp(0.8rem, 0.7vw, 1.1rem);
+    margin-bottom: clamp(6px, 0.6vw, 12px);
+  }
+  .hero-title {
+    font-size: clamp(2.4rem, 3.6vw, 4.5rem);
+    margin-bottom: clamp(20px, 2vw, 40px);
+  }
+  .hero-date {
+    font-size: clamp(1rem, 1.3vw, 1.75rem);
+    margin: calc(-1 * clamp(12px, 1.1vw, 22px)) 0 clamp(16px, 1.6vw, 32px);
+  }
+  .countdown {
+    margin: calc(-1 * clamp(4px, 0.5vw, 10px)) 0 clamp(16px, 1.6vw, 32px);
+  }
+  .countdown-digits {
+    gap: clamp(8px, 1.2vw, 24px);
+  }
+  .countdown-digits div {
+    min-width: clamp(38px, 3.6vw, 80px);
+  }
+  .countdown-digits span {
+    font-size: clamp(1.4rem, 2.2vw, 3rem);
+  }
+  .countdown-digits small {
+    font-size: clamp(0.65rem, 0.6vw, 0.9rem);
+  }
+  #heroCta {
+    font-size: clamp(0.95rem, 0.9vw, 1.3rem);
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  /* Tighter stack so the cover (which matches its height) stays near 190px and the text column has room */
+  .hero-text > .social-row {
+    gap: 2px;
+  }
+  .hero-text > .label {
+    margin-bottom: 4px;
+  }
+  .hero-title {
+    font-size: 2.2rem;
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+  .hero-date {
+    margin: -6px 0 10px;
+  }
+  .countdown {
+    margin: 0 0 10px;
+  }
+  .countdown-digits span {
+    font-size: 1.35rem;
+  }
+  .countdown-digits small {
+    margin-top: 2px;
+  }
+  #heroCta {
+    min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}
+@media (min-width: 1440px) {
+  #heroCta {
+    min-height: 52px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
