@@ -47,7 +47,8 @@ describe("Product page", () => {
       cy.get("script[type='application/ld+json']")
         .then($scripts => [...$scripts].map(s => JSON.parse(s.textContent)).find(d => d["@type"] === "Product"))
         .should(schema => {
-          expect(schema.name).to.eq("Unisex Tee w/ Text");
+          expect(schema.name).to.eq("Text Tee");
+          expect(schema.description).to.match(/^Text Tee - Official/);
           expect(schema.offers.priceCurrency).to.eq("USD");
           expect(schema.offers.lowPrice).to.eq("30.00");
         });

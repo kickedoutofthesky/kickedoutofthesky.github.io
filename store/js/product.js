@@ -573,13 +573,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     // Add ProductSchema markup
     try {
       const priceRange = getPriceRange(product);
+      const schemaName = product.display_name || product.title;
       const schemaScript = document.createElement("script");
       schemaScript.type = "application/ld+json";
       schemaScript.textContent = JSON.stringify({
         "@context": "https://schema.org/",
         "@type": "Product",
-        name: product.title,
-        description: `${product.title} - Official Kicked Out of the Sky merchandise. Available in multiple colors and sizes.`,
+        name: schemaName,
+        description: `${schemaName} - Official Kicked Out of the Sky merchandise. Available in multiple colors and sizes.`,
         image: `https://www.kickedoutofthesky.com/store/${encodeURI(product.image)}`,
         brand: {
           "@type": "Brand",
