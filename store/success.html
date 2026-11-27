@@ -458,12 +458,16 @@
           eventId: data.event_id,
           amountCents: data.amount_total,
           currency: data.currency,
-          items: (data.lineItems || []).map(item => ({
-            id: getLineItemContentId(item),
-            name: parseItemName(item.name || "").productTitle,
-            priceCents: item.unitPrice,
-            quantity: item.quantity || 1,
-          })),
+          items: (data.lineItems || []).map(item => {
+            const productTitle = parseItemName(item.name || "").productTitle;
+            const product = findProductByTitle(productTitle);
+            return {
+              id: getLineItemContentId(item),
+              name: (product && product.display_name) || productTitle,
+              priceCents: item.unitPrice,
+              quantity: item.quantity || 1,
+            };
+          }),
         });
       }
 

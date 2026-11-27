@@ -990,7 +990,7 @@ function trackProductView() {
 
   tools.trackViewContent({
     id: variantId || currentProduct.product_key,
-    name: currentProduct.title,
+    name: currentProduct.display_name || currentProduct.title,
     priceCents: variantPrice ?? Math.round(getPriceRange(currentProduct).min * 100),
     quantity: 1,
   });
@@ -1021,7 +1021,7 @@ async function addToCart() {
   if (tools) {
     tools.trackAddToCart({
       id: getVariantIdForColorSize(currentProduct, color, size) || currentProduct.product_key,
-      name: currentProduct.title,
+      name: currentProduct.display_name || currentProduct.title,
       priceCents: getPriceForColorSize(currentProduct, color, size) || 0,
       quantity,
     });

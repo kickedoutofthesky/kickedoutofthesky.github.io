@@ -138,7 +138,7 @@ function getCartTrackingItems() {
       if (!variantId) return null;
       return {
         id: variantId,
-        name: product.title,
+        name: product.display_name || product.title,
         priceCents: cart.getPriceForVariant(product, item.color, item.size) || 0,
         quantity: item.quantity,
       };

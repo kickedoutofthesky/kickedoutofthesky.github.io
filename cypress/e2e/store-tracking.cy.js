@@ -7,13 +7,25 @@ const TEE = { productKey: "product_421296994", color: "Black", size: "M" }; // v
 const STRIPE_URL = "/store/success.html?session_id=cs_test_tracking";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
-function recordPixel(calls) {
+// tiktokCalls (optional) records TikTok too: the stubbed loader keeps an existing window.ttq and queues
+// ttq.track(...) as ttq.push(["track", ...]), so a ttq array whose push also records sees every event
+function recordPixel(calls, tiktokCalls) {
   return win => {
     win.fbq = (...args) => calls.push(args);
+    if (tiktokCalls) {
+      const ttq = [];
+      ttq.push = (...entries) => {
+        tiktokCalls.push(...entries);
+        return Array.prototype.push.apply(ttq, entries);
+      };
+      win.ttq = ttq;
+    }
   };
 }
 
 const events = (calls, name) => calls.filter(args => args[0] === "track" && args[1] === name);
+// Names the TikTok "contents" of every event called name
+const tiktokNames = (calls, name) => events(calls, name).flatMap(args => args[2].contents.map(c => c.content_name));
 
 describe("Store funnel tracking", () => {
   beforeEach(() => {
@@ -35,6 +47,26 @@ describe("Store funnel tracking", () => {
         expect(views[0][2]).to.include({ content_type: "product", currency: "USD" });
         expect(views[0][2].content_ids).to.deep.equal([TEE.productKey]);
         expect(views[0][2].value).to.be.a("number");
+      });
+    });
+
+    it("names ViewContent and AddToCart with the display name on Meta and TikTok", () => {
+      const calls = [];
+      const tiktok = [];
+      cy.visitWith(`/store/product.html?key=${TEE.productKey}`, {
+        consent: "accepted",
+        onBeforeLoad: recordPixel(calls, tiktok),
+      });
+      cy.get("[data-testid='product-title']").should("have.text", "Text Tee");
+      cy.chooseVariant({ color: TEE.color, size: TEE.size });
+      cy.get("#add-to-cart-btn").click();
+      cy.wrap(calls).should(() => {
+        expect(events(calls, "ViewContent")[0][2].content_name).to.eq("Text Tee");
+        expect(events(calls, "AddToCart")).to.have.length(1);
+        expect(events(calls, "AddToCart")[0][2]).to.include({ content_name: "Text Tee", value: 30 });
+        expect(events(calls, "AddToCart")[0][2].content_ids).to.deep.equal(["5634425976"]);
+        expect(tiktokNames(tiktok, "ViewContent")).to.deep.equal(["Text Tee"]);
+        expect(tiktokNames(tiktok, "AddToCart")).to.deep.equal(["Text Tee"]);
       });
     });
 
@@ -60,10 +92,11 @@ describe("Store funnel tracking", () => {
 
     it("with consent: fires InitiateCheckout with the same event id it posts, plus ad identifiers", () => {
       const calls = [];
+      const tiktok = [];
       checkout({
         consent: "accepted",
         qs: { fbclid: "AbC123" },
-        onBeforeLoad: recordPixel(calls),
+        onBeforeLoad: recordPixel(calls, tiktok),
       });
 
       cy.wait("@createSession")
@@ -84,6 +117,10 @@ describe("Store funnel tracking", () => {
             currency: "USD",
           });
           expect(initiate[0][3]).to.deep.equal({ eventID: tracking.event_id });
+          // TikTok carries the item names: the display name, with id, price and quantity as before
+          expect(events(tiktok, "InitiateCheckout")[0][2].contents).to.deep.equal([
+            { content_id: "5634425976", content_type: "product", content_name: "Text Tee", price: 30, quantity: 2 },
+          ]);
         });
     });
 
@@ -116,7 +153,8 @@ describe("Store funnel tracking", () => {
         "orderDetails"
       );
       const first = [];
-      cy.visitWith(STRIPE_URL, { consent: "accepted", onBeforeLoad: recordPixel(first) });
+      const firstTiktok = [];
+      cy.visitWith(STRIPE_URL, { consent: "accepted", onBeforeLoad: recordPixel(first, firstTiktok) });
       cy.wait("@orderDetails");
       // "Order Successful" is static; wait for the order line the page renders just before it fires Purchase
       cy.get("#order-items > div").should("have.length", 1);
@@ -130,6 +168,10 @@ describe("Store funnel tracking", () => {
           num_items: 2,
         });
         expect(purchases[0][3]).to.deep.equal({ eventID: ORDER.event_id });
+        // Stripe's line name is the Printful title; the event uses the store's display name
+        expect(events(firstTiktok, "CompletePayment")[0][2].contents).to.deep.equal([
+          { content_id: "5634425976", content_type: "product", content_name: "Text Tee", price: 25, quantity: 2 },
+        ]);
       });
 
       const second = [];
