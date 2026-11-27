@@ -101,10 +101,13 @@ describe("Success page", () => {
         .shouldShowImage("Unisex Tee w Text - Front - Black.jpg");
       cy.get("#order-items > div").eq(1).should("contain", "Qty: 1 × $45.00 each").find("img").shouldShowImage();
       // Line totals use the cart's yellow
-      cy.get("#order-items > div")
-        .eq(0)
-        .contains("div", /^\$50\.00$/)
-        .should("have.css", "color", "rgb(225, 0, 152)");
+      cy.accentRgb().then(accent =>
+        cy
+          .get("#order-items > div")
+          .eq(0)
+          .contains("div", /^\$50\.00$/)
+          .should("have.css", "color", accent)
+      );
     });
 
     it("shows the order summary totals", () => {

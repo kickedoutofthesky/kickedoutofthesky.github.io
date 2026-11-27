@@ -312,7 +312,7 @@ body.home {
 }
 .btn-main {
   background: var(--rhodamine);
-  color: #fff !important;
+  color: var(--accent-contrast) !important;
 }
 .btn-main:hover {
   background: var(--accent-hover);
@@ -538,7 +538,7 @@ body.home {
   width: 100% !important;
   height: 50px !important;
   background: var(--rhodamine) !important;
-  color: #fff !important;
+  color: var(--accent-contrast) !important;
   border: 2px solid var(--rhodamine) !important;
   border-radius: 0 !important;
   font-size: 1rem !important;
@@ -560,7 +560,7 @@ body.home {
 }
 #signup #mlb2-8448360#mlb2-8448360 .ml-block-form .ml-button-horizontal button.primary {
   background-color: var(--rhodamine) !important;
-  color: #fff !important;
+  color: var(--accent-contrast) !important;
   border-color: var(--rhodamine) !important;
 }
 #signup #mlb2-8448360#mlb2-8448360 .ml-block-form .ml-button-horizontal button.primary:hover {
@@ -637,7 +637,7 @@ body.home {
   transform: translate(-50%, -50%);
   border-style: solid;
   border-width: 12px 0 12px 20px;
-  border-color: transparent transparent transparent #fff;
+  border-color: transparent transparent transparent var(--accent-contrast);
 }
 
 /* Merch */

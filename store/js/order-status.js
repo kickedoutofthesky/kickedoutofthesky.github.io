@@ -383,7 +383,7 @@ function displayProcessingOrder(orderData) {
             : ""
         }
       </div>
-      <button id="search-another-btn" style="width: 100%; padding: 12px; background-color: var(--accent); color: #fff; border: none; border-radius: 2px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; font-size: 1rem;" aria-label="Search for another order">
+      <button id="search-another-btn" style="width: 100%; padding: 12px; background-color: var(--accent); color: var(--accent-contrast); border: none; border-radius: 2px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; font-size: 1rem;" aria-label="Search for another order">
         Search Another Order
       </button>
     </div>

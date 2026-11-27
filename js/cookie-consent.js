@@ -43,7 +43,7 @@
       "  border: none; border-radius: 4px; padding: 8px 20px; cursor: pointer;" +
       "  font-size: 14px; font-weight: 600;" +
       "}" +
-      ".cookie-btn-accept { background: var(--accent); color: #fff; }" +
+      ".cookie-btn-accept { background: var(--accent); color: var(--accent-contrast); }" +
       ".cookie-btn-accept:hover { background: var(--accent-hover); }" +
       ".cookie-btn-decline { background: #333; color: #ccc; }" +
       ".cookie-btn-decline:hover { background: #444; color: #fff; }" +

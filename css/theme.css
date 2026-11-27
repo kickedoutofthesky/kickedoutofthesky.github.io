@@ -1,8 +1,10 @@
 /* Site-wide accent color. Change it here and it updates everywhere. */
 :root {
-  --accent: #e10098;
-  --accent-hover: #ff1fb6;
-  --accent-rgb: 225, 0, 152;
+  --accent: #fe5000;
+  --accent-hover: #ff7433;
+  --accent-rgb: 254, 80, 0;
+  /* Text and icons on an accent background (#fff on #fe5000 fails WCAG AA) */
+  --accent-contrast: #111111;
   --accent-2: #ffd68a;
   --accent-2-rgb: 255, 214, 138;
 }
