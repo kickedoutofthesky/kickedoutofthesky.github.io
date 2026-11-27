@@ -299,6 +299,65 @@ describe("Cart page", () => {
     });
   });
 
+  describe("Country names from /api/shipping-countries", () => {
+    const PRIORITY = ["US", "CA", "GB", "AU", "DE", "PT"];
+
+    beforeEach(() => {
+      // Real response captured from api-staging: 240 { code, name } entries, ~50 not in js/allowed-countries.js
+      cy.intercept("GET", "**/api/shipping-countries", { fixture: "shipping-countries.json" }).as("countries");
+      cy.visitWith("/store/cart.html", { cart: [{ ...TEE, quantity: 1 }], locale: "en" });
+      cy.wait("@countries");
+      cy.get("#shipping-country option").should("have.length.greaterThan", 200);
+    });
+
+    it("shows a name for every country, priority countries first, the rest alphabetical by name", () => {
+      cy.get("#shipping-country option").then($options => {
+        const options = [...$options].slice(1).map(o => ({ value: o.value, text: o.textContent.trim() }));
+        options.forEach(o => expect(o.text, `${o.value} label`).not.to.match(/^[A-Z]{2}$/));
+        expect(options.slice(0, PRIORITY.length).map(o => o.value)).to.deep.equal(PRIORITY);
+        const rest = options.slice(PRIORITY.length).map(o => o.text);
+        expect(rest).to.deep.equal([...rest].sort((a, b) => a.localeCompare(b)));
+      });
+      cy.get("#shipping-country option[value='BT']").should("have.text", "Bhutan");
+      cy.get("#shipping-country option[value='AE']").should("have.text", "United Arab Emirates");
+    });
+
+    it("uses the same name in the Shipping to line", () => {
+      cy.get("#shipping-country").select("BT");
+      cy.wait("@calculateShipping");
+      cy.get("#shipping-country-text").should("have.text", "Shipping to Bhutan");
+    });
+
+    [
+      [
+        "the API's SHIPPING_UNAVAILABLE code",
+        200,
+        { code: "SHIPPING_UNAVAILABLE", message: "Sorry, this can't ship to Bhutan right now." },
+      ],
+      ["SHIPPING_UNAVAILABLE on an error status", 422, { code: "SHIPPING_UNAVAILABLE", error: "Unavailable" }],
+      ["Printful: can't ship", 400, { error: "We can't ship to this address." }],
+      ["Printful: can’t ship (curly apostrophe)", 400, { error: "Sorry, we can’t ship to this destination." }],
+      ["Printful: not possible", 400, { error: "Shipping to this destination is not possible." }],
+      ["Printful: carrier restrictions", 400, { error: "This item can't be delivered due to carrier restrictions." }],
+    ].forEach(([label, statusCode, body]) => {
+      it(`blocks checkout with the can't-ship message for ${label}`, () => {
+        cy.intercept("POST", "**/api/calculate-shipping", req => {
+          if (req.body.country === "BT") req.reply({ statusCode, body });
+        }).as("unavailable");
+        cy.intercept("POST", "**/api/create-checkout-session", { statusCode: 200, body: { url: "/" } }).as(
+          "createSession"
+        );
+        cy.acceptTerms();
+        cy.get("#shipping-country").select("BT");
+        cy.wait("@unavailable");
+        cy.get("[data-testid='shipping-estimate']").should("have.text", "We can't ship to this country.");
+        cy.get("[data-testid='shipping-unavailable']").should("be.visible").and("contain", "We can't ship to Bhutan");
+        cy.get("#checkout-btn").should("be.disabled");
+        cy.get("@createSession.all").should("have.length", 0);
+      });
+    });
+  });
+
   describe("Checkout button state", () => {
     const COUNTRY_MESSAGE = "Choose a shipping country";
     const TERMS_MESSAGE = "Please tick to agree to the terms";

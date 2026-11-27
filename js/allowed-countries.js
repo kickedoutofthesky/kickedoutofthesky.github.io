@@ -217,17 +217,18 @@ export function getCountryName(code) {
  * Priority: US, CA, GB, AU, DE, PT (pinned in this order)
  * Rest sorted alphabetically by name.
  * @param {string[]} codes - Array of ISO country codes
+ * @param {(code: string) => string} [nameOf] - Name shown for a code (defaults to getCountryName)
  * @returns {string[]} Sorted codes
  */
-export function sortCountries(codes) {
+export function sortCountries(codes, nameOf = getCountryName) {
   const PRIORITY = ["US", "CA", "GB", "AU", "DE", "PT"];
 
   const rest = codes.filter(code => !PRIORITY.includes(code));
 
   // Sort rest by country name
   rest.sort((a, b) => {
-    const nameA = getCountryName(a);
-    const nameB = getCountryName(b);
+    const nameA = nameOf(a);
+    const nameB = nameOf(b);
     return nameA.localeCompare(nameB);
   });
 
