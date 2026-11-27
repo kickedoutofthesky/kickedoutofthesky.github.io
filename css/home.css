@@ -713,14 +713,19 @@ body.home {
 
 /* Merch */
 .home .merch {
-  max-width: 1200px;
-  margin: 0 auto;
+  max-width: none;
   background: var(--bg-soft);
 }
 .merch > * {
+  max-width: 1120px;
   margin-left: auto;
   margin-right: auto;
   width: 100%;
+}
+/* ".home h2 { margin: 0 }" outranks ".merch > *", so the heading needs its auto margins restated */
+.home .merch > .section-title {
+  margin-left: auto;
+  margin-right: auto;
 }
 .merch-grid {
   display: grid;

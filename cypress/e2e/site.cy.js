@@ -294,6 +294,34 @@ describe("Main site", () => {
       });
     });
 
+    [1440, 2560].forEach(width => {
+      it(`runs the Merch background edge to edge and centres every section heading at ${width}px`, () => {
+        cy.viewport(width, 900);
+        cy.visitWith("/");
+        cy.get("#merch").scrollIntoView();
+        cy.document().then(doc => {
+          const vw = doc.documentElement.clientWidth;
+          const merch = doc.getElementById("merch");
+          const rect = merch.getBoundingClientRect();
+          expect(rect.left, "merch left").to.eq(0);
+          expect(rect.width, "merch width").to.be.closeTo(vw, 1);
+          // Resolve var(--bg-soft) to rgb() so it compares with the computed background
+          const probe = doc.createElement("div");
+          probe.style.background = "var(--bg-soft)";
+          doc.body.appendChild(probe);
+          const bgSoft = getComputedStyle(probe).backgroundColor;
+          probe.remove();
+          expect(getComputedStyle(merch).backgroundColor, "grey background").to.eq(bgSoft);
+          ["music", "videos", "merch", "contact"].forEach(id => {
+            const h = doc.querySelector(`#${id} .section-title`).getBoundingClientRect();
+            expect(Math.abs(h.left + h.width / 2 - vw / 2), `${id} heading centre`).to.be.at.most(2);
+          });
+          const grid = doc.querySelector("#merch .merch-grid").getBoundingClientRect();
+          expect(Math.abs(grid.left + grid.width / 2 - vw / 2), "merch grid centre").to.be.at.most(2);
+        });
+      });
+    });
+
     it("loads YouTube only after the thumbnail is clicked", () => {
       cy.visitWith("/");
       cy.get("iframe").should("not.exist");
