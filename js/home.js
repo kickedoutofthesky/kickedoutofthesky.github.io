@@ -119,11 +119,23 @@
 
   tick();
 
-  // Lift the hero content above the cookie banner while it's open so Pre-save stays on the first screen
+  // Lift the hero content just enough that Pre-save sits above the cookie banner while it's open
+  // (the social icons below it may go under the banner until it's dismissed)
   var hero = $("hero");
   function syncConsentOffset() {
     var banner = document.getElementById("cookie-consent-banner");
-    hero.style.setProperty("--consent-offset", banner ? banner.offsetHeight + "px" : "0px");
+    var offset = 0;
+    var content = hero.querySelector(".hero-content");
+    var actions = hero.querySelector(".hero-actions");
+    if (banner && content && actions) {
+      var below =
+        content.getBoundingClientRect().bottom -
+        parseFloat(getComputedStyle(content).paddingBottom) -
+        actions.getBoundingClientRect().bottom;
+      // Pre-save ends 16px above the banner; the hero already has 56px of bottom padding
+      offset = Math.max(0, banner.offsetHeight + 16 - 56 - below);
+    }
+    hero.style.setProperty("--consent-offset", offset + "px");
   }
   if (hero && "MutationObserver" in window) {
     syncConsentOffset();

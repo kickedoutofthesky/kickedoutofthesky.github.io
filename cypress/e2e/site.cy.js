@@ -126,6 +126,7 @@ describe("Main site", () => {
 
     describe("Not Alone hero", () => {
       const NOT_ALONE_URL = "https://listen.kickedoutofthesky.com/notalone";
+      const RELEASE_AT = "2026-12-11T00:00:00Z";
       // Only Date is faked so timers (video, fades) keep running
       const visitAt = iso => {
         cy.clock(new Date(iso).getTime(), ["Date"]);
@@ -194,41 +195,78 @@ describe("Main site", () => {
         cy.get("#countdown").should("not.be.visible");
       });
 
+      const rectOf = sel => cy.get(sel).then($el => $el[0].getBoundingClientRect());
+
       [
         [320, 640],
         [375, 667],
         [390, 844],
       ].forEach(([width, height]) => {
-        it(`fits the countdown on one line and keeps Pre-save on the first screen at ${width}x${height}`, () => {
-          cy.viewport(width, height);
-          visitAt("2026-12-01T12:00:00Z");
-          cy.get("#countdown").should("be.visible");
-          cy.get("#countdown .countdown-digits > div").then($boxes => {
-            const tops = new Set([...$boxes].map(b => Math.round(b.getBoundingClientRect().top)));
-            expect(tops.size, "one row").to.eq(1);
-            [...$boxes].forEach(b => expect(b.getBoundingClientRect().right).to.be.at.most(width));
-          });
-          cy.document().should(doc =>
-            expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth + 1)
-          );
-          cy.get("#heroCta").should($cta => {
-            const rect = $cta[0].getBoundingClientRect();
-            expect(rect.top, "Pre-save top").to.be.at.least(0);
-            expect(rect.bottom, "Pre-save bottom").to.be.at.most(height);
+        [false, true].forEach(withBanner => {
+          const when = withBanner ? "with the cookie banner open" : "after consent";
+          it(`fits the cover, one-line countdown and Pre-save on the first screen at ${width}x${height} ${when}`, () => {
+            cy.viewport(width, height);
+            cy.clock(new Date("2026-12-01T12:00:00Z").getTime(), ["Date"]);
+            cy.visitWith("/", { consent: withBanner ? null : "declined" });
+            cy.get("#countdown").should("be.visible");
+            if (withBanner) cy.get("#cookie-consent-banner").should("be.visible");
+            cy.get("#countdown .countdown-digits > div").then($boxes => {
+              const tops = new Set([...$boxes].map(b => Math.round(b.getBoundingClientRect().top)));
+              expect(tops.size, "one row").to.eq(1);
+              [...$boxes].forEach(b => expect(b.getBoundingClientRect().right).to.be.at.most(width));
+            });
+            cy.document().should(doc =>
+              expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth + 1)
+            );
+            // Cover sits above the label, left-aligned with it
+            rectOf("#heroCover").then(cover => {
+              rectOf("#heroLabel").then(label => {
+                expect(cover.bottom, "cover above label").to.be.at.most(label.top);
+                expect(Math.abs(cover.left - label.left), "left-aligned").to.be.at.most(1);
+                expect(cover.width, "cover size").to.be.within(130, 160);
+              });
+            });
+            cy.get("#heroCta").should($cta => {
+              const doc = $cta[0].ownerDocument;
+              const banner = doc.getElementById("cookie-consent-banner");
+              const limit = banner ? banner.getBoundingClientRect().top : height;
+              const cta = $cta[0].getBoundingClientRect();
+              expect(cta.top, "Pre-save top").to.be.at.least(0);
+              expect(cta.bottom, "Pre-save bottom").to.be.at.most(limit);
+            });
           });
         });
       });
 
-      it("keeps Pre-save above the cookie banner on a first visit at 375x667", () => {
-        cy.viewport(375, 667);
-        cy.clock(new Date("2026-12-01T12:00:00Z").getTime(), ["Date"]);
-        cy.visitWith("/", { consent: null });
-        cy.get("#cookie-consent-banner").should("be.visible");
-        cy.get("#heroCta").should($cta => {
-          const banner = $cta[0].ownerDocument.getElementById("cookie-consent-banner").getBoundingClientRect();
-          const cta = $cta[0].getBoundingClientRect();
-          expect(cta.top, "Pre-save top").to.be.at.least(0);
-          expect(cta.bottom, "Pre-save bottom").to.be.at.most(banner.top);
+      it("puts the cover to the left of the text on desktop", () => {
+        cy.viewport(1440, 900);
+        visitAt("2026-12-01T12:00:00Z");
+        rectOf("#heroCover").then(cover => {
+          rectOf("#heroTitle").then(title => {
+            expect(cover.right, "cover left of title").to.be.at.most(title.left);
+            expect(cover.width, "cover size").to.be.within(280, 320);
+            expect(title.left - cover.right, "gap").to.be.within(24, 40);
+          });
+          rectOf("#hero .hero-text").then(text => {
+            const coverMid = cover.top + cover.height / 2;
+            const textMid = text.top + text.height / 2;
+            expect(Math.abs(coverMid - textMid), "vertically centred").to.be.at.most(4);
+          });
+        });
+        cy.document().should(doc =>
+          expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth + 1)
+        );
+      });
+
+      ["2026-12-01T12:00:00Z", "2026-12-11T09:00:00Z"].forEach(iso => {
+        it(`links the cover to the Not Alone page (${iso < RELEASE_AT ? "before" : "after"} release)`, () => {
+          visitAt(iso);
+          cy.get("#heroCover")
+            .should("have.attr", "href", NOT_ALONE_URL)
+            .and("have.attr", "aria-label", "Pre-save Not Alone");
+          cy.get("#heroCover img")
+            .should("have.attr", "alt", "Not Alone single cover art")
+            .and($img => expect($img[0].naturalWidth, "loaded").to.be.greaterThan(0));
         });
       });
 

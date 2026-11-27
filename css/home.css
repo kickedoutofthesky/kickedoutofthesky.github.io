@@ -236,6 +236,39 @@ body.home {
   max-width: 1400px;
   margin: 0 auto;
 }
+/* Single cover: above the text on phones, beside it from 768px */
+.hero-cover {
+  display: block;
+  flex: none;
+  width: clamp(96px, 22vh, 150px);
+  width: clamp(96px, 22svh, 150px);
+  margin-bottom: 16px;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+.hero-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero-text {
+  min-width: 0;
+}
+@media (min-width: 768px) {
+  .hero-content {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .hero-cover {
+    width: clamp(180px, 20vw, 300px);
+    margin-bottom: 0;
+  }
+  .hero-text {
+    flex: 1;
+  }
+}
 .label {
   margin: 0 0 8px;
   color: var(--accent-2);
@@ -900,8 +933,9 @@ body.home {
   }
   .hero-content {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: center;
+    gap: 32px;
     width: calc(50% - max(40px, 5vw));
     max-width: none;
     margin: 0 0 0 50%;
@@ -909,6 +943,16 @@ body.home {
   }
   .hero-title {
     font-size: clamp(2rem, 3.6vw, 3.6rem);
+  }
+  /* The text column is narrower beside the cover */
+  .countdown-digits {
+    gap: clamp(8px, 1.2vw, 18px);
+  }
+  .countdown-digits div {
+    min-width: clamp(38px, 3.6vw, 56px);
+  }
+  .countdown-digits span {
+    font-size: clamp(1.4rem, 2.2vw, 2.2rem);
   }
 }
 
