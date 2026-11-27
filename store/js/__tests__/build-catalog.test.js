@@ -225,6 +225,16 @@ describe("colour_names", () => {
     expect(() => buildOutputs(s, c)).toThrow(/colour_names has colours no Printful variant uses[^]*- Blak\/ White/);
   });
 
+  test("the committed snapbacks show Black / Silver but keep their colour keys", () => {
+    const snapbacks = products.products.filter(p => p.title.startsWith("Snapback Hat"));
+    expect(snapbacks).toHaveLength(2);
+    for (const product of snapbacks) {
+      expect(Object.keys(product.variants)).toEqual(expect.arrayContaining(["Black", "Black/ Silver"]));
+      expect(product.variants["Black/ Silver"].label).toBe("Black / Silver");
+      expect(product.variants.Black.label).toBeUndefined();
+    }
+  });
+
   test("the committed trucker caps show Black / White but keep their colour key", () => {
     const caps = products.products.filter(p => p.title.startsWith("Trucker Cap"));
     expect(caps).toHaveLength(2);
