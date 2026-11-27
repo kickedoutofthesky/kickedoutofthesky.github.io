@@ -232,6 +232,18 @@ describe("Main site", () => {
         });
       });
 
+      it("uses the store display names for the Merch card images", () => {
+        cy.visitWith("/");
+        cy.fixture("../../store/data/products.json").then(products => {
+          cy.get("#merch .merch-tile").each($tile => {
+            const key = new URL($tile.attr("href"), "http://x").searchParams.get("key");
+            const product = products.find(p => p.product_key === key);
+            cy.wrap($tile).find("img").should("have.attr", "alt", product.display_name);
+            cy.wrap($tile).find("span").should("have.text", product.display_name);
+          });
+        });
+      });
+
       it("leaves Better Part Of Me as the featured single in the Music section", () => {
         visitAt("2026-12-10T12:00:00Z");
         cy.get("#featureLabel").should("have.text", "OUT NOW");
