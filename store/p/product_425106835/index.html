@@ -47,8 +47,8 @@
         let targetUrl;
 
         if (hostname === "localhost" || hostname === "127.0.0.1") {
-          // Development environment - stay on localhost
-          targetUrl = "http://localhost:3000/store/product.html?key=product_425106835";
+          // Development/CI - stay on whichever local server (and port) served this page
+          targetUrl = window.location.origin + "/store/product.html?key=product_425106835";
         } else {
           // Production environment - use live site
           targetUrl = "https://www.kickedoutofthesky.com/store/product.html?key=product_425106835";

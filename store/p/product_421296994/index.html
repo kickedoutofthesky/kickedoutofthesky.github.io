@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Unisex Tee w/ Text - Kicked Out of the Sky</title>
+    <title>Text Tee - Kicked Out of the Sky</title>
     <meta property="og:type" content="product" />
-    <meta property="og:title" content="Unisex Tee w/ Text - Kicked Out of the Sky" />
+    <meta property="og:title" content="Text Tee - Kicked Out of the Sky" />
     <meta property="og:description" content="Shop Unisex Tee w/ Text. Official Kicked Out of the Sky merchandise." />
     <meta property="og:url" content="https://www.kickedoutofthesky.com/store/p/product_421296994/" />
     <meta
@@ -13,7 +13,7 @@
       content="https://www.kickedoutofthesky.com/store/assets/images/Unisex%20Tee%20w%20Text%20-%20Front%20-%20Black.jpg"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Unisex Tee w/ Text - Kicked Out of the Sky" />
+    <meta name="twitter:title" content="Text Tee - Kicked Out of the Sky" />
     <meta name="twitter:description" content="Shop Unisex Tee w/ Text. Official Kicked Out of the Sky merchandise." />
     <meta
       name="twitter:image"
@@ -35,8 +35,8 @@
         let targetUrl;
 
         if (hostname === "localhost" || hostname === "127.0.0.1") {
-          // Development environment - stay on localhost
-          targetUrl = "http://localhost:3000/store/product.html?key=product_421296994";
+          // Development/CI - stay on whichever local server (and port) served this page
+          targetUrl = window.location.origin + "/store/product.html?key=product_421296994";
         } else {
           // Production environment - use live site
           targetUrl = "https://www.kickedoutofthesky.com/store/product.html?key=product_421296994";
@@ -54,7 +54,7 @@
     <p>
       Redirecting to
       <a href="https://www.kickedoutofthesky.com/store/product.html?key=product_421296994">
-        Unisex Tee w/ Text - Kicked Out of the Sky
+        Text Tee - Kicked Out of the Sky
       </a>
       ...
     </p>
