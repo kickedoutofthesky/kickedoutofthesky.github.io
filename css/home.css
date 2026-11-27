@@ -231,7 +231,8 @@ body.home {
 .hero-content {
   position: relative;
   width: 100%;
-  padding: 0 20px 56px;
+  /* --consent-offset: cookie banner height while it's open (set in home.js) */
+  padding: 0 20px calc(56px + var(--consent-offset, 0px));
   max-width: 1400px;
   margin: 0 auto;
 }
@@ -250,6 +251,52 @@ body.home {
   font-size: clamp(2rem, 9vw, 3.6rem);
   overflow-wrap: anywhere;
   line-height: 1.05;
+}
+.hero-date {
+  margin: -16px 0 24px;
+  color: var(--text);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1rem, 3.5vw, 1.25rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+/* Pre-release countdown. Invisible but space-holding until home.js fills it in, so nothing shifts. */
+.countdown {
+  margin: -8px 0 24px;
+}
+.countdown[hidden] {
+  display: none;
+}
+.countdown.is-pending {
+  visibility: hidden;
+}
+.countdown-digits {
+  display: flex;
+  gap: clamp(10px, 3.5vw, 18px);
+}
+.countdown-digits div {
+  min-width: clamp(44px, 13vw, 56px);
+  text-align: center;
+}
+.countdown-digits span {
+  display: block;
+  color: var(--text);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 7.5vw, 2.2rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.countdown-digits small {
+  display: block;
+  margin-top: 4px;
+  color: var(--text);
+  opacity: 0.8;
+  font-family: var(--font-head);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 .hero-actions,
 .btn-row {
@@ -303,7 +350,7 @@ body.home {
 }
 .btn-main {
   background: var(--rhodamine);
-  color: #fff !important;
+  color: var(--accent-contrast) !important;
 }
 .btn-main:hover {
   background: var(--accent-hover);
@@ -529,7 +576,7 @@ body.home {
   width: 100% !important;
   height: 50px !important;
   background: var(--rhodamine) !important;
-  color: #fff !important;
+  color: var(--accent-contrast) !important;
   border: 2px solid var(--rhodamine) !important;
   border-radius: 0 !important;
   font-size: 1rem !important;
@@ -551,7 +598,7 @@ body.home {
 }
 #signup #mlb2-8448360#mlb2-8448360 .ml-block-form .ml-button-horizontal button.primary {
   background-color: var(--rhodamine) !important;
-  color: #fff !important;
+  color: var(--accent-contrast) !important;
   border-color: var(--rhodamine) !important;
 }
 #signup #mlb2-8448360#mlb2-8448360 .ml-block-form .ml-button-horizontal button.primary:hover {
@@ -628,7 +675,7 @@ body.home {
   transform: translate(-50%, -50%);
   border-style: solid;
   border-width: 12px 0 12px 20px;
-  border-color: transparent transparent transparent #fff;
+  border-color: transparent transparent transparent var(--accent-contrast);
 }
 
 /* Merch */

@@ -141,3 +141,12 @@ if (!app.document.head.querySelector("[data-hide-command-log-request]")) {
 
   app.document.head.appendChild(style);
 }
+
+// The page's accent colour as computed CSS reports it ("rgb(r, g, b)"), read from --accent-rgb in css/theme.css
+Cypress.Commands.add("accentRgb", () =>
+  cy.document().then(doc => {
+    const rgb = getComputedStyle(doc.documentElement).getPropertyValue("--accent-rgb").trim();
+    expect(rgb, "--accent-rgb").to.match(/^\d+,\s*\d+,\s*\d+$/);
+    return `rgb(${rgb.split(/\s*,\s*/).join(", ")})`;
+  })
+);

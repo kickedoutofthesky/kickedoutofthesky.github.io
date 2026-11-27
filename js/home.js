@@ -2,12 +2,19 @@
 (function () {
   "use strict";
 
-  // Edit this object for the next single.
+  // Edit this object for the next single. The hero switches to the "after" texts at releaseAt.
   var RELEASE = {
-    labelText: "OUT NOW",
-    tickerText: "BETTER PART OF ME \u2736 OUT NOW \u2736",
-    ctaText: "Listen",
-    ctaUrl: "https://listen.kickedoutofthesky.com/betterpartofme",
+    releaseAt: "2026-12-11T00:00:00Z",
+    title: "NOT ALONE",
+    name: "Not Alone",
+    labelBefore: "NEW SINGLE",
+    labelAfter: "OUT NOW",
+    dateText: "OUT DECEMBER 11",
+    tickerBefore: "NOT ALONE \u2736 OUT 11.12.2026 \u2736 PRE-SAVE NOW \u2736",
+    tickerAfter: "NOT ALONE \u2736 OUT NOW \u2736",
+    ctaBefore: "Pre-save",
+    ctaAfter: "Listen",
+    ctaUrl: "https://listen.kickedoutofthesky.com/notalone",
     hero: {
       horizontal: {
         webm: "img/video/hero-horizontal.webm",
@@ -38,18 +45,27 @@
     if (el) el.textContent = text;
   }
 
+  var releaseTime = new Date(RELEASE.releaseAt).getTime();
+
   function applyReleaseState() {
-    setText("heroLabel", RELEASE.labelText);
-    setText("featureLabel", RELEASE.labelText);
-    ["heroCta", "featureCta"].forEach(function (id) {
-      var el = $(id);
-      if (!el) return;
-      el.textContent = RELEASE.ctaText;
-      el.setAttribute("href", RELEASE.ctaUrl);
-    });
+    var released = Date.now() >= releaseTime;
+    setText("heroLabel", released ? RELEASE.labelAfter : RELEASE.labelBefore);
+    setText("heroTitle", RELEASE.title);
+    var date = $("heroDate");
+    if (date) {
+      date.textContent = RELEASE.dateText;
+      date.hidden = released;
+    }
+    var countdown = $("countdown");
+    if (countdown) countdown.hidden = released;
+    var cta = $("heroCta");
+    if (cta) {
+      cta.textContent = released ? RELEASE.ctaAfter : RELEASE.ctaBefore;
+      cta.setAttribute("href", RELEASE.ctaUrl);
+    }
     var track = $("tickerTrack");
     if (track) {
-      var text = RELEASE.tickerText;
+      var text = released ? RELEASE.tickerAfter : RELEASE.tickerBefore;
       if (track.dataset.text !== text) {
         track.dataset.text = text;
         var chunk = (text + " ").repeat(6);
@@ -61,9 +77,59 @@
         }
       }
     }
+    return released;
   }
 
-  applyReleaseState();
+  var pad = function (n) {
+    return String(n).padStart(2, "0");
+  };
+
+  // Screen-reader wording changes at most once a minute (the digits themselves are aria-hidden)
+  function countdownSentence(totalMins) {
+    var days = Math.floor(totalMins / 1440);
+    var hours = Math.floor(totalMins / 60);
+    var when =
+      days >= 1
+        ? days + (days === 1 ? " day" : " days")
+        : hours >= 1
+          ? hours + (hours === 1 ? " hour" : " hours")
+          : totalMins >= 1
+            ? totalMins + (totalMins === 1 ? " minute" : " minutes")
+            : "less than a minute";
+    return RELEASE.name + " is out in " + when;
+  }
+
+  // Counts whole seconds up (ceil) so the last value shown before release is 00:00:00:01, never 00.
+  function tick() {
+    if (applyReleaseState()) return;
+    var remainingMs = releaseTime - Date.now();
+    var secs = Math.ceil(remainingMs / 1000);
+    setText("cdDays", pad(Math.floor(secs / 86400)));
+    setText("cdHours", pad(Math.floor((secs % 86400) / 3600)));
+    setText("cdMins", pad(Math.floor((secs % 3600) / 60)));
+    setText("cdSecs", pad(secs % 60));
+    var sr = $("countdownText");
+    var sentence = countdownSentence(Math.floor(secs / 60));
+    if (sr && sr.textContent !== sentence) sr.textContent = sentence;
+    var countdown = $("countdown");
+    if (countdown) countdown.classList.remove("is-pending");
+    // Run again at the next whole-second boundary
+    setTimeout(tick, remainingMs % 1000 || 1000);
+  }
+
+  tick();
+
+  // Lift the hero content above the cookie banner while it's open so Pre-save stays on the first screen
+  var hero = $("hero");
+  function syncConsentOffset() {
+    var banner = document.getElementById("cookie-consent-banner");
+    hero.style.setProperty("--consent-offset", banner ? banner.offsetHeight + "px" : "0px");
+  }
+  if (hero && "MutationObserver" in window) {
+    syncConsentOffset();
+    new MutationObserver(syncConsentOffset).observe(document.body, { childList: true });
+    window.addEventListener("resize", syncConsentOffset, { passive: true });
+  }
 
   // Hero: pick one video/poster by orientation so only one file downloads.
   var portrait = window.matchMedia("(orientation: portrait) and (max-width: 820px)");
