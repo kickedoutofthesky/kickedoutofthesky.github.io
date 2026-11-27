@@ -64,6 +64,10 @@ describe("Main site", () => {
       const DESCRIPTION =
         "Pop punk from LA-born, Lisbon-based Matt Bachman. New single Not Alone out December 11 — pre-save now.";
       cy.get("meta[name='description']").should("have.attr", "content", DESCRIPTION);
+      cy.get("meta[name='keywords']")
+        .should("have.attr", "content")
+        .and("include", "Not Alone")
+        .and("not.include", "Better Part Of Me");
       cy.get("meta[property='og:description']").should("have.attr", "content", DESCRIPTION);
       cy.get("meta[name='twitter:description']").should("have.attr", "content", DESCRIPTION);
       cy.get("meta[property='og:image']").should(
