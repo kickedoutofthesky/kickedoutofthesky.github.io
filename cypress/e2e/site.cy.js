@@ -111,14 +111,47 @@ describe("Main site", () => {
       });
     });
 
-    it("shows the out-now hero state and a listen button", () => {
-      cy.visitWith("/");
-      cy.get("#heroLabel").should("have.text", "OUT NOW");
-      cy.get(".hero-date").should("not.exist");
-      cy.get("#heroCta")
-        .should("have.attr", "href", "https://listen.kickedoutofthesky.com/betterpartofme")
-        .and("have.text", "Listen");
-      cy.get("#countdown").should("not.exist");
+    describe("Not Alone hero", () => {
+      const NOT_ALONE_URL = "https://listen.kickedoutofthesky.com/notalone";
+      // Only Date is faked so timers (video, fades) keep running
+      const visitAt = iso => {
+        cy.clock(new Date(iso).getTime(), ["Date"]);
+        cy.visitWith("/");
+      };
+      const tickerText = () => cy.get("#tickerTrack span").first().invoke("text");
+
+      it("shows the pre-save state before release", () => {
+        visitAt("2026-12-10T23:59:00Z");
+        cy.get("#heroLabel").should("have.text", "NEW SINGLE");
+        cy.get("#heroTitle").should("have.text", "NOT ALONE");
+        cy.get("#heroDate").should("be.visible").and("have.text", "OUT DECEMBER 11");
+        cy.get("#hero .hero-actions a").should("have.length", 1);
+        cy.get("#heroCta").should("have.attr", "href", NOT_ALONE_URL).and("have.text", "Pre-save");
+        cy.get("#hero .social-row a").should("have.length.at.least", 5);
+        cy.get("#countdown").should("not.exist");
+        tickerText().should("include", "NOT ALONE \u2736 OUT 11.12.2026 \u2736 PRE-SAVE NOW \u2736");
+      });
+
+      it("switches to the out-now state from release", () => {
+        visitAt("2026-12-11T00:00:00Z");
+        cy.get("#heroLabel").should("have.text", "OUT NOW");
+        cy.get("#heroTitle").should("have.text", "NOT ALONE");
+        cy.get("#heroDate").should("not.be.visible");
+        cy.get("#hero .hero-actions a").should("have.length", 1);
+        cy.get("#heroCta").should("have.attr", "href", NOT_ALONE_URL).and("have.text", "Listen");
+        tickerText().should("include", "NOT ALONE \u2736 OUT NOW \u2736").and("not.include", "PRE-SAVE");
+      });
+
+      it("leaves Better Part Of Me as the featured single in the Music section", () => {
+        visitAt("2026-12-10T12:00:00Z");
+        cy.get("#featureLabel").should("have.text", "OUT NOW");
+        cy.get("#featureCta")
+          .should("have.attr", "href", "https://listen.kickedoutofthesky.com/betterpartofme")
+          .invoke("text")
+          .invoke("trim")
+          .should("eq", "Listen");
+        cy.get("#signup .not-alone-btn").should("have.attr", "href", NOT_ALONE_URL);
+      });
     });
 
     it("loads YouTube only after the thumbnail is clicked", () => {

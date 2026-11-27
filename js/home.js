@@ -2,12 +2,18 @@
 (function () {
   "use strict";
 
-  // Edit this object for the next single.
+  // Edit this object for the next single. The hero switches to the "after" texts at releaseAt.
   var RELEASE = {
-    labelText: "OUT NOW",
-    tickerText: "BETTER PART OF ME \u2736 OUT NOW \u2736",
-    ctaText: "Listen",
-    ctaUrl: "https://listen.kickedoutofthesky.com/betterpartofme",
+    releaseAt: "2026-12-11T00:00:00Z",
+    title: "NOT ALONE",
+    labelBefore: "NEW SINGLE",
+    labelAfter: "OUT NOW",
+    dateText: "OUT DECEMBER 11",
+    tickerBefore: "NOT ALONE \u2736 OUT 11.12.2026 \u2736 PRE-SAVE NOW \u2736",
+    tickerAfter: "NOT ALONE \u2736 OUT NOW \u2736",
+    ctaBefore: "Pre-save",
+    ctaAfter: "Listen",
+    ctaUrl: "https://listen.kickedoutofthesky.com/notalone",
     hero: {
       horizontal: {
         webm: "img/video/hero-horizontal.webm",
@@ -38,18 +44,25 @@
     if (el) el.textContent = text;
   }
 
+  var releaseTime = new Date(RELEASE.releaseAt).getTime();
+
   function applyReleaseState() {
-    setText("heroLabel", RELEASE.labelText);
-    setText("featureLabel", RELEASE.labelText);
-    ["heroCta", "featureCta"].forEach(function (id) {
-      var el = $(id);
-      if (!el) return;
-      el.textContent = RELEASE.ctaText;
-      el.setAttribute("href", RELEASE.ctaUrl);
-    });
+    var released = Date.now() >= releaseTime;
+    setText("heroLabel", released ? RELEASE.labelAfter : RELEASE.labelBefore);
+    setText("heroTitle", RELEASE.title);
+    var date = $("heroDate");
+    if (date) {
+      date.textContent = RELEASE.dateText;
+      date.hidden = released;
+    }
+    var cta = $("heroCta");
+    if (cta) {
+      cta.textContent = released ? RELEASE.ctaAfter : RELEASE.ctaBefore;
+      cta.setAttribute("href", RELEASE.ctaUrl);
+    }
     var track = $("tickerTrack");
     if (track) {
-      var text = RELEASE.tickerText;
+      var text = released ? RELEASE.tickerAfter : RELEASE.tickerBefore;
       if (track.dataset.text !== text) {
         track.dataset.text = text;
         var chunk = (text + " ").repeat(6);
@@ -61,9 +74,14 @@
         }
       }
     }
+    return released;
   }
 
-  applyReleaseState();
+  // Flip to the "out now" state if the page is still open at release time (setTimeout caps at ~24.8 days)
+  if (!applyReleaseState()) {
+    var untilRelease = releaseTime - Date.now();
+    if (untilRelease < 2147483647) setTimeout(applyReleaseState, untilRelease + 1000);
+  }
 
   // Hero: pick one video/poster by orientation so only one file downloads.
   var portrait = window.matchMedia("(orientation: portrait) and (max-width: 820px)");

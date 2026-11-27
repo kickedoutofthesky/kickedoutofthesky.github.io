@@ -251,6 +251,15 @@ body.home {
   overflow-wrap: anywhere;
   line-height: 1.05;
 }
+.hero-date {
+  margin: -16px 0 24px;
+  color: var(--text);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1rem, 3.5vw, 1.25rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
 .hero-actions,
 .btn-row {
   display: flex;
