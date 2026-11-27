@@ -174,6 +174,7 @@ describe("Cart page", () => {
 
       cy.get("#shipping-country").should("have.value", "CA");
       cy.get("#shipping-country-text").should("have.text", "Shipping to Canada");
+      cy.accentRgb().then(accent => cy.get("#shipping-country-change-btn").should("have.css", "color", accent));
       cy.wait("@calculateShipping").its("request.body.country").should("eq", "CA");
       cy.get("[data-testid='shipping-estimate']").should("have.text", "$15.00");
     });
