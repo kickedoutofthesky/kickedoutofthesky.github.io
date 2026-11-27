@@ -1214,7 +1214,8 @@
               "price_cents": 2200
             }
           },
-          "mockups": ["assets/images/Trucker Cap w Star Logo - Front - Black & White.jpg"]
+          "mockups": ["assets/images/Trucker Cap w Star Logo - Front - Black & White.jpg"],
+          "label": "Black / White"
         }
       },
       "garment": {
@@ -1246,7 +1247,8 @@
               "price_cents": 2200
             }
           },
-          "mockups": ["assets/images/Trucker Cap w Text - Front - Black & White.jpg"]
+          "mockups": ["assets/images/Trucker Cap w Text - Front - Black & White.jpg"],
+          "label": "Black / White"
         }
       },
       "garment": {

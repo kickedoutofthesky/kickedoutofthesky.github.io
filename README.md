@@ -125,7 +125,8 @@ the config and writes the website's `store/data/products.json`, the API's `api/d
    Sleeve, Hoodie, Crewneck, Snapback, Trucker Cap or Sticker), `garment_details` (a key of `garments`),
    `category`, `sort`, `hidden`, `size_guide` (a size table name or `null`), `shipping_category`, and
    optionally `extra_images` and `price_override` (cents, or `{ "<size>": cents }`). `title` and
-   `product_key` only keep existing names/URLs stable. A Printful product you don't sell goes under
+   `product_key` only keep existing names/URLs stable. The top-level `colour_names` map renames a Printful
+   colour for customers only (e.g. `"Black/ White": "Black / White"`); matching still uses Printful's colour. A Printful product you don't sell goes under
    `ignored` with a reason. The build stops and lists any Printful product that is in neither.
 3. **Run** `npm run build-catalog -- --api-repo /path/to/kickedoutofthesky-store` (or set `API_REPO_PATH`;
    needs `PRINTFUL_API_KEY` in `.env`). `--offline` rebuilds from the saved

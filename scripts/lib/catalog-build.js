@@ -77,6 +77,17 @@ function validateConfig(config, { sizeGuides = null, imageExists = null } = {}) 
     errors.push('missing "products" map keyed by Printful sync product ID');
     return errors;
   }
+  const colourNames = config.colour_names;
+  if (colourNames !== undefined) {
+    if (!colourNames || typeof colourNames !== "object" || Array.isArray(colourNames)) {
+      errors.push('"colour_names" must map a Printful colour to the name customers see');
+    } else {
+      for (const [raw, shown] of Object.entries(colourNames)) {
+        if (typeof shown !== "string" || !shown.trim())
+          errors.push(`colour_names["${raw}"]: must be a non-empty string`);
+      }
+    }
+  }
   const ignored = config.ignored || {};
   if (typeof ignored !== "object" || Array.isArray(ignored))
     errors.push('"ignored" must map Printful product IDs to a reason');
@@ -192,8 +203,9 @@ function overridePrice(entry, size, cents) {
 }
 
 /** "Happiness Is Overrated Tee - Black / XS"; stickers and colourless variants: "Text Sticker - 3″×3″". */
-function displayVariantName(entry, variant) {
-  const color = (variant.color || "").trim();
+function displayVariantName(entry, variant, colourNames = {}) {
+  const raw = variant.color || "";
+  const color = (colourNames[raw] || raw).trim();
   const size = (variant.size || "").trim();
   if (entry.garment === "Sticker" || !color) return `${entry.display_name} - ${size}`;
   return `${entry.display_name} - ${color} / ${size}`;
@@ -242,6 +254,13 @@ function buildOutputs(snapshot, config, { mockupFiles = [], sizeGuides = null, i
     );
   }
 
+  const colourNames = config.colour_names || {};
+  const printfulColours = new Set(snapshot.products.flatMap(p => p.sync_variants.map(v => v.color || "")));
+  const unknownColours = Object.keys(colourNames).filter(c => !printfulColours.has(c));
+  if (unknownColours.length) {
+    throw new Error(`colour_names has colours no Printful variant uses:\n  - ${unknownColours.join("\n  - ")}`);
+  }
+
   const mockupMap = buildLocalMockupMap(mockupFiles);
   const websiteProducts = [];
   const catalogEntries = [];
@@ -255,11 +274,13 @@ function buildOutputs(snapshot, config, { mockupFiles = [], sizeGuides = null, i
 
     const imageIndex = getImageIndex(product.name);
     const variantsByColor = {};
+    const labels = {};
     let firstPrice = null;
     let variantPreviewImage = null;
     for (const variant of product.sync_variants) {
       const { color, size } = parseColorSize(product.name, variant);
       if (!variantsByColor[color]) variantsByColor[color] = { image: null, sizes: {} };
+      if (colourNames[variant.color] && !labels[color]) labels[color] = colourNames[variant.color];
       const retail = variant.retail_price ? Math.round(parseFloat(variant.retail_price) * 100) : null;
       const cents = retail === null ? null : overridePrice(entry, size, retail);
       variantsByColor[color].sizes[size] = { variant_id: variant.id, price_cents: cents };
@@ -281,6 +302,10 @@ function buildOutputs(snapshot, config, { mockupFiles = [], sizeGuides = null, i
         colorData.mockups = [...(colorData.mockups || [colorData.image].filter(Boolean)), ...entry.extra_images];
       }
     }
+
+    // The colour key stays as is (image files, saved carts and ?color= links match on it); "label" is
+    // what customers see when colour_names renames a Printful colour
+    for (const [color, label] of Object.entries(labels)) variantsByColor[color].label = label;
 
     const firstColor = variantsByColor[Object.keys(variantsByColor)[0]];
     let mainImage;
@@ -320,7 +345,7 @@ function buildOutputs(snapshot, config, { mockupFiles = [], sizeGuides = null, i
           price_cents: overridePrice(entry, size, Math.trunc(parseFloat(variant.retail_price || "0") * 100)),
           shippingCategory: entry.shipping_category,
           display_name: entry.display_name,
-          display_variant_name: displayVariantName(entry, variant),
+          display_variant_name: displayVariantName(entry, variant, colourNames),
         },
       });
     }

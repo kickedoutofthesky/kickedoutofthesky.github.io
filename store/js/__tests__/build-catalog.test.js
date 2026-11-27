@@ -151,6 +151,87 @@ describe("build-catalog failures", () => {
   });
 });
 
+describe("colour_names", () => {
+  // A trucker-cap style product: Printful colour "Black/ White", shown on the site under the "Black & White" key
+  function cap() {
+    const { snapshot: s, config: c } = sample();
+    s.products.push({
+      id: 3,
+      name: "Trucker Cap w/ Logo",
+      thumbnail_url: "https://example.com/c.png",
+      sync_variants: [
+        {
+          id: 31,
+          variant_id: 1031,
+          name: "Trucker Cap w/ Logo / One size",
+          color: "Black/ White",
+          size: "One size",
+          retail_price: "22.00",
+          files: [],
+        },
+      ],
+    });
+    c.garments.trucker = { name: "Trucker Cap" };
+    c.products[3] = {
+      display_name: "Logo Trucker Cap",
+      garment: "Trucker Cap",
+      garment_details: "trucker",
+      category: "hats",
+      sort: 30,
+      hidden: false,
+      size_guide: null,
+      shipping_category: "hats",
+    };
+    return { s, c };
+  }
+
+  test("changes only customer-facing text: the colour label and display_variant_name", () => {
+    const { s, c } = cap();
+    const plain = buildOutputs(s, c);
+    c.colour_names = { "Black/ White": "Black / White" };
+    const named = buildOutputs(s, c);
+
+    const before = plain.products.products.find(p => p.product_key === "product_3");
+    const after = named.products.products.find(p => p.product_key === "product_3");
+    // Key, sizes, variant IDs, prices and images untouched; only a label is added
+    expect(Object.keys(after.variants)).toEqual(["Black & White"]);
+    const { label, ...rest } = after.variants["Black & White"];
+    expect(label).toBe("Black / White");
+    expect(rest).toEqual(before.variants["Black & White"]);
+    expect(before.variants["Black & White"].label).toBeUndefined();
+
+    // Catalog keeps Printful's raw colour; only the display name changes
+    expect(named.catalog["31"].color).toBe("Black/ White");
+    expect(named.catalog["31"].display_variant_name).toBe("Logo Trucker Cap - Black / White / One size");
+    expect({ ...named.catalog["31"], display_variant_name: null }).toEqual({
+      ...plain.catalog["31"],
+      display_variant_name: null,
+    });
+
+    // Products without a mapped colour are unchanged
+    expect(named.products.products.filter(p => p.product_key !== "product_3")).toEqual(
+      plain.products.products.filter(p => p.product_key !== "product_3")
+    );
+  });
+
+  test("must map to non-empty text and only name colours Printful uses", () => {
+    const { s, c } = cap();
+    c.colour_names = { "Black/ White": "" };
+    expect(validateConfig(c).join("\n")).toMatch(/colour_names\["Black\/ White"\]: must be a non-empty string/);
+    c.colour_names = { "Blak/ White": "Black / White" };
+    expect(() => buildOutputs(s, c)).toThrow(/colour_names has colours no Printful variant uses[^]*- Blak\/ White/);
+  });
+
+  test("the committed trucker caps show Black / White but keep their colour key", () => {
+    const caps = products.products.filter(p => p.title.startsWith("Trucker Cap"));
+    expect(caps).toHaveLength(2);
+    for (const product of caps) {
+      expect(Object.keys(product.variants)).toEqual(["Black & White"]);
+      expect(product.variants["Black & White"].label).toBe("Black / White");
+    }
+  });
+});
+
 describe("display names", () => {
   test("website products get the config's display name and keep the published title", () => {
     const { snapshot: s, config: c } = sample();

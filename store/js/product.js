@@ -698,7 +698,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 <div class="mb-3">
                   <label for="color" class="form-label">Color</label>
                   <select id="color" data-testid="color-select" class="form-select store-field" onchange="updateColorAndPrice(); checkFormComplete()">
-                    ${availableColors.map(color => `<option value="${color}">${color}</option>`).join("")}
+                    ${availableColors.map(color => `<option value="${color}">${product.variants[color].label || color}</option>`).join("")}
                   </select>
                 </div>
                 `
