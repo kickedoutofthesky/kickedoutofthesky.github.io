@@ -18,7 +18,7 @@ function expectOnlyCategory(category) {
 describe("Store", () => {
   describe("Product grid", () => {
     beforeEach(() => {
-      cy.request("/store/data/products.json").its("body").as("products");
+      cy.request("/store/data/products.json").its("body.products").as("products");
       cy.visitWith("/store/");
     });
 

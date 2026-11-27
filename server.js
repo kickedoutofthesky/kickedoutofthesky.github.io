@@ -1,6 +1,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { productList } = require("./scripts/lib/catalog-build");
 require("dotenv").config({ path: ".env.local" });
 require("dotenv").config(); // Falls back to .env if .env.local doesn't exist
 
@@ -106,7 +107,7 @@ const server = http.createServer((req, res) => {
         const type = parsedUrl.searchParams.get("type");
         try {
           const productsPath = path.join(BASE_DIR, "store", "data", "products.json");
-          const products = JSON.parse(fs.readFileSync(productsPath, "utf8"));
+          const products = productList(JSON.parse(fs.readFileSync(productsPath, "utf8")));
           const categoryLabels = {
             tees: "Tees",
             "long-sleeve": "Long Sleeve Tees",
@@ -172,7 +173,7 @@ const server = http.createServer((req, res) => {
         const key = parsedUrl.searchParams.get("key");
         try {
           const productsPath = path.join(BASE_DIR, "store", "data", "products.json");
-          const products = JSON.parse(fs.readFileSync(productsPath, "utf8"));
+          const products = productList(JSON.parse(fs.readFileSync(productsPath, "utf8")));
           const product = products.find(p => p.product_key === key);
           if (product) {
             const ogTitle = `${product.title} - Kicked Out Of The Sky`;

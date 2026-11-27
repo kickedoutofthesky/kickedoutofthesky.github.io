@@ -4,11 +4,12 @@ const fs = require("fs");
 const path = require("path");
 
 const SITE_URL = "https://www.kickedoutofthesky.com";
+const { productList } = require("./lib/catalog-build");
 const PRODUCTS_PATH = path.join(__dirname, "../store/data/products.json");
 const SITEMAP_PATH = path.join(__dirname, "../sitemap.xml");
 
 function generateSitemap() {
-  const products = JSON.parse(fs.readFileSync(PRODUCTS_PATH, "utf-8"));
+  const products = productList(JSON.parse(fs.readFileSync(PRODUCTS_PATH, "utf-8")));
 
   const staticPages = [
     { loc: "/", priority: "1.0" },
