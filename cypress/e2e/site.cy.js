@@ -40,6 +40,11 @@ describe("Main site", () => {
         .and("have.attr", "src", "img/better-part-of-me-video-960.jpg")
         .and($img => expect($img[0].currentSrc).to.not.include("ytimg.com"));
 
+      cy.get(".yt-facade[data-id='LFMK7ynZ4wE'] img")
+        .should("have.attr", "src", "https://i.ytimg.com/vi/LFMK7ynZ4wE/maxresdefault.jpg")
+        .and("have.attr", "width", "1280")
+        .and("have.attr", "height", "720");
+
       ["EmFTUu78lZg", "7zPW4Q5THXU"].forEach(id => {
         cy.get(`.yt-facade[data-id='${id}'] img`)
           .should("have.attr", "width", "1280")
