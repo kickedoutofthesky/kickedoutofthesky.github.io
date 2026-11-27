@@ -312,7 +312,9 @@
         try {
           const response = await fetch("./data/products.json");
           if (!response.ok) throw new Error("Failed to load products");
-          productsData = await response.json();
+          const data = await response.json();
+          // products.json is { _generated, products: [...] } (older copies were a bare array)
+          productsData = Array.isArray(data) ? data : data.products;
         } catch (error) {
           console.error("Error loading products:", error);
         }
@@ -456,12 +458,16 @@
           eventId: data.event_id,
           amountCents: data.amount_total,
           currency: data.currency,
-          items: (data.lineItems || []).map(item => ({
-            id: getLineItemContentId(item),
-            name: parseItemName(item.name || "").productTitle,
-            priceCents: item.unitPrice,
-            quantity: item.quantity || 1,
-          })),
+          items: (data.lineItems || []).map(item => {
+            const productTitle = parseItemName(item.name || "").productTitle;
+            const product = findProductByTitle(productTitle);
+            return {
+              id: getLineItemContentId(item),
+              name: (product && product.display_name) || productTitle,
+              priceCents: item.unitPrice,
+              quantity: item.quantity || 1,
+            };
+          }),
         });
       }
 
@@ -573,7 +579,7 @@
                 // Add product image if available
                 if (imageUrl) {
                   itemHtml += `<div style="flex-shrink: 0; width: 80px; height: 80px; overflow: hidden; border-radius: 4px;">
-                    <img loading="lazy" src="${imageUrl}" alt="${item.name}" style="width: 100%; height: 100%; object-fit: cover;${itemIsSticker ? " transform: scale(1.75);" : ""}">
+                    <img loading="lazy" src="${imageUrl}" alt="${product.display_name || productTitle}" style="width: 100%; height: 100%; object-fit: cover;${itemIsSticker ? " transform: scale(1.75);" : ""}">
                   </div>`;
                 }
 

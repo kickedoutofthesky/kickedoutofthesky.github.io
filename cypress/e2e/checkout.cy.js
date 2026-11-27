@@ -72,6 +72,51 @@ describe("Checkout", () => {
     cy.window().its("localStorage").invoke("getItem", "kots_cart").should("eq", "[]");
   });
 
+  it("labels the snapback's Black/ Silver colour as Black / Silver in the picker and cart", () => {
+    cy.visitWith("/store/product.html?key=product_424963286");
+    cy.get("[data-testid='product-title']").should("have.text", "Star Logo Snapback");
+    cy.get("[data-testid='color-select'] option[value='Black/ Silver']").should("have.text", "Black / Silver");
+    cy.get("[data-testid='color-select'] option[value='Black']").should("have.text", "Black");
+    cy.chooseVariant({ color: "Black/ Silver", size: "One Size" });
+    cy.get("#add-to-cart-btn").click();
+    cy.location("pathname").should("eq", "/store/cart.html");
+    cy.get("[data-testid='cart-item']").should("contain", "Color: Black / Silver");
+  });
+
+  it("shows the trucker cap colour as Black / White and still adds and checks out its variant", () => {
+    cy.intercept("POST", "**/api/create-checkout-session", { statusCode: 200, body: { url: STRIPE_URL } }).as(
+      "createSession"
+    );
+    cy.intercept("GET", "**/api/order-details?session_id=cs_test_checkout", {
+      statusCode: 200,
+      body: ORDER_DETAILS,
+    });
+
+    cy.visitWith("/store/product.html?key=product_421115397");
+    cy.get("[data-testid='product-title']").should("have.text", "Star Logo Trucker Cap");
+    // Customers see the colour_names label; the value stays the colour key carts and images use
+    cy.get("[data-testid='color-select'] option").should("have.length", 1).first().should("have.text", "Black / White");
+    cy.get("[data-testid='color-select']").should("have.value", "Black & White");
+    cy.chooseVariant({ size: "One Size" });
+    cy.get("#add-to-cart-btn").click();
+
+    cy.location("pathname").should("eq", "/store/cart.html");
+    cy.window()
+      .its("localStorage")
+      .invoke("getItem", "kots_cart")
+      .then(raw => expect(JSON.parse(raw)[0]).to.include({ productKey: "product_421115397", color: "Black & White" }));
+    cy.get("[data-testid='cart-item']").should("contain", "Color: Black / White").and("not.contain", "Black & White");
+    cy.get("[data-testid='cart-item'] img").should("have.attr", "alt", "Star Logo Trucker Cap");
+
+    cy.selectShippingCountry("US");
+    cy.acceptTerms();
+    cy.get("#checkout-btn").click();
+    cy.wait("@createSession")
+      .its("request.body.items")
+      .should("deep.equal", [{ variantId: "5209549634", quantity: 1 }]);
+    cy.location("pathname").should("eq", "/store/success.html");
+  });
+
   it("builds a multi-product cart in the store and sends every line, with quantities, to checkout", () => {
     const MULTI_ORDER_DETAILS = {
       ...ORDER_DETAILS,

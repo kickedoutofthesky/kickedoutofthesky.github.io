@@ -46,7 +46,9 @@ async function loadProducts() {
   try {
     const response = await fetch("./data/products.json");
     if (!response.ok) throw new Error("Failed to load products");
-    products = await response.json();
+    const data = await response.json();
+    // products.json is { _generated, products: [...] } (older copies were a bare array)
+    products = Array.isArray(data) ? data : data.products;
   } catch (error) {
     console.error("Error loading products:", error);
   }
@@ -136,7 +138,7 @@ function getCartTrackingItems() {
       if (!variantId) return null;
       return {
         id: variantId,
-        name: product.title,
+        name: product.display_name || product.title,
         priceCents: cart.getPriceForVariant(product, item.color, item.size) || 0,
         quantity: item.quantity,
       };
@@ -505,11 +507,11 @@ function displayCart() {
 
     itemCard.innerHTML = `
       <div class="cart-item-image" style="background: #1a1a1a; border-radius: 4px; overflow: hidden;">
-        <img loading="lazy" src="${image}" alt="${product.title}" style="width: 100%; height: 100%; object-fit: cover; image-rendering: auto;${itemIsSticker ? " transform: scale(1.75);" : ""}">
+        <img loading="lazy" src="${image}" alt="${product.display_name || product.title}" style="width: 100%; height: 100%; object-fit: cover; image-rendering: auto;${itemIsSticker ? " transform: scale(1.75);" : ""}">
       </div>
       <div class="cart-item-details" style="text-align: left;">
         <h4 style="color: #fff; margin-bottom: 8px;" data-testid="item-name">${product.display_name || product.title}</h4>
-        <p style="color: #ccc; font-size: 0.9rem; margin: 4px 0;">Color: ${item.color}</p>
+        <p style="color: #ccc; font-size: 0.9rem; margin: 4px 0;">Color: ${product.variants[item.color]?.label || item.color}</p>
         <p style="color: #ccc; font-size: 0.9rem; margin: 4px 0;">Size: ${item.size}</p>
         <div class="cart-item-qty-row" style="display: flex; gap: 10px; align-items: center; margin-top: 15px;">
           <span style="color: var(--accent); font-weight: bold;" data-testid="item-price">${formatUSD(pricePerItem)}</span>

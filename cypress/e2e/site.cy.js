@@ -330,7 +330,7 @@ describe("Main site", () => {
 
       it("uses the store display names for the Merch card images", () => {
         cy.visitWith("/");
-        cy.fixture("../../store/data/products.json").then(products => {
+        cy.fixture("../../store/data/products.json").then(({ products }) => {
           cy.get("#merch .merch-tile").each($tile => {
             const key = new URL($tile.attr("href"), "http://x").searchParams.get("key");
             const product = products.find(p => p.product_key === key);

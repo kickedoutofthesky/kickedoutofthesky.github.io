@@ -549,7 +549,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
-    const products = await response.json();
+    const data = await response.json();
+    // products.json is { _generated, products: [...] } (older copies were a bare array)
+    const products = Array.isArray(data) ? data : data.products;
     const product = products.find(p => p.product_key === productKey);
 
     if (!product) {
@@ -696,7 +698,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 <div class="mb-3">
                   <label for="color" class="form-label">Color</label>
                   <select id="color" data-testid="color-select" class="form-select store-field" onchange="updateColorAndPrice(); checkFormComplete()">
-                    ${availableColors.map(color => `<option value="${color}">${color}</option>`).join("")}
+                    ${availableColors.map(color => `<option value="${color}">${product.variants[color].label || color}</option>`).join("")}
                   </select>
                 </div>
                 `
@@ -988,7 +990,7 @@ function trackProductView() {
 
   tools.trackViewContent({
     id: variantId || currentProduct.product_key,
-    name: currentProduct.title,
+    name: currentProduct.display_name || currentProduct.title,
     priceCents: variantPrice ?? Math.round(getPriceRange(currentProduct).min * 100),
     quantity: 1,
   });
@@ -1019,7 +1021,7 @@ async function addToCart() {
   if (tools) {
     tools.trackAddToCart({
       id: getVariantIdForColorSize(currentProduct, color, size) || currentProduct.product_key,
-      name: currentProduct.title,
+      name: currentProduct.display_name || currentProduct.title,
       priceCents: getPriceForColorSize(currentProduct, color, size) || 0,
       quantity,
     });

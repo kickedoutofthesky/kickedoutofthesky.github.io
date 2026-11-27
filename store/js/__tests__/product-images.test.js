@@ -9,7 +9,7 @@ describe("Product Images", () => {
     const productsPath = path.join(__dirname, "../../data/products.json");
     const imagesDir = path.join(__dirname, "../../../store/assets/images");
 
-    products = JSON.parse(fs.readFileSync(productsPath, "utf8"));
+    products = JSON.parse(fs.readFileSync(productsPath, "utf8")).products;
     imageFiles = fs.readdirSync(imagesDir);
   });
 
