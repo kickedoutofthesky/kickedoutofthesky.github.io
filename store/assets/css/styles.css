@@ -907,6 +907,28 @@ textarea[aria-invalid="true"]:focus {
   outline-offset: 2px;
 }
 
+/* Product page: Back to Merch / Go to Cart, each on one line; stacked full width on phones */
+.product-nav-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+.product-nav-buttons .btn {
+  white-space: nowrap;
+}
+.product-nav-buttons .btn i {
+  margin-left: 6px;
+}
+@media (max-width: 767px) {
+  .product-nav-buttons {
+    flex-direction: column;
+  }
+  .product-nav-buttons .btn {
+    width: 100%;
+  }
+}
+
 /* Touch Target Sizing - Minimum 44x44px for mobile accessibility */
 @media (pointer: coarse) {
   button:not(.cart-qty-btn),
