@@ -100,6 +100,46 @@
         background: #1a1a1a;
         color: var(--accent);
       }
+      /* Phones: each row becomes a card ("Label: value") so the page never scrolls sideways */
+      @media (max-width: 599px) {
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100%;
+        }
+        thead {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip: rect(0 0 0 0);
+          white-space: nowrap;
+        }
+        tr {
+          border: 1px solid #333;
+          border-radius: 4px;
+          margin-bottom: 12px;
+          background: #0d0d0d;
+        }
+        td {
+          border: 0;
+          border-bottom: 1px solid #222;
+          padding: 8px 12px;
+          overflow-wrap: anywhere;
+        }
+        td:last-child {
+          border-bottom: 0;
+        }
+        td::before {
+          content: attr(data-label);
+          display: block;
+          color: var(--accent);
+          font-size: 0.8rem;
+          font-weight: 600;
+        }
+      }
       .legal-footer {
         background: #111;
         border-top: 1px solid #222;
@@ -235,51 +275,51 @@
         <strong>Printful</strong>
         . Below is a summary of regional shipping information:
       </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Region</th>
-            <th>Ships From</th>
-            <th>Fulfillment</th>
-            <th>Typical Delivery</th>
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader">Region</th>
+            <th role="columnheader">Ships From</th>
+            <th role="columnheader">Fulfillment</th>
+            <th role="columnheader">Typical Delivery</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>United States (Domestic)</td>
-            <td>Printful (US)</td>
-            <td>Print-on-demand</td>
-            <td>3–7 business days after shipping</td>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell" data-label="Region">United States (Domestic)</td>
+            <td role="cell" data-label="Ships From">Printful (US)</td>
+            <td role="cell" data-label="Fulfillment">Print-on-demand</td>
+            <td role="cell" data-label="Typical Delivery">3–7 business days after shipping</td>
           </tr>
-          <tr>
-            <td>Canada</td>
-            <td>Printful (CA)</td>
-            <td>Print-on-demand</td>
-            <td>6–10 business days after shipping</td>
+          <tr role="row">
+            <td role="cell" data-label="Region">Canada</td>
+            <td role="cell" data-label="Ships From">Printful (CA)</td>
+            <td role="cell" data-label="Fulfillment">Print-on-demand</td>
+            <td role="cell" data-label="Typical Delivery">6–10 business days after shipping</td>
           </tr>
-          <tr>
-            <td>Europe</td>
-            <td>Printful (EU)</td>
-            <td>Print-on-demand</td>
-            <td>6–12 business days after shipping</td>
+          <tr role="row">
+            <td role="cell" data-label="Region">Europe</td>
+            <td role="cell" data-label="Ships From">Printful (EU)</td>
+            <td role="cell" data-label="Fulfillment">Print-on-demand</td>
+            <td role="cell" data-label="Typical Delivery">6–12 business days after shipping</td>
           </tr>
-          <tr>
-            <td>Australia & New Zealand</td>
-            <td>Printful (AU)</td>
-            <td>Print-on-demand</td>
-            <td>8–15 business days after shipping</td>
+          <tr role="row">
+            <td role="cell" data-label="Region">Australia & New Zealand</td>
+            <td role="cell" data-label="Ships From">Printful (AU)</td>
+            <td role="cell" data-label="Fulfillment">Print-on-demand</td>
+            <td role="cell" data-label="Typical Delivery">8–15 business days after shipping</td>
           </tr>
-          <tr>
-            <td>UK & Ireland</td>
-            <td>Printful (UK)</td>
-            <td>Print-on-demand</td>
-            <td>6–10 business days after shipping</td>
+          <tr role="row">
+            <td role="cell" data-label="Region">UK & Ireland</td>
+            <td role="cell" data-label="Ships From">Printful (UK)</td>
+            <td role="cell" data-label="Fulfillment">Print-on-demand</td>
+            <td role="cell" data-label="Typical Delivery">6–10 business days after shipping</td>
           </tr>
-          <tr>
-            <td>Rest of World</td>
-            <td>Printful (Various)</td>
-            <td>Print-on-demand</td>
-            <td>8–20 business days after shipping</td>
+          <tr role="row">
+            <td role="cell" data-label="Region">Rest of World</td>
+            <td role="cell" data-label="Ships From">Printful (Various)</td>
+            <td role="cell" data-label="Fulfillment">Print-on-demand</td>
+            <td role="cell" data-label="Typical Delivery">8–20 business days after shipping</td>
           </tr>
         </tbody>
       </table>

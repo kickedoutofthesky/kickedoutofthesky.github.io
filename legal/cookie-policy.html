@@ -96,6 +96,46 @@
         background: #1a1a1a;
         color: var(--accent);
       }
+      /* Phones: each row becomes a card ("Label: value") so the page never scrolls sideways */
+      @media (max-width: 599px) {
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100%;
+        }
+        thead {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip: rect(0 0 0 0);
+          white-space: nowrap;
+        }
+        tr {
+          border: 1px solid #333;
+          border-radius: 4px;
+          margin-bottom: 12px;
+          background: #0d0d0d;
+        }
+        td {
+          border: 0;
+          border-bottom: 1px solid #222;
+          padding: 8px 12px;
+          overflow-wrap: anywhere;
+        }
+        td:last-child {
+          border-bottom: 0;
+        }
+        td::before {
+          content: attr(data-label);
+          display: block;
+          color: var(--accent);
+          font-size: 0.8rem;
+          font-weight: 600;
+        }
+      }
       .legal-footer {
         background: #111;
         border-top: 1px solid #222;
@@ -164,33 +204,37 @@
 
       <h2>3. Essential Cookies</h2>
       <p>These cookies are necessary for the website to function and cannot be switched off. They include:</p>
-      <table>
-        <thead>
-          <tr>
-            <th>Cookie</th>
-            <th>Purpose</th>
-            <th>Duration</th>
-            <th>Recipient</th>
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader">Cookie</th>
+            <th role="columnheader">Purpose</th>
+            <th role="columnheader">Duration</th>
+            <th role="columnheader">Recipient</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>Stripe session cookies</td>
-            <td>Required to process secure payments through Stripe during checkout</td>
-            <td>Session</td>
-            <td>Stripe</td>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell" data-label="Cookie">Stripe session cookies</td>
+            <td role="cell" data-label="Purpose">Required to process secure payments through Stripe during checkout</td>
+            <td role="cell" data-label="Duration">Session</td>
+            <td role="cell" data-label="Recipient">Stripe</td>
           </tr>
-          <tr>
-            <td>localStorage (cart data)</td>
-            <td>Stores your shopping cart items and selected product filters locally in your browser</td>
-            <td>Persistent until cleared</td>
-            <td>None (stays in your browser)</td>
+          <tr role="row">
+            <td role="cell" data-label="Cookie">localStorage (cart data)</td>
+            <td role="cell" data-label="Purpose">
+              Stores your shopping cart items and selected product filters locally in your browser
+            </td>
+            <td role="cell" data-label="Duration">Persistent until cleared</td>
+            <td role="cell" data-label="Recipient">None (stays in your browser)</td>
           </tr>
-          <tr>
-            <td>cookie_consent (localStorage)</td>
-            <td>Remembers whether you accepted or declined cookies so we do not ask again</td>
-            <td>Persistent until cleared</td>
-            <td>None (stays in your browser)</td>
+          <tr role="row">
+            <td role="cell" data-label="Cookie">cookie_consent (localStorage)</td>
+            <td role="cell" data-label="Purpose">
+              Remembers whether you accepted or declined cookies so we do not ask again
+            </td>
+            <td role="cell" data-label="Duration">Persistent until cleared</td>
+            <td role="cell" data-label="Recipient">None (stays in your browser)</td>
           </tr>
         </tbody>
       </table>
@@ -200,33 +244,35 @@
         We use Google Analytics 4 (GA4) to understand how visitors interact with our website. These cookies are only set
         after you click Accept on the cookie banner.
       </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Cookie</th>
-            <th>Purpose</th>
-            <th>Duration</th>
-            <th>Recipient</th>
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader">Cookie</th>
+            <th role="columnheader">Purpose</th>
+            <th role="columnheader">Duration</th>
+            <th role="columnheader">Recipient</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>_ga</td>
-            <td>Distinguishes unique users by assigning a randomly generated number as a client identifier</td>
-            <td>2 years</td>
-            <td>Google</td>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell" data-label="Cookie">_ga</td>
+            <td role="cell" data-label="Purpose">
+              Distinguishes unique users by assigning a randomly generated number as a client identifier
+            </td>
+            <td role="cell" data-label="Duration">2 years</td>
+            <td role="cell" data-label="Recipient">Google</td>
           </tr>
-          <tr>
-            <td>_ga_*</td>
-            <td>Used by GA4 to persist session state</td>
-            <td>2 years</td>
-            <td>Google</td>
+          <tr role="row">
+            <td role="cell" data-label="Cookie">_ga_*</td>
+            <td role="cell" data-label="Purpose">Used by GA4 to persist session state</td>
+            <td role="cell" data-label="Duration">2 years</td>
+            <td role="cell" data-label="Recipient">Google</td>
           </tr>
-          <tr>
-            <td>_gid</td>
-            <td>Distinguishes users for analytics purposes</td>
-            <td>24 hours</td>
-            <td>Google</td>
+          <tr role="row">
+            <td role="cell" data-label="Cookie">_gid</td>
+            <td role="cell" data-label="Purpose">Distinguishes users for analytics purposes</td>
+            <td role="cell" data-label="Duration">24 hours</td>
+            <td role="cell" data-label="Recipient">Google</td>
           </tr>
         </tbody>
       </table>
@@ -237,36 +283,38 @@
         They are only loaded after you click Accept on the cookie banner, and are never loaded if you decline. We do not
         serve targeted ads on this site.
       </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Cookie</th>
-            <th>Purpose</th>
-            <th>Duration</th>
-            <th>Recipient</th>
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader">Cookie</th>
+            <th role="columnheader">Purpose</th>
+            <th role="columnheader">Duration</th>
+            <th role="columnheader">Recipient</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>_fbp</td>
-            <td>Identifies the browser so Meta can measure visits and ad performance (Meta Pixel)</td>
-            <td>90 days</td>
-            <td>Meta Platforms</td>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell" data-label="Cookie">_fbp</td>
+            <td role="cell" data-label="Purpose">
+              Identifies the browser so Meta can measure visits and ad performance (Meta Pixel)
+            </td>
+            <td role="cell" data-label="Duration">90 days</td>
+            <td role="cell" data-label="Recipient">Meta Platforms</td>
           </tr>
-          <tr>
-            <td>_fbc</td>
-            <td>
+          <tr role="row">
+            <td role="cell" data-label="Cookie">_fbc</td>
+            <td role="cell" data-label="Purpose">
               Stores the Meta click ID (fbclid) when you arrive from a Meta ad, so conversions can be attributed (Meta
               Pixel)
             </td>
-            <td>90 days</td>
-            <td>Meta Platforms</td>
+            <td role="cell" data-label="Duration">90 days</td>
+            <td role="cell" data-label="Recipient">Meta Platforms</td>
           </tr>
-          <tr>
-            <td>_ttp</td>
-            <td>Advertising measurement (TikTok Pixel)</td>
-            <td>13 months</td>
-            <td>TikTok</td>
+          <tr role="row">
+            <td role="cell" data-label="Cookie">_ttp</td>
+            <td role="cell" data-label="Purpose">Advertising measurement (TikTok Pixel)</td>
+            <td role="cell" data-label="Duration">13 months</td>
+            <td role="cell" data-label="Recipient">TikTok</td>
           </tr>
         </tbody>
       </table>
