@@ -441,7 +441,8 @@ describe("Main site", () => {
         cy.contains("a", "Return to Home").should("have.css", "background-color", accent);
         cy.get(".error-code").should("have.css", "color", accent);
       });
-      cy.contains("a", "contact us").should("have.attr", "href", "/");
+      cy.contains("a", "contact us").should("have.attr", "href", "/legal/contact.html");
+      cy.get(".suggestion p").invoke("text").should("eq", "If you believe this is an error, please contact us.");
     });
 
     it("responds with 404 for unknown URLs", () => {
