@@ -907,6 +907,50 @@ textarea[aria-invalid="true"]:focus {
   outline-offset: 2px;
 }
 
+/* Product page: Back to Merch / Go to Cart, each on one line; stacked full width on phones */
+.product-nav-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+.product-nav-buttons .btn {
+  white-space: nowrap;
+}
+.product-nav-buttons .btn i {
+  margin-left: 6px;
+}
+@media (max-width: 767px) {
+  .product-nav-buttons {
+    flex-direction: column;
+  }
+  .product-nav-buttons .btn {
+    width: 100%;
+  }
+}
+
+/* Cart on small phones: a slimmer summary panel and tighter button text keep Proceed to Checkout /
+   Continue Shopping on one line */
+@media (max-width: 400px) {
+  #cart-summary {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .cart-action-btn {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 360px) {
+  .cart-action-btn {
+    font-size: 0.85rem !important;
+  }
+}
+
 /* Touch Target Sizing - Minimum 44x44px for mobile accessibility */
 @media (pointer: coarse) {
   button:not(.cart-qty-btn),
