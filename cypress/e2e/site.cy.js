@@ -435,6 +435,14 @@ describe("Main site", () => {
       cy.contains("h1", "Page Not Found").should("be.visible");
       cy.contains("a", "Return to Home").should("have.attr", "href", "/");
       cy.contains("a", "Browse Store").should("have.attr", "href", "/store");
+      // Site styling: black background and the pink accent from css/theme.css
+      cy.get("body").should("have.css", "background-color", "rgb(11, 11, 11)");
+      cy.accentRgb().then(accent => {
+        cy.contains("a", "Return to Home").should("have.css", "background-color", accent);
+        cy.get(".error-code").should("have.css", "color", accent);
+      });
+      cy.contains("a", "contact us").should("have.attr", "href", "/legal/contact.html");
+      cy.get(".suggestion p").invoke("text").should("eq", "If you believe this is an error, please contact us.");
     });
 
     it("responds with 404 for unknown URLs", () => {

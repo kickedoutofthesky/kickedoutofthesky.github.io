@@ -500,8 +500,15 @@ body.home {
   font-size: 0.85rem;
   margin: 12px 0 10px;
 }
+/* Bandcamp / Spotify / Apple Music / More as a 2x2 grid of equal buttons at every width */
 .release .btn-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
+}
+.release .btn-small {
+  text-align: center;
+  white-space: nowrap;
 }
 
 /* Sign-up */
@@ -862,7 +869,13 @@ body.home {
   margin-bottom: 15px;
 }
 
-@media (max-width: 900px) {
+/* Tablets: two release cards per row instead of one narrow column */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .releases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
   .releases {
     grid-template-columns: 1fr;
     max-width: 360px;

@@ -159,3 +159,119 @@ describe("Store header", () => {
     });
   });
 });
+
+describe("Layout at every width", () => {
+  const LEGAL = [
+    "accessibility-statement",
+    "contact",
+    "cookie-policy",
+    "copyright-notice",
+    "disclaimer",
+    "privacy-policy",
+    "shipping-policy",
+    "terms-and-conditions",
+  ].map(page => `/legal/${page}.html`);
+  const ALL_PAGES = [
+    "/",
+    "/store/",
+    "/store/product.html?key=product_421296994",
+    "/store/cart.html",
+    "/store/order-status.html",
+    "/store/success.html?session_id=cs_test_layout",
+    "/betterpartofme/",
+    "/listen/",
+    "/poppunkbangers/",
+    "/404.html",
+    ...LEGAL,
+  ];
+
+  // Number of text lines an element's content wraps onto
+  const textLines = el => {
+    const range = el.ownerDocument.createRange();
+    range.selectNodeContents(el);
+    const rows = [];
+    [...range.getClientRects()]
+      .filter(r => r.width > 0 && r.height > 0)
+      .map(r => Math.round(r.top + r.height / 2))
+      .sort((a, b) => a - b)
+      .forEach(mid => {
+        if (!rows.length || mid - rows[rows.length - 1] > 6) rows.push(mid);
+      });
+    return rows.length;
+  };
+  const expectOneLine = ($els, label) =>
+    [...$els].forEach(el => expect(textLines(el), `${label}: "${el.textContent.trim()}"`).to.eq(1));
+
+  [320, 375, 768, 1440].forEach(width => {
+    it(`no page scrolls sideways at ${width}px`, () => {
+      cy.viewport(width, 800);
+      cy.intercept("GET", "**/api/order-details*", { statusCode: 404, body: {} });
+      ALL_PAGES.forEach(path => {
+        cy.visitWith(path, { cart: CART });
+        cy.get("body").should("be.visible");
+        expectNoHorizontalOverflow(path);
+      });
+    });
+  });
+
+  [320, 375].forEach(width => {
+    it(`keeps product, cart and release buttons on one line at ${width}px`, () => {
+      cy.viewport(width, 800);
+
+      cy.visitWith("/store/product.html?key=product_421296994");
+      cy.get("[data-testid='product-title']").should("be.visible");
+      cy.get(".product-nav-buttons .btn")
+        .should("have.length", 2)
+        .then($btns => {
+          expectOneLine($btns, "product button");
+          // Stacked full width on phones
+          expect($btns[1].getBoundingClientRect().top).to.be.greaterThan($btns[0].getBoundingClientRect().bottom - 1);
+        });
+
+      cy.visitWith("/store/cart.html", { cart: CART });
+      cy.get("[data-testid='cart-item']").should("be.visible");
+      cy.get("#checkout-btn, .cart-action-btn")
+        .should("have.length", 2)
+        .then($btns => expectOneLine($btns, "cart button"));
+
+      cy.visitWith("/");
+      cy.get(".release .btn-row").should("have.length.at.least", 1);
+      cy.get(".release .btn-row").each($row => {
+        const btns = [...$row[0].children];
+        expect(btns, "four release buttons").to.have.length(4);
+        expect(new Set(btns.map(b => Math.round(b.getBoundingClientRect().top))).size, "2x2 grid").to.eq(2);
+        expect(new Set(btns.map(b => Math.round(b.getBoundingClientRect().width))).size, "equal widths").to.eq(1);
+        expectOneLine(btns, "release button");
+      });
+    });
+  });
+
+  it("shows the Out now releases two per row at 768px", () => {
+    cy.viewport(768, 1024);
+    cy.visitWith("/");
+    cy.get(".release").then($cards => {
+      const tops = [...$cards].map(c => Math.round(c.getBoundingClientRect().top));
+      expect(tops[0]).to.eq(tops[1]);
+      expect(tops[2]).to.be.greaterThan(tops[0]);
+    });
+  });
+
+  it("centres the store/legal header logo on phones", () => {
+    cy.viewport(320, 640);
+    ["/store/cart.html", "/legal/contact.html", "/store/order-status.html"].forEach(path => {
+      cy.visitWith(path);
+      cy.get("#navbarMain img.brand").should($img => {
+        const r = $img[0].getBoundingClientRect();
+        // clientWidth excludes a classic (non-overlay) scrollbar, e.g. on the Linux CI runner
+        const contentWidth = $img[0].ownerDocument.documentElement.clientWidth;
+        expect(r.left, `${path} logo left`).to.be.at.least(16);
+        expect(contentWidth - r.right, `${path} logo right`).to.be.closeTo(r.left, 1);
+      });
+    });
+  });
+
+  it("left-aligns legal section headings", () => {
+    cy.visitWith("/legal/privacy-policy.html");
+    cy.get("h2").first().should("have.css", "text-align", "left");
+  });
+});

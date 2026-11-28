@@ -4,10 +4,34 @@
 
 import { formatUSD } from "../../js/money.js";
 import { getVariantIdForColorSize } from "./utils/fixtures/product-utilities.js";
-import { COUNTRY_NAMES, getCountryName, sortCountries } from "../../js/allowed-countries.js";
+import { COUNTRY_NAMES, sortCountries } from "../../js/allowed-countries.js";
 
 let products = [];
 let countryCodes = [];
+// Names from /api/shipping-countries, keyed by code
+let apiCountryNames = {};
+let regionNames = null;
+try {
+  regionNames =
+    typeof Intl !== "undefined" && Intl.DisplayNames ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
+} catch {
+  regionNames = null;
+}
+
+// The name shown everywhere (dropdown, "Shipping to …", messages): API name, then our list, then the
+// browser's English region name, then the code
+function getCountryName(code) {
+  if (!code) return "";
+  if (apiCountryNames[code]) return apiCountryNames[code];
+  if (COUNTRY_NAMES[code]) return COUNTRY_NAMES[code];
+  try {
+    const name = regionNames && regionNames.of(code);
+    if (name && name !== code) return name;
+  } catch {
+    // Invalid region code
+  }
+  return code;
+}
 let isCheckingOut = false;
 let currentShippingCost = null;
 let shippingCalculationTimeout = null;
@@ -68,6 +92,10 @@ async function loadCountries() {
         const data = await response.json();
         if (data.countries && Array.isArray(data.countries)) {
           countryCodes = data.countries.map(c => c.code);
+          apiCountryNames = {};
+          data.countries.forEach(c => {
+            if (c.code && typeof c.name === "string" && c.name.trim()) apiCountryNames[c.code] = c.name.trim();
+          });
           populateCountrySelect();
           return;
         }
@@ -90,8 +118,8 @@ function populateCountrySelect() {
   const select = document.getElementById("shipping-country");
   if (!select) return;
 
-  // Sort countries with priority at top
-  const sorted = sortCountries(countryCodes);
+  // Priority countries first, then alphabetical by the name shown
+  const sorted = sortCountries(countryCodes, getCountryName);
 
   // Add all countries as options
   sorted.forEach(code => {
@@ -192,19 +220,22 @@ function getCartVariantItems() {
     .filter(item => item !== null);
 }
 
-function isUnsupportedDestination(apiError) {
-  const message = String(apiError || "").toLowerCase();
-  return (
-    message.includes("shipping to this country") ||
-    message.includes("has been disabled") ||
-    message.includes("is not supported")
-  );
-}
+const SHIPPING_UNAVAILABLE_PHRASES = [
+  "shipping to this country",
+  "has been disabled",
+  "is not supported",
+  "can't ship",
+  "not possible",
+  "carrier restrictions",
+];
 
-function getShippingErrorMessage(apiError) {
-  return isUnsupportedDestination(apiError)
-    ? "We can't ship to this country."
-    : "Shipping will be calculated at checkout.";
+// The API's "unavailable" code, or Printful's wording for a destination it won't ship to
+function isUnsupportedDestination(apiError, code) {
+  if (code === "SHIPPING_UNAVAILABLE") return true;
+  const message = String(apiError || "")
+    .toLowerCase()
+    .replace(/[\u2018\u2019]/g, "'");
+  return SHIPPING_UNAVAILABLE_PHRASES.some(phrase => message.includes(phrase));
 }
 
 function setShippingUnavailable(value) {
@@ -266,19 +297,23 @@ async function calculateShippingEstimate(country) {
 
     if (requestId !== shippingRequestId) return;
 
-    if (!response.ok) {
+    // SHIPPING_UNAVAILABLE may come with any status, so check it before response.ok
+    if (!response.ok || data.code === "SHIPPING_UNAVAILABLE") {
       const apiError = data.error || data.message;
       console.warn(`API error (POST /api/calculate-shipping): ${response.status} - ${apiError}`);
       currentShippingCost = null;
 
-      const isBadCartData = /quantity for variant|must have a variant_id/i.test(apiError || "");
+      const unavailable = isUnsupportedDestination(apiError, data.code);
+      const isBadCartData = !unavailable && /quantity for variant|must have a variant_id/i.test(apiError || "");
       if (isBadCartData) {
         console.error("Shipping estimate rejected cart data:", apiError, items);
         updateShippingEstimateDisplay();
       } else {
-        updateShippingEstimateDisplay(getShippingErrorMessage(apiError));
+        updateShippingEstimateDisplay(
+          unavailable ? "We can't ship to this country." : "Shipping will be calculated at checkout."
+        );
       }
-      setShippingUnavailable(isUnsupportedDestination(apiError));
+      setShippingUnavailable(unavailable);
       return;
     }
 
@@ -706,8 +741,12 @@ async function proceedToCheckout() {
         `API error (POST /api/create-checkout-session): ${response.status} - ${data.error || data.message}`
       );
 
-      // Handle specific error cases
-      if (response.status === 422 && data.code === "unsupported_destination") {
+      // Destination refused (400 SHIPPING_UNAVAILABLE, or the older 422 unsupported_destination). Always our own
+      // short message: Printful's error text can be long and lists countries.
+      const cannotShip =
+        (response.status === 422 && data.code === "unsupported_destination") ||
+        (response.status === 400 && data.code === "SHIPPING_UNAVAILABLE");
+      if (cannotShip) {
         const countryName = getCountryName(countrySelect.value);
         showCheckoutError(
           `We're not able to ship to ${countryName} right now. Try another destination, or email us and we'll see what we can do.`
@@ -721,6 +760,8 @@ async function proceedToCheckout() {
       countrySelect.disabled = false;
       checkoutBtn.disabled = false;
       checkoutBtn.textContent = originalText;
+      // Keep checkout blocked until another country is chosen
+      if (cannotShip) setShippingUnavailable(true);
       return;
     }
 

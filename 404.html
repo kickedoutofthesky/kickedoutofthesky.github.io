@@ -7,7 +7,14 @@
     <meta name="description" content="The page you're looking for doesn't exist. Return to Kicked Out Of The Sky." />
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/img/star-64.ico" />
+    <link rel="stylesheet" href="/css/theme.css" />
     <style>
+      /* Matches the homepage: black background, the site's heading/body fonts, accent buttons */
+      :root {
+        --font-head: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      }
+
       * {
         margin: 0;
         padding: 0;
@@ -15,9 +22,9 @@
       }
 
       body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
-        color: #e0e0e0;
+        font-family: var(--font-body);
+        background: #0b0b0b;
+        color: #f4f1ea;
         min-height: 100vh;
         display: flex;
         align-items: center;
@@ -27,118 +34,104 @@
 
       .container {
         text-align: center;
-        max-width: 600px;
-        animation: fadeIn 0.6s ease-in;
+        max-width: 560px;
+        width: 100%;
       }
 
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
+      .logo img {
+        height: 48px;
+        margin-bottom: 24px;
+        /* The favicon star is black; show it white on the dark page */
+        filter: invert(1);
       }
 
       .error-code {
-        font-size: 120px;
+        font-family: var(--font-head);
+        font-size: clamp(5rem, 22vw, 8rem);
         font-weight: 700;
-        color: #ff6b6b;
-        margin-bottom: 10px;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        line-height: 1;
+        color: var(--accent);
+        margin-bottom: 12px;
       }
 
       .error-title {
-        font-size: 32px;
-        font-weight: 600;
-        margin-bottom: 20px;
-        color: #ffffff;
+        font-family: var(--font-head);
+        font-size: clamp(1.4rem, 6vw, 2rem);
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
       }
 
       .error-message {
-        font-size: 16px;
+        font-size: 1rem;
         line-height: 1.6;
-        margin-bottom: 40px;
-        color: #b0b0b0;
+        color: #a9a59c;
+        margin-bottom: 32px;
       }
 
       .action-buttons {
         display: flex;
         flex-direction: column;
         gap: 12px;
+        max-width: 320px;
+        margin: 0 auto;
       }
 
       .btn {
-        display: inline-block;
-        padding: 12px 30px;
-        border-radius: 4px;
-        font-size: 16px;
-        font-weight: 500;
+        display: block;
+        min-height: 48px;
+        padding: 14px 28px;
+        border: 2px solid var(--accent);
+        border-radius: 2px;
+        font-family: var(--font-head);
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
         text-decoration: none;
-        transition: all 0.3s ease;
-        cursor: pointer;
-        border: none;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease,
+          border-color 0.2s ease;
       }
 
       .btn-primary {
-        background-color: #16a34a;
-        color: white;
+        background: var(--accent);
+        color: var(--accent-contrast);
       }
 
       .btn-primary:hover {
-        background-color: #15803d;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
       }
 
       .btn-secondary {
-        background-color: transparent;
-        color: #60a5fa;
-        border: 2px solid #60a5fa;
+        background: transparent;
+        border-color: #f4f1ea;
+        color: #f4f1ea;
       }
 
       .btn-secondary:hover {
-        background-color: rgba(96, 165, 250, 0.1);
-        border-color: #93c5fd;
-        color: #93c5fd;
+        border-color: var(--accent-hover);
+        color: var(--accent-hover);
+      }
+
+      .btn:focus-visible {
+        outline: 2px solid var(--accent-2);
+        outline-offset: 3px;
       }
 
       .suggestion {
-        margin-top: 50px;
-        padding-top: 30px;
-        border-top: 1px solid rgba(224, 224, 224, 0.1);
-        font-size: 14px;
-        color: #888;
+        margin-top: 40px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.9rem;
+        color: #a9a59c;
       }
 
-      .logo {
-        margin-bottom: 30px;
-      }
-
-      .logo img {
-        height: 60px;
-        opacity: 0.8;
-      }
-
-      @media (max-width: 600px) {
-        .error-code {
-          font-size: 80px;
-        }
-
-        .error-title {
-          font-size: 24px;
-        }
-
-        .error-message {
-          font-size: 14px;
-        }
-
-        .btn {
-          padding: 10px 20px;
-          font-size: 14px;
-        }
+      .suggestion a {
+        color: var(--accent-hover);
       }
     </style>
     <script src="/js/meta-pixel.js"></script>
@@ -165,11 +158,9 @@
       </div>
 
       <div class="suggestion">
-        <p>
-          If you believe this is an error, please
-          <a href="/" style="color: #60a5fa">contact us</a>
-          .
-        </p>
+        <!-- prettier-ignore: reflowing would put a space between the link and the full stop -->
+        <!-- prettier-ignore -->
+        <p>If you believe this is an error, please <a href="/legal/contact.html">contact us</a>.</p>
       </div>
     </div>
   </body>

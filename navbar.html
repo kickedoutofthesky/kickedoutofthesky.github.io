@@ -19,6 +19,16 @@
       }
       #navbarMain .container-fluid img.brand {
         max-height: 35px !important;
+        /* ui.css gives .brand 20px margins and store CSS shifts the container; centre it within the padding */
+        margin: 0 auto !important;
+      }
+      #navbarMain .container-fluid {
+        margin: 0 !important;
+        width: 100%;
+      }
+      #navbarMain .container-fluid > a {
+        justify-content: center;
+        width: 100%;
       }
       #navbarMain .nav {
         justify-content: center !important;
