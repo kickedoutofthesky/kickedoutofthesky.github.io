@@ -136,7 +136,7 @@ main {
 
 .product-price {
   font-size: 1.2rem;
-  color: #ffffff;
+  color: var(--accent);
   font-weight: bold;
   margin-bottom: 10px;
 }

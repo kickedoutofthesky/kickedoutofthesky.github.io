@@ -122,6 +122,74 @@
         }
       }
 
+      /* Phones: the price / stepper / total / bin row stays on one line (it wrapped at 320-430px) */
+      @media (max-width: 767px) {
+        #cart-items {
+          padding: 0;
+        }
+
+        #cart-items > div {
+          padding: 12px !important;
+          gap: 12px !important;
+        }
+
+        #cart-items .cart-item-qty-row {
+          flex-wrap: nowrap;
+          gap: 4px;
+          font-size: 0.85rem;
+        }
+
+        #cart-items .cart-price {
+          white-space: nowrap;
+        }
+
+        #cart-items .cart-qty-btn {
+          width: 36px !important;
+          height: 36px !important;
+          flex: none;
+        }
+
+        #cart-items .cart-qty-input {
+          width: 32px !important;
+          height: 36px;
+          padding: 0 !important;
+          flex: none;
+        }
+
+        #cart-items .cart-item-line-total {
+          gap: 4px !important;
+          flex: none;
+        }
+
+        #cart-items .cart-remove-btn {
+          width: 36px;
+          height: 36px;
+          padding: 0 !important;
+          flex: none;
+        }
+      }
+
+      /* Smallest phones: a little less page/card padding and tighter gaps; buttons stay 36x36 */
+      @media (max-width: 360px) {
+        #main-content > .container {
+          padding-left: 12px;
+          padding-right: 12px;
+        }
+
+        #cart-items > div {
+          padding: 8px !important;
+        }
+
+        #cart-items .cart-item-qty-row,
+        #cart-items .cart-item-line-total {
+          gap: 3px !important;
+        }
+
+        #cart-items .cart-qty-input {
+          width: 28px !important;
+        }
+      }
+
       @media (min-width: 1000px) {
         .cart-container {
           display: flex;
@@ -401,7 +469,7 @@
     <script src="../js/navbar-loader.js?v=20261026130000"></script>
     <script src="js/cart.js"></script>
     <script src="js/cart-notification.js"></script>
-    <script type="module" src="js/cart-display.js?v=20261128005000"></script>
+    <script type="module" src="js/cart-display.js?v=20261128084500"></script>
     <script src="../js/analytics.js"></script>
     <script src="../js/cookie-consent.js"></script>
     <script src="../js/click-ids.js"></script>
