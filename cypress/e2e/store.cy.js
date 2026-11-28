@@ -22,6 +22,16 @@ describe("Store", () => {
       cy.visitWith("/store/");
     });
 
+    it("shows every card price in the accent colour", function () {
+      cy.accentRgb().then(accent => {
+        cy.get(".product-price")
+          .should("have.length", this.products.length)
+          .each($price => {
+            expect(getComputedStyle($price[0]).color).to.equal(accent);
+          });
+      });
+    });
+
     it("renders a card for every product with title, price and image", function () {
       cy.get("[data-testid='product-card']").should("have.length", this.products.length);
 
