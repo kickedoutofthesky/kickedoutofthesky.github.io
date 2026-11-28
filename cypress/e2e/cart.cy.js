@@ -358,6 +358,49 @@ describe("Cart page", () => {
     });
   });
 
+  describe("Item row on phones", () => {
+    [320, 375, 393, 430].forEach(width => {
+      it(`keeps price, stepper, line total and bin on one line at ${width}px`, () => {
+        cy.viewport(width, 800);
+        // A $50 hoodie x 10 gives the widest realistic line total ($500.00)
+        cy.visitWith("/store/cart.html", {
+          cart: [{ productKey: "product_492437437", color: "Black", size: "L", quantity: 10 }],
+        });
+        cy.get("[data-testid='cart-item']").should("be.visible");
+        cy.document().should(doc => {
+          const row = doc.querySelector(".cart-item-qty-row");
+          const parts = [
+            ...row.querySelectorAll(
+              "[data-testid='item-price'], .cart-qty-btn, [data-testid='quantity-input'], [data-testid='item-line-total'], [data-testid='remove-item']"
+            ),
+          ];
+          expect(parts, "row parts").to.have.length(6);
+          const rowRect = row.getBoundingClientRect();
+          const mids = parts.map(p => {
+            const r = p.getBoundingClientRect();
+            return r.top + r.height / 2;
+          });
+          expect(Math.max(...mids) - Math.min(...mids), "one line").to.be.below(4);
+          parts.forEach(p =>
+            expect(p.getBoundingClientRect().right, "inside the row").to.be.at.most(rowRect.right + 0.5)
+          );
+          expect(row.scrollWidth, "row content fits").to.be.at.most(row.clientWidth + 1);
+          [...row.querySelectorAll(".cart-qty-btn, [data-testid='remove-item']")].forEach(b => {
+            const r = b.getBoundingClientRect();
+            expect(Math.min(r.width, r.height), "tap target").to.be.at.least(36);
+          });
+          expect(doc.documentElement.scrollWidth, "no horizontal scroll").to.be.at.most(
+            doc.documentElement.clientWidth + 1
+          );
+        });
+        cy.get("[data-testid='item-line-total']").should("have.text", "$500.00");
+        // The stepper still works
+        cy.get(".cart-qty-btn").first().click();
+        cy.get("[data-testid='quantity-input']").should("have.value", "9");
+      });
+    });
+  });
+
   describe("Checkout button state", () => {
     const COUNTRY_MESSAGE = "Choose a shipping country";
     const TERMS_MESSAGE = "Please tick to agree to the terms";
