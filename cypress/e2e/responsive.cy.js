@@ -262,8 +262,10 @@ describe("Layout at every width", () => {
       cy.visitWith(path);
       cy.get("#navbarMain img.brand").should($img => {
         const r = $img[0].getBoundingClientRect();
+        // clientWidth excludes a classic (non-overlay) scrollbar, e.g. on the Linux CI runner
+        const contentWidth = $img[0].ownerDocument.documentElement.clientWidth;
         expect(r.left, `${path} logo left`).to.be.at.least(16);
-        expect(320 - r.right, `${path} logo right`).to.be.closeTo(r.left, 1);
+        expect(contentWidth - r.right, `${path} logo right`).to.be.closeTo(r.left, 1);
       });
     });
   });
