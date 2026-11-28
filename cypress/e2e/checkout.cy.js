@@ -271,6 +271,36 @@ describe("Checkout", () => {
       "have.text",
       "We're not able to ship to Canada right now. Try another destination, or email us and we'll see what we can do."
     );
+    cy.get("#checkout-btn").should("be.disabled");
+  });
+
+  it("explains and blocks checkout when the destination can't be shipped to (400 SHIPPING_UNAVAILABLE)", () => {
+    const printfulText =
+      "Shipping to this destination is not possible due to carrier restrictions. Supported countries: " +
+      "Albania, Andorra, Argentina, Australia, Austria, Belgium, Brazil, Bulgaria, Canada, Chile, …";
+    cy.intercept("POST", "**/api/create-checkout-session", {
+      statusCode: 400,
+      body: { code: "SHIPPING_UNAVAILABLE", error: printfulText },
+    }).as("createSession");
+
+    readyCartForCheckout([{ ...TEE, quantity: 1 }], "CA");
+    cy.get("#checkout-btn").click();
+    cy.wait("@createSession");
+
+    // Our own short message, never the API's text
+    cy.get("#checkout-error-text").should(
+      "have.text",
+      "We're not able to ship to Canada right now. Try another destination, or email us and we'll see what we can do."
+    );
+    cy.get("#checkout-error").should("not.contain", "Supported countries").and("not.contain", "carrier restrictions");
+    cy.get("#checkout-btn").should("be.disabled").and("contain", "Proceed to Checkout");
+    cy.get("@createSession.all").should("have.length", 1);
+
+    // Choosing another country unblocks it
+    cy.openShippingCountry();
+    cy.get("#shipping-country").select("US");
+    cy.get("#checkout-error").should("not.be.visible");
+    cy.get("#checkout-btn").should("not.be.disabled");
   });
 
   it("falls back to a generic message when the error response has no message", () => {

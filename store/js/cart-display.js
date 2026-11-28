@@ -741,8 +741,12 @@ async function proceedToCheckout() {
         `API error (POST /api/create-checkout-session): ${response.status} - ${data.error || data.message}`
       );
 
-      // Handle specific error cases
-      if (response.status === 422 && data.code === "unsupported_destination") {
+      // Destination refused (400 SHIPPING_UNAVAILABLE, or the older 422 unsupported_destination). Always our own
+      // short message: Printful's error text can be long and lists countries.
+      const cannotShip =
+        (response.status === 422 && data.code === "unsupported_destination") ||
+        (response.status === 400 && data.code === "SHIPPING_UNAVAILABLE");
+      if (cannotShip) {
         const countryName = getCountryName(countrySelect.value);
         showCheckoutError(
           `We're not able to ship to ${countryName} right now. Try another destination, or email us and we'll see what we can do.`
@@ -756,6 +760,8 @@ async function proceedToCheckout() {
       countrySelect.disabled = false;
       checkoutBtn.disabled = false;
       checkoutBtn.textContent = originalText;
+      // Keep checkout blocked until another country is chosen
+      if (cannotShip) setShippingUnavailable(true);
       return;
     }
 
