@@ -79,8 +79,7 @@ describe("Server OG Tag Injection", () => {
     const res = await httpGet("/store/index.html");
     expect(res.status).toBe(200);
     expect(res.body).toContain('content="Merch - Kicked Out Of The Sky"');
-    // Default OG image should be first product's front image
-    expect(res.body).toContain("Unisex%20Tee%20w%20Color%20Block%20Graphic");
+    expect(res.body).toContain("og-merch-singles-long-sleeve-1200x630.jpg");
   });
 
   test("should inject tees OG tags when ?type=tees", async () => {
