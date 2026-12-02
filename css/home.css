@@ -1047,6 +1047,15 @@ body.home {
   }
   .hero-text > .social-row {
     margin-top: 10px;
+    flex-wrap: nowrap;
+  }
+  /* Seven icons: let each shrink (down to ~38px) so they stay on one line on narrow phones */
+  .hero-text > .social-row li {
+    flex: 0 1 44px;
+    min-width: 0;
+  }
+  .hero-text > .social-row a {
+    width: 100%;
   }
 }
 @media (max-width: 360px) and (orientation: portrait) {
@@ -1054,7 +1063,6 @@ body.home {
     gap: 2px;
   }
   .hero-text > .social-row a {
-    width: 42px;
     height: 42px;
     font-size: 1.15rem;
   }

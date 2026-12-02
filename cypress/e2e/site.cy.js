@@ -143,6 +143,9 @@ describe("Main site", () => {
         cy.get("#hero .hero-actions a").should("have.length", 1);
         cy.get("#heroCta").should("have.attr", "href", NOT_ALONE_URL).and("have.text", "Pre-save");
         cy.get("#hero .social-row a").should("have.length.at.least", 5);
+        cy.get("#hero .social-row a[aria-label='Discord']")
+          .should("have.attr", "href", "https://www.kickedoutofthesky.com/discord")
+          .and("have.attr", "target", "_blank");
         cy.get("#countdown").should("be.visible");
         tickerText().should("include", "NOT ALONE \u2736 OUT 11.12.2026 \u2736 PRE-SAVE NOW \u2736");
       });
@@ -389,14 +392,20 @@ describe("Main site", () => {
 
     it("lists social and streaming links in the footer, opening in a new tab safely", () => {
       cy.visitWith("/");
-      ["instagram.com", "facebook.com", "tiktok.com", "youtube.com", "open.spotify.com", "music.apple.com"].forEach(
-        host => {
-          cy.get(`footer a[href*='${host}']`)
-            .should("have.attr", "target", "_blank")
-            .and("have.attr", "rel")
-            .and("include", "noopener");
-        }
-      );
+      [
+        "instagram.com",
+        "facebook.com",
+        "tiktok.com",
+        "youtube.com",
+        "open.spotify.com",
+        "music.apple.com",
+        "kickedoutofthesky.com/discord",
+      ].forEach(host => {
+        cy.get(`footer a[href*='${host}']`)
+          .should("have.attr", "target", "_blank")
+          .and("have.attr", "rel")
+          .and("include", "noopener");
+      });
     });
 
     it("gives every image alt text and every link an accessible name", () => {
