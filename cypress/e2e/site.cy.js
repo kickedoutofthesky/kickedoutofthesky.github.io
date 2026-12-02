@@ -62,7 +62,7 @@ describe("Main site", () => {
       cy.get("link[rel='icon']").should("have.attr", "href", "/img/star-64.ico");
       cy.get("meta[property='og:title']").should("have.attr", "content").and("eq", "Kicked Out Of The Sky");
       const DESCRIPTION =
-        "Pop punk from LA-born, Lisbon-based Matt Bachman. New single Not Alone out December 11 — pre-save now.";
+        "Pop punk from Los Angeles songwriter Matt Bachman. New single Not Alone out December 11 — pre-save now.";
       cy.get("meta[name='description']").should("have.attr", "content", DESCRIPTION);
       cy.get("meta[name='keywords']")
         .should("have.attr", "content")
