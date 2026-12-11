@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kicked Out Of The Sky — Not Alone</title>
+    <meta
+      name="description"
+      content="Pre-save Not Alone, the new single from Kicked Out Of The Sky. Out December 11."
+    />
+
+    <!-- Link previews -->
+    <meta property="og:type" content="music.song" />
+    <meta property="og:site_name" content="Kicked Out Of The Sky" />
+    <meta property="og:title" content="Kicked Out Of The Sky — Not Alone" />
+    <meta property="og:description" content="The new single, out December 11. Pre-save it now." />
+    <meta property="og:url" content="https://www.kickedoutofthesky.com/notalone/" />
+    <meta property="og:image" content="https://www.kickedoutofthesky.com/img/not-alone-share-card-1200x628.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="628" />
+    <meta
+      property="og:image:alt"
+      content="Not Alone cover art: a glowing chandelier over a string-lit street at night"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kicked Out Of The Sky — Not Alone" />
+    <meta name="twitter:description" content="The new single, out December 11. Pre-save it now." />
+    <meta name="twitter:image" content="https://www.kickedoutofthesky.com/img/not-alone-share-card-1200x628.jpg" />
+    <meta name="robots" content="noindex, follow" />
+
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://analytics.tiktok.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://facebook.com https://www.facebook.com https://connect.facebook.net https://analytics.tiktok.com https://analytics-ipv6.tiktok.com; font-src 'self'"
+    />
+
+    <link rel="icon" href="/img/star-64.ico" />
+    <link rel="stylesheet" href="/css/theme.css" />
+
+    <style>
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #000;
+        color: #f2f2f2;
+        font-family: "Helvetica Neue", Arial, sans-serif;
+      }
+      main {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        padding: 32px 20px 120px;
+        box-sizing: border-box;
+        text-align: center;
+      }
+      .cover {
+        width: min(78vw, 360px);
+        height: auto;
+        aspect-ratio: 1 / 1;
+        border-radius: 6px;
+        box-shadow: 0 10px 40px rgba(254, 80, 0, 0.35);
+        display: block;
+      }
+      .artist {
+        margin: 6px 0 0;
+        font-size: 14px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #bdbdbd;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(34px, 9vw, 52px);
+        line-height: 1.05;
+      }
+      .date {
+        margin: 0;
+        font-size: 16px;
+        color: #fe7a3d;
+        font-weight: 700;
+      }
+      .pitch {
+        margin: 0;
+        max-width: 26em;
+        font-size: 16px;
+        line-height: 1.5;
+        color: #d6d6d6;
+      }
+      .cta {
+        display: inline-block;
+        min-width: 240px;
+        padding: 16px 28px;
+        border-radius: 999px;
+        background: #fe5000;
+        color: #fff;
+        font-size: 18px;
+        font-weight: 700;
+        text-decoration: none;
+        box-sizing: border-box;
+      }
+      .cta:hover,
+      .cta:focus-visible {
+        background: #ff6a24;
+      }
+      .cta:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+      }
+      .hint {
+        margin: -6px 0 0;
+        font-size: 13px;
+        color: #9a9a9a;
+      }
+      .home {
+        font-size: 13px;
+        color: #9a9a9a;
+      }
+      .home a {
+        color: #9a9a9a;
+      }
+    </style>
+
+    <!-- Use the pixel that the ad account and Feature.fm use, so page clicks and pre-saves land on one pixel -->
+    <script>
+      window.META_PIXEL_ID = "1985329649108527";
+    </script>
+    <script src="/js/meta-pixel.js"></script>
+    <script src="/js/tiktok-pixel.js"></script>
+  </head>
+  <body>
+    <main>
+      <img
+        class="cover"
+        src="/img/not-alone-cover-800.jpg"
+        width="800"
+        height="800"
+        alt="Not Alone cover art: a glowing chandelier over a string-lit street at night"
+      />
+      <p class="artist">Kicked Out Of The Sky</p>
+      <h1>Not Alone</h1>
+      <p class="date" id="na-date">New single · Out December 11</p>
+      <p class="pitch">
+        For anyone walking around with anxiety, feeling judged or walking a tightrope every day. You're not alone.
+      </p>
+      <a class="cta not-alone-btn" id="na-cta" href="https://listen.kickedoutofthesky.com/notalone">
+        Pre-save Not Alone
+      </a>
+      <p class="hint" id="na-hint">Spotify, Apple Music and more</p>
+      <p class="home"><a href="https://www.kickedoutofthesky.com/">kickedoutofthesky.com</a></p>
+    </main>
+
+    <script src="/js/not-alone-button.js"></script>
+    <script>
+      (function () {
+        var cta = document.getElementById("na-cta");
+        var released = typeof NOT_ALONE_RELEASE_DATE !== "undefined" && new Date() >= NOT_ALONE_RELEASE_DATE;
+        if (released) {
+          document.getElementById("na-date").textContent = "New single · Out now";
+        }
+
+        // Carry ad/attribution params through to the Feature.fm link.
+        try {
+          var keep = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "ttclid"];
+          var here = new URLSearchParams(location.search);
+          var out = new URL(cta.href);
+          keep.forEach(function (k) {
+            if (here.has(k)) out.searchParams.set(k, here.get(k));
+          });
+          cta.href = out.toString();
+        } catch (e) {}
+
+        // Fire a tracked event only when the fan taps the button (never on page load).
+        cta.addEventListener("click", function (ev) {
+          var consented = false;
+          try {
+            consented = localStorage.getItem("cookie_consent") === "accepted";
+          } catch (e) {}
+          var label = released ? "Not Alone listen click" : "Not Alone pre-save click";
+          var tracked = false;
+          if (consented && typeof window.fbq === "function") {
+            window.fbq("track", "Lead", { content_name: label });
+            tracked = true;
+          }
+          if (consented && window.ttq && typeof window.ttq.track === "function") {
+            window.ttq.track("ClickButton", { content_name: label });
+            tracked = true;
+          }
+          if (tracked) {
+            // Give the beacons a moment to send before leaving the page.
+            ev.preventDefault();
+            var dest = cta.href;
+            setTimeout(function () {
+              location.href = dest;
+            }, 400);
+          }
+        });
+      })();
+    </script>
+    <script src="/js/cookie-consent.js"></script>
+    <script src="/js/click-ids.js"></script>
+  </body>
+</html>
