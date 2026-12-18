@@ -4,6 +4,13 @@
 echo "🔍 Running lint-staged (prettier + eslint)..."
 npx lint-staged
 
+# Re-version local JS/CSS references when assets change (stops stale caches after deploys)
+if git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)navbar\.html$|\.(js|css)$' | grep -qv '^node_modules/'; then
+  echo ""
+  echo "🔖 Versioning local assets..."
+  npm run version-assets --silent | tee /dev/stderr | grep '^  ' | while read -r file; do git add "$file"; done
+fi
+
 echo ""
 echo "🧪 Running tests..."
 npm test -- --passWithNoTests

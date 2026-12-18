@@ -6,7 +6,7 @@
 async function loadNavbar() {
   try {
     // Fetch the navbar template from root directory
-    const response = await fetch("/navbar.html?v=20261026130000");
+    const response = await fetch("/navbar.html?v=285cb569ae");
     if (!response.ok) throw new Error("Failed to load navbar");
 
     let navbarHtml = await response.text();

@@ -88,7 +88,7 @@ describe("Release pages", () => {
         .should(html => {
           expect(html).to.include(`<meta http-equiv="refresh" content="0;url=${FAN_LINK}" />`);
           expect(html).to.include(`<a href="${FAN_LINK}"`);
-          expect(html).to.include('<script src="/js/meta-pixel.js"></script>');
+          expect(html).to.match(/<script src="\/js\/meta-pixel\.js(\?v=[0-9a-f]{10})?"><\/script>/);
           expect(html).to.include("<title>Kicked Out Of The Sky — Listen</title>");
           expect(html).to.include('<meta name="robots" content="noindex, follow" />');
         });
@@ -116,8 +116,8 @@ describe("Release pages", () => {
           expect(html).to.include('<meta property="og:image:height" content="630" />');
           expect(html).to.include('<meta name="twitter:card" content="summary_large_image" />');
           expect(html).to.include('window.META_PIXEL_ID = "1091548463560589";');
-          expect(html).to.include('<script src="/js/meta-pixel.js"></script>');
-          expect(html).to.include('<script src="/js/cookie-consent.js"></script>');
+          expect(html).to.match(/<script src="\/js\/meta-pixel\.js(\?v=[0-9a-f]{10})?"><\/script>/);
+          expect(html).to.match(/<script src="\/js\/cookie-consent\.js(\?v=[0-9a-f]{10})?"><\/script>/);
           expect(html).to.include(`href="${PLAYLIST_URL}"`);
         });
     });
@@ -239,7 +239,7 @@ describe("Release pages", () => {
           expect(html).to.include(`<a href="${FAN_LINK}"`);
           expect(html).to.include("Listen to Better Part Of Me");
           expect(html).to.not.include("push.fm");
-          expect(html).to.include('<script src="/js/meta-pixel.js"></script>');
+          expect(html).to.match(/<script src="\/js\/meta-pixel\.js(\?v=[0-9a-f]{10})?"><\/script>/);
         });
     });
   });
