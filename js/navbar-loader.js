@@ -4,7 +4,7 @@
  */
 
 // Start the request straight away so the header is ready as soon as the DOM is
-const navbarRequest = fetch("/navbar.html?v=2f85ad8c6d").then(response => {
+const navbarRequest = fetch("/navbar.html?v=f35e071248").then(response => {
   if (!response.ok) throw new Error("Failed to load navbar");
   return response.text();
 });
