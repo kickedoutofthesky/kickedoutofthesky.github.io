@@ -19,6 +19,19 @@ body {
 }
 
 /* Category Filter Buttons */
+#category-filter {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #000;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #1a1a1a;
+}
+
 .filter-btn {
   background: transparent;
   color: #999;
@@ -1061,4 +1074,21 @@ textarea[aria-invalid="true"]:focus {
 
 .btn-warning:focus-visible {
   outline: 2px solid #fff !important;
+}
+
+/* Merch category filter: compact buttons so they fit on two rows on phones (must stay last to win) */
+@media (max-width: 576px) {
+  #category-filter {
+    gap: 6px;
+    padding: 8px 8px;
+  }
+
+  #category-filter .filter-btn {
+    padding: 6px 10px;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    min-width: 0;
+    min-height: 36px;
+    border-width: 1px !important;
+  }
 }
