@@ -4,17 +4,17 @@
 
   // Edit this object for the next single. The hero switches to the "after" texts at releaseAt.
   var RELEASE = {
-    releaseAt: "2026-12-11T00:00:00Z",
-    title: "NOT ALONE",
-    name: "Not Alone",
+    releaseAt: "2027-01-15T00:00:00Z",
+    title: "HAPPY EVER AFTER",
+    name: "Happy Ever After",
     labelBefore: "NEW SINGLE",
     labelAfter: "OUT NOW",
-    dateText: "OUT DECEMBER 11",
-    tickerBefore: "NOT ALONE \u2736 OUT 11.12.2026 \u2736 PRE-SAVE NOW \u2736",
-    tickerAfter: "NOT ALONE \u2736 OUT NOW \u2736",
+    dateText: "OUT JANUARY 15",
+    tickerBefore: "HAPPY EVER AFTER \u2736 OUT 15.01.2027 \u2736 PRE-SAVE NOW \u2736",
+    tickerAfter: "HAPPY EVER AFTER \u2736 OUT NOW \u2736",
     ctaBefore: "Pre-save",
     ctaAfter: "Listen",
-    ctaUrl: "https://listen.kickedoutofthesky.com/notalone",
+    ctaUrl: "https://listen.kickedoutofthesky.com/happyeverafter",
     hero: {
       horizontal: {
         webm: "img/video/hero-horizontal.webm",
