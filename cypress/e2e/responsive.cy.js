@@ -142,10 +142,19 @@ describe("Store header", () => {
           expect(rect.left, `${path} left`).to.be.at.least(0);
           expect(rect.right, `${path} right`).to.be.at.most(width);
         });
-        cy.get("#navbarMain .nav-link").each($link => {
+        cy.get("#navbarMain .nav-link:visible").each($link => {
           const lineHeight = parseFloat(getComputedStyle($link[0]).lineHeight) || 24;
           expect($link[0].getBoundingClientRect().height, `${path} link on one line`).to.be.below(lineHeight * 1.8);
         });
+        if (width < 768) {
+          // Phones: one row with logo, Cart icon and hamburger; Merch and Orders move into the menu
+          cy.get("#navbarMain .nav-link:visible").should("have.length", 1);
+          cy.get("#storeMenuToggle").should("be.visible");
+          cy.get("#navbarMain").should($nav => expect($nav[0].offsetHeight, `${path} navbar height`).to.be.below(80));
+        } else {
+          cy.get("#storeMenuToggle").should("not.be.visible");
+          cy.get("#navbarMain .nav-link:visible").should("have.length", 3);
+        }
       });
     });
   });
@@ -256,18 +265,46 @@ describe("Layout at every width", () => {
     });
   });
 
-  it("centres the store/legal header logo on phones", () => {
+  it("lays the store/legal header out in one row on phones: logo left, Cart and hamburger right", () => {
     cy.viewport(320, 640);
     ["/store/cart.html", "/legal/contact.html", "/store/order-status.html"].forEach(path => {
       cy.visitWith(path);
       cy.get("#navbarMain img.brand").should($img => {
-        const r = $img[0].getBoundingClientRect();
-        // clientWidth excludes a classic (non-overlay) scrollbar, e.g. on the Linux CI runner
+        const logo = $img[0].getBoundingClientRect();
+        const toggle = $img[0].ownerDocument.getElementById("storeMenuToggle").getBoundingClientRect();
+        const cart = $img[0].ownerDocument.querySelector("#navbarMain .nav-cart .nav-link").getBoundingClientRect();
         const contentWidth = $img[0].ownerDocument.documentElement.clientWidth;
-        expect(r.left, `${path} logo left`).to.be.at.least(16);
-        expect(contentWidth - r.right, `${path} logo right`).to.be.closeTo(r.left, 1);
+        expect(logo.left, `${path} logo left`).to.be.within(16, 24);
+        expect(logo.right, `${path} logo before Cart`).to.be.at.most(cart.left);
+        expect(cart.right, `${path} Cart before hamburger`).to.be.at.most(toggle.left + 1);
+        expect(toggle.right, `${path} hamburger inside the screen`).to.be.at.most(contentWidth);
+        expect(Math.abs(logo.top - toggle.top), `${path} one row`).to.be.below(toggle.height);
       });
     });
+  });
+
+  it("opens the phone menu over the page without moving the category bar, and closes it again", () => {
+    cy.viewport(375, 800);
+    cy.visitWith("/store/");
+    cy.get("[data-testid='product-card']").should("be.visible");
+    cy.get("#storeNav").should("not.be.visible");
+    cy.get("#category-filter").then($filter => {
+      const top = $filter[0].getBoundingClientRect().top;
+      cy.get("#storeMenuToggle").click().should("have.attr", "aria-expanded", "true");
+      cy.get("#storeNav a").then($links => {
+        expect([...$links].map(a => a.textContent.trim())).to.deep.equal([
+          "Music",
+          "Videos",
+          "Merch",
+          "Orders",
+          "Contact",
+        ]);
+      });
+      cy.get("#category-filter").should($f => expect($f[0].getBoundingClientRect().top).to.eq(top));
+    });
+    cy.get("body").type("{esc}");
+    cy.get("#storeNav").should("not.be.visible");
+    cy.get("#storeMenuToggle").should("have.attr", "aria-expanded", "false");
   });
 
   it("left-aligns legal section headings", () => {

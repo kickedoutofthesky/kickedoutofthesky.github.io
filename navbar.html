@@ -6,35 +6,141 @@
   <style>
     /* The navbar is in the page flow (sticky), so anything wider than the screen would scroll the page.
        The logo link and image may therefore shrink to fit (see the inline styles below). */
+    /* Hamburger menu (phones): hidden from 768px up, where the inline Merch / Cart / Orders row is used */
+    #navbarMain #storeMenuToggle,
+    #navbarMain #storeNav {
+      display: none;
+    }
     @media (max-width: 767px) {
       #navbarMain {
-        padding: 15px 20px !important;
+        padding: 10px 20px !important;
       }
+      #navbarMain.menu-open {
+        background-color: #050505 !important;
+      }
+      /* One row: logo left; Cart icon and hamburger right */
+      /* !important: store/assets/css/styles.css stacks nav .container-fluid with !important below 576px */
       #navbarMain .container-fluid {
-        flex-direction: column;
+        flex-direction: row !important;
         align-items: center !important;
-        justify-content: center !important;
-        flex-wrap: wrap !important;
-        gap: 10px !important;
-      }
-      #navbarMain .container-fluid img.brand {
-        max-height: 35px !important;
-        /* ui.css gives .brand 20px margins and store CSS shifts the container; centre it within the padding */
-        margin: 0 auto !important;
-      }
-      #navbarMain .container-fluid {
+        justify-content: space-between !important;
+        flex-wrap: nowrap !important;
+        gap: 8px !important;
         margin: 0 !important;
         width: 100%;
       }
       #navbarMain .container-fluid > a {
-        justify-content: center;
-        width: 100%;
+        flex: 0 1 auto;
+        min-width: 0;
+        width: auto !important;
+        margin: 0 !important;
+        justify-content: flex-start !important;
+      }
+      #navbarMain .container-fluid img.brand {
+        max-height: 35px !important;
+        /* ui.css gives .brand 20px margins and store CSS shifts the container */
+        margin: 0 !important;
       }
       #navbarMain .nav {
-        justify-content: center !important;
-        width: 100% !important;
-        flex-wrap: wrap !important;
-        gap: 20px !important;
+        margin-left: auto !important;
+        width: auto !important;
+        flex: none;
+        flex-wrap: nowrap !important;
+        justify-content: flex-end !important;
+        gap: 0 !important;
+        padding: 0 !important;
+      }
+      #navbarMain .nav-item:not(.nav-cart) {
+        display: none !important;
+      }
+      /* Keep the "Cart" text for screen readers, show only the icon and badge */
+      #navbarMain .nav-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      #navbarMain .nav-cart .nav-link {
+        font-size: 1.3rem !important;
+        padding: 8px 10px;
+        justify-content: center;
+      }
+      #navbarMain #cart-badge {
+        top: 2px !important;
+        right: 0 !important;
+      }
+      #navbarMain #storeMenuToggle {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0;
+        margin: 0 -10px 0 0;
+        background: none;
+        border: 0;
+        color: #fff;
+        cursor: pointer;
+      }
+      #navbarMain .store-menu-bars,
+      #navbarMain .store-menu-bars::before,
+      #navbarMain .store-menu-bars::after {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: currentColor;
+        content: "";
+        position: relative;
+        transition: transform 0.2s ease;
+      }
+      #navbarMain .store-menu-bars::before {
+        position: absolute;
+        top: -7px;
+      }
+      #navbarMain .store-menu-bars::after {
+        position: absolute;
+        top: 7px;
+      }
+      #navbarMain #storeMenuToggle[aria-expanded="true"] .store-menu-bars {
+        background: transparent;
+      }
+      #navbarMain #storeMenuToggle[aria-expanded="true"] .store-menu-bars::before {
+        transform: translateY(7px) rotate(45deg);
+      }
+      #navbarMain #storeMenuToggle[aria-expanded="true"] .store-menu-bars::after {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+      /* Overlays the page (absolute), so the sticky category bar below the navbar doesn't move */
+      #navbarMain #storeNav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        text-align: left;
+        background: #050505;
+        padding: 8px 20px 20px;
+      }
+      #navbarMain #storeNav.is-open {
+        display: flex;
+      }
+      #navbarMain #storeNav a {
+        padding: 14px 0;
+        font-family: var(--font-head, inherit);
+        font-size: 1.1rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: #fff;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      #navbarMain #storeNav a:hover,
+      #navbarMain #storeNav a:focus-visible {
+        color: var(--accent);
       }
     }
     @media (min-width: 768px) and (max-width: 991px) {
@@ -87,7 +193,7 @@
           Merch
         </a>
       </li>
-      <li class="nav-item" style="position: relative">
+      <li class="nav-item nav-cart" style="position: relative">
         <a
           class="nav-link"
           href="/store/cart.html"
@@ -102,7 +208,7 @@
           "
         >
           <i class="fas fa-shopping-cart"></i>
-          Cart
+          <span class="nav-label">Cart</span>
           <span
             id="cart-badge"
             data-testid="cart-count"
@@ -147,5 +253,15 @@
         </a>
       </li>
     </ul>
+    <button id="storeMenuToggle" type="button" aria-controls="storeNav" aria-expanded="false" aria-label="Toggle menu">
+      <span class="store-menu-bars" aria-hidden="true"></span>
+    </button>
+    <nav id="storeNav" aria-label="Main">
+      <a href="/#music">Music</a>
+      <a href="/#videos">Videos</a>
+      <a href="/store/index.html">Merch</a>
+      <a href="/store/order-status.html">Orders</a>
+      <a href="/#contact">Contact</a>
+    </nav>
   </div>
 </nav>

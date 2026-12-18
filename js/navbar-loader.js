@@ -6,7 +6,7 @@
 async function loadNavbar() {
   try {
     // Fetch the navbar template from root directory
-    const response = await fetch("/navbar.html?v=285cb569ae");
+    const response = await fetch("/navbar.html?v=41dc19e418");
     if (!response.ok) throw new Error("Failed to load navbar");
 
     let navbarHtml = await response.text();
@@ -21,6 +21,9 @@ async function loadNavbar() {
     // Initialize cart badge
     updateCartBadge();
 
+    // Hamburger menu for phones
+    initStoreMenu();
+
     // Listen for storage changes (cart updates from other tabs)
     window.addEventListener("storage", updateCartBadge);
 
@@ -28,6 +31,38 @@ async function loadNavbar() {
     pinCategoryFilter();
   } catch (error) {
     console.error("Error loading navbar:", error);
+  }
+}
+
+/**
+ * Phone menu: same open/close behaviour as the homepage (js/home.js "Mobile menu").
+ * Closes on link tap, Escape, the toggle again, or when the screen grows to desktop width.
+ */
+function initStoreMenu() {
+  const header = document.getElementById("navbarMain");
+  const toggle = document.getElementById("storeMenuToggle");
+  const nav = document.getElementById("storeNav");
+  if (!toggle || !nav) return;
+
+  function setMenu(open) {
+    nav.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    if (header) header.classList.toggle("menu-open", open);
+  }
+
+  toggle.addEventListener("click", () => {
+    setMenu(toggle.getAttribute("aria-expanded") !== "true");
+  });
+  nav.addEventListener("click", e => {
+    if (e.target.closest("a")) setMenu(false);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") setMenu(false);
+  });
+  if (typeof window.matchMedia === "function") {
+    window.matchMedia("(min-width: 768px)").addEventListener("change", e => {
+      if (e.matches) setMenu(false);
+    });
   }
 }
 
