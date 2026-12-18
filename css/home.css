@@ -473,24 +473,6 @@ body.home {
 }
 
 /* Music */
-.feature {
-  display: grid;
-  gap: 28px;
-  align-items: center;
-  max-width: 900px;
-  margin: 0 auto;
-}
-.feature-cover img {
-  width: 100%;
-  box-shadow: 0 20px 60px rgba(var(--accent-rgb), 0.18);
-}
-.feature-text h3 {
-  font-size: clamp(1.6rem, 5vw, 2.4rem);
-  margin-bottom: 6px;
-}
-.feature-text .btn-row {
-  margin-top: 20px;
-}
 .releases {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -926,10 +908,6 @@ body.home {
   .hero-content {
     padding-left: 40px;
     padding-right: 40px;
-  }
-  .feature {
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
   }
   .merch-tile {
     font-size: 1rem;

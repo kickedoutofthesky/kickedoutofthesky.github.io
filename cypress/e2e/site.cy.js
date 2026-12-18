@@ -343,15 +343,14 @@ describe("Main site", () => {
         });
       });
 
-      it("leaves Better Part Of Me as the featured single in the Music section", () => {
+      it("lists every single in one Out now grid with four store buttons each", () => {
         visitAt("2026-12-10T12:00:00Z");
-        cy.get("#featureLabel").should("have.text", "OUT NOW");
-        cy.get("#featureCta")
-          .should("have.attr", "href", "https://listen.kickedoutofthesky.com/betterpartofme")
-          .invoke("text")
-          .invoke("trim")
-          .should("eq", "Listen");
-        cy.get("#signup .not-alone-btn").should("have.attr", "href", NOT_ALONE_URL);
+        cy.get("#music .feature").should("not.exist");
+        cy.get("#music .releases .release").should("have.length", 5);
+        cy.get("#music .releases .release h4").first().should("have.text", "Not Alone");
+        cy.get("#music .releases .release").each($card => {
+          cy.wrap($card).find(".btn-small").should("have.length", 4);
+        });
       });
     });
 

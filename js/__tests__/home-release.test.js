@@ -24,8 +24,6 @@ function loadHomeAt(iso) {
       <div class="hero-actions"><a id="heroCta" class="btn-main" href="${HAPPY_EVER_AFTER_URL}">Pre-save</a></div>
     </section>
     <div id="tickerTrack"></div>
-    <p id="featureLabel">OUT NOW</p>
-    <a id="featureCta" href="https://listen.kickedoutofthesky.com/betterpartofme">Listen</a>
   `;
   window.matchMedia = jest.fn().mockReturnValue({ matches: false, addEventListener: jest.fn() });
 
@@ -110,12 +108,5 @@ describe("Homepage hero release state (Happy Ever After)", () => {
     loadHomeAt("2027-01-16T10:00:00Z");
     expect($("countdown").hidden).toBe(true);
     expect($("heroCta").textContent).toBe("Listen");
-  });
-
-  test("does not touch the Music section's featured single", () => {
-    loadHomeAt("2027-01-05T00:00:00Z");
-    expect($("featureLabel").textContent).toBe("OUT NOW");
-    expect($("featureCta").textContent).toBe("Listen");
-    expect($("featureCta").getAttribute("href")).toBe("https://listen.kickedoutofthesky.com/betterpartofme");
   });
 });
