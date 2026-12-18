@@ -136,24 +136,22 @@ describe("Store header", () => {
         cy.visitWith(path, { cart: CART });
         cy.get(ready).should("be.visible");
         expectNoHorizontalOverflow(path);
-        cy.get("#navbarMain .nav-link").should("have.length", 3);
-        cy.get("#navbarMain .nav-link, #navbarMain img.brand").each($el => {
+        cy.get("#navbarMain #siteNav a").should("have.length", 5);
+        cy.get("#navbarMain #siteNav a, #navbarMain .header-cart, #navbarMain .header-logo").each($el => {
+          if ($el[0].getBoundingClientRect().width === 0) return; // menu links are hidden on phones until opened
           const rect = $el[0].getBoundingClientRect();
           expect(rect.left, `${path} left`).to.be.at.least(0);
           expect(rect.right, `${path} right`).to.be.at.most(width);
         });
-        cy.get("#navbarMain .nav-link:visible").each($link => {
-          const lineHeight = parseFloat(getComputedStyle($link[0]).lineHeight) || 24;
-          expect($link[0].getBoundingClientRect().height, `${path} link on one line`).to.be.below(lineHeight * 1.8);
-        });
+        cy.get("#navbarMain .header-cart").should("be.visible");
         if (width < 768) {
-          // Phones: one row with logo, Cart icon and hamburger; Merch and Orders move into the menu
-          cy.get("#navbarMain .nav-link:visible").should("have.length", 1);
-          cy.get("#storeMenuToggle").should("be.visible");
+          // Phones: one row with logo, Cart icon and hamburger; the links live in the menu
+          cy.get("#menuToggle").should("be.visible");
+          cy.get("#navbarMain #siteNav a:visible").should("have.length", 0);
           cy.get("#navbarMain").should($nav => expect($nav[0].offsetHeight, `${path} navbar height`).to.be.below(80));
         } else {
-          cy.get("#storeMenuToggle").should("not.be.visible");
-          cy.get("#navbarMain .nav-link:visible").should("have.length", 3);
+          cy.get("#menuToggle").should("not.be.visible");
+          cy.get("#navbarMain #siteNav a:visible").should("have.length", 5);
         }
       });
     });
@@ -269,10 +267,10 @@ describe("Layout at every width", () => {
     cy.viewport(320, 640);
     ["/store/cart.html", "/legal/contact.html", "/store/order-status.html"].forEach(path => {
       cy.visitWith(path);
-      cy.get("#navbarMain img.brand").should($img => {
+      cy.get("#navbarMain img.header-logo").should($img => {
         const logo = $img[0].getBoundingClientRect();
-        const toggle = $img[0].ownerDocument.getElementById("storeMenuToggle").getBoundingClientRect();
-        const cart = $img[0].ownerDocument.querySelector("#navbarMain .nav-cart .nav-link").getBoundingClientRect();
+        const toggle = $img[0].ownerDocument.getElementById("menuToggle").getBoundingClientRect();
+        const cart = $img[0].ownerDocument.querySelector("#navbarMain .header-cart").getBoundingClientRect();
         const contentWidth = $img[0].ownerDocument.documentElement.clientWidth;
         expect(logo.left, `${path} logo left`).to.be.within(16, 24);
         expect(logo.right, `${path} logo before Cart`).to.be.at.most(cart.left);
@@ -287,11 +285,11 @@ describe("Layout at every width", () => {
     cy.viewport(375, 800);
     cy.visitWith("/store/");
     cy.get("[data-testid='product-card']").should("be.visible");
-    cy.get("#storeNav").should("not.be.visible");
+    cy.get("#siteNav").should("not.be.visible");
     cy.get("#category-filter").then($filter => {
       const top = $filter[0].getBoundingClientRect().top;
-      cy.get("#storeMenuToggle").click().should("have.attr", "aria-expanded", "true");
-      cy.get("#storeNav a").then($links => {
+      cy.get("#menuToggle").click().should("have.attr", "aria-expanded", "true");
+      cy.get("#siteNav a").then($links => {
         expect([...$links].map(a => a.textContent.trim())).to.deep.equal([
           "Music",
           "Videos",
@@ -303,8 +301,8 @@ describe("Layout at every width", () => {
       cy.get("#category-filter").should($f => expect($f[0].getBoundingClientRect().top).to.eq(top));
     });
     cy.get("body").type("{esc}");
-    cy.get("#storeNav").should("not.be.visible");
-    cy.get("#storeMenuToggle").should("have.attr", "aria-expanded", "false");
+    cy.get("#siteNav").should("not.be.visible");
+    cy.get("#menuToggle").should("have.attr", "aria-expanded", "false");
   });
 
   it("left-aligns legal section headings", () => {

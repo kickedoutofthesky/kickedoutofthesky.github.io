@@ -69,7 +69,7 @@
     </noscript>
 
     <!-- Custom styles for this template -->
-    <link rel="stylesheet" media="screen" href="css/home.css?v=d43d892567" />
+    <link rel="stylesheet" media="screen" href="css/home.css?v=c9e32cc879" />
 
     <link href="https://fonts.googleapis.com/css?family=Roboto:400,300,700&display=swap" rel="stylesheet" />
 
@@ -339,6 +339,7 @@
     <script src="js/cookie-consent.js?v=e1b0ced8b1"></script>
     <script src="js/click-ids.js?v=79f410418f"></script>
     <script src="/js/signup-events.js?v=e747a4adf5"></script>
+    <script src="/js/navbar-loader.js?v=d703b56d03"></script>
     <script src="js/happy-ever-after-button.js?v=e0018cbe54"></script>
 
     <!-- MailerLite Universal -->
@@ -363,35 +364,7 @@
   <body class="home">
     <a href="#music" class="skip-nav">Skip to content</a>
     <div class="site_wrapper">
-      <!-- Header -->
-      <header id="navbarMain" class="site-header">
-        <div class="header-inner">
-          <a href="#top" class="brand-link" aria-label="Kicked Out Of The Sky - top of page">
-            <img
-              class="brand"
-              src="img/Kicked-Out-Of-The-Sky_transparent.png"
-              alt="Kicked Out Of The Sky Logo"
-              width="160"
-            />
-          </a>
-          <button
-            id="menuToggle"
-            class="menu-toggle"
-            type="button"
-            aria-controls="siteNav"
-            aria-expanded="false"
-            aria-label="Toggle menu"
-          >
-            <span class="menu-bars" aria-hidden="true"></span>
-          </button>
-          <nav id="siteNav" class="site-nav" aria-label="Main">
-            <a href="#music">Music</a>
-            <a href="#videos">Videos</a>
-            <a href="/store/index.html">Merch</a>
-            <a href="#contact">Contact</a>
-          </nav>
-        </div>
-      </header>
+      <!-- Header: the shared navbar.html, inserted by js/navbar-loader.js -->
 
       <main id="top">
         <!-- Hero -->
@@ -1119,7 +1092,7 @@
       integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4="
       crossorigin="anonymous"
     ></script>
-    <script src="js/home.js?v=bb8f9a5c32"></script>
+    <script src="js/home.js?v=d44a88a8eb"></script>
     <script type="text/javascript">
       // Contact form
       $("#submit").on("click", function (event) {

@@ -101,6 +101,50 @@ describe("Main site", () => {
       cy.get("h1").should("contain.text", "Pop Punk / Alt Rock");
     });
 
+    it("uses the same menu as the store: four links plus the cart icon", () => {
+      const menu = () =>
+        cy.get("#navbarMain").then($nav => ({
+          links: [...$nav.find("#siteNav a")].map(a => a.textContent.trim()),
+          cart: $nav.find(".header-cart").attr("href"),
+          badge: $nav.find("[data-testid='cart-count']").length,
+        }));
+      const expected = { links: ["Music", "Videos", "Merch", "Orders", "Contact"], cart: "/store/cart.html", badge: 1 };
+
+      cy.viewport(1280, 800);
+      cy.visitWith("/");
+      menu().should("deep.equal", expected);
+      cy.get("#navbarMain .header-cart").should("be.visible");
+      cy.visitWith("/store/index.html");
+      menu().should("deep.equal", expected);
+      cy.get("#navbarMain .header-cart").should("be.visible");
+
+      cy.viewport(375, 800);
+      ["/", "/store/index.html"].forEach(path => {
+        cy.visitWith(path);
+        cy.get("#navbarMain .header-cart").should("be.visible");
+        cy.get("#menuToggle").click().should("have.attr", "aria-expanded", "true");
+        menu().should("deep.equal", expected);
+        cy.get("#siteNav a:visible").should("have.length", 5);
+      });
+    });
+
+    it("shows the cart count on the homepage", () => {
+      cy.visitWith("/", { cart: [{ id: "x", quantity: 2 }] });
+      cy.get("[data-testid='cart-count']").should("be.visible").and("have.text", "2");
+      cy.get("#navbarMain .header-cart").should("have.attr", "aria-label", "Cart, 2 items");
+    });
+
+    it("keeps in-page links on the homepage and a transparent header that turns solid on scroll", () => {
+      cy.viewport(1280, 800);
+      cy.visitWith("/");
+      cy.get("#siteNav a").first().should("have.attr", "href", "#music");
+      cy.get("#navbarMain")
+        .should("have.css", "position", "fixed")
+        .and("have.css", "background-color", "rgba(0, 0, 0, 0)");
+      cy.scrollTo(0, 300);
+      cy.get("#navbarMain").should("have.class", "is-solid").and("have.css", "background-color", "rgb(5, 5, 5)");
+    });
+
     it("links Merch to the store", () => {
       cy.visitWith("/");
       cy.get("#siteNav a").contains("Merch").should("have.attr", "href", "/store/index.html");
@@ -298,7 +342,7 @@ describe("Main site", () => {
             expect(new Set(socials).size, "socials on one row").to.eq(1);
 
             const navRight = Math.max(
-              ...[...doc.querySelectorAll("#siteNav a")].map(a => a.getBoundingClientRect().right)
+              ...[...doc.querySelectorAll("#navbarMain .header-cart")].map(a => a.getBoundingClientRect().right)
             );
             const text = r("#hero .hero-text");
             const groupRight = Math.max(cover.right, text.right);

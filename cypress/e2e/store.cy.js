@@ -76,11 +76,11 @@ describe("Store", () => {
       cy.get("@title").then(title => cy.get("[data-testid='product-title']").should("have.text", title));
     });
 
-    it("loads the shared navbar with store, cart and order status links", () => {
+    it("loads the shared navbar with store, cart and Orders links", () => {
       cy.get("#navbarMain").should("be.visible");
       cy.get("#navbarMain a[href='/store/index.html']").should("exist");
       cy.get("#navbarMain a[href='/store/cart.html']").should("exist");
-      cy.get("#navbarMain a[href='/store/order-status.html']").should("exist");
+      cy.get("#navbarMain #siteNav a[href='/store/order-status.html']").should("exist");
       cy.get("[data-testid='cart-count']").should("not.be.visible");
     });
   });

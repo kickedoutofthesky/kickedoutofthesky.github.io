@@ -1,267 +1,246 @@
-<nav
-  id="navbarMain"
-  class="navbar navbar-expand site-header sticky-top"
-  style="padding: 15px 40px 15px 0; background-color: #00000080; z-index: 1001"
->
+<div id="navbarMain" class="site-header" role="banner">
   <style>
-    /* The navbar is in the page flow (sticky), so anything wider than the screen would scroll the page.
-       The logo link and image may therefore shrink to fit (see the inline styles below). */
-    /* Hamburger menu (phones): hidden from 768px up, where the inline Merch / Cart / Orders row is used */
-    #navbarMain #storeMenuToggle,
-    #navbarMain #storeNav {
-      display: none;
+    /* The one shared site header (home, store and legal pages). Everything is scoped under #navbarMain.
+       Store and legal pages: sticky bar. Homepage (body.home): fixed, transparent over the hero video,
+       solid once scrolled (.is-solid, set by navbar-loader.js) or while the menu is open. */
+    #navbarMain {
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1001;
+      background: #00000080;
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      text-align: left;
+      transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease;
     }
-    @media (max-width: 767px) {
-      #navbarMain {
-        padding: 10px 20px !important;
+    body.home #navbarMain {
+      position: fixed;
+      background: transparent;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    body.home #navbarMain.is-solid,
+    #navbarMain.menu-open {
+      background: #050505;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    #navbarMain .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      height: var(--header-h, 64px);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #navbarMain .brand-link {
+      display: block;
+      flex: none;
+      margin: 0;
+    }
+    #navbarMain .header-logo {
+      display: block;
+      width: min(300px, calc(100vw - 150px));
+      max-width: none;
+      height: auto;
+      margin: 0;
+    }
+    #navbarMain a {
+      color: #fff;
+      text-decoration: none;
+    }
+    #navbarMain .header-cart {
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 44px;
+      height: 44px;
+      margin-left: auto;
+      font-size: 1.3rem;
+    }
+    #navbarMain .header-cart:hover,
+    #navbarMain .header-cart:focus-visible,
+    #navbarMain #siteNav a:hover,
+    #navbarMain #siteNav a:focus-visible {
+      color: var(--accent-2, #ffd68a);
+    }
+    #navbarMain #cart-badge {
+      position: absolute;
+      top: 2px;
+      right: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border-radius: 50%;
+      background-color: var(--accent, #e10098);
+      color: var(--accent-contrast, #fff);
+      font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+      font-size: 0.7rem;
+      line-height: 1;
+    }
+    #navbarMain .menu-toggle {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      margin: 0 -10px 0 0;
+      background: none;
+      border: 0;
+      color: #fff;
+      cursor: pointer;
+    }
+    #navbarMain .menu-bars,
+    #navbarMain .menu-bars::before,
+    #navbarMain .menu-bars::after {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: currentColor;
+      content: "";
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+    #navbarMain .menu-bars::before {
+      position: absolute;
+      top: -7px;
+    }
+    #navbarMain .menu-bars::after {
+      position: absolute;
+      top: 7px;
+    }
+    #navbarMain .menu-toggle[aria-expanded="true"] .menu-bars {
+      background: transparent;
+    }
+    #navbarMain .menu-toggle[aria-expanded="true"] .menu-bars::before {
+      transform: translateY(7px) rotate(45deg);
+    }
+    #navbarMain .menu-toggle[aria-expanded="true"] .menu-bars::after {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+    /* Phone dropdown: overlays the page (absolute), so the sticky category bar below doesn't move */
+    #navbarMain #siteNav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      background: #050505;
+      padding: 8px 20px 20px;
+    }
+    #navbarMain #siteNav.is-open {
+      display: flex;
+    }
+    #navbarMain #siteNav a {
+      padding: 14px 0;
+      font-family: var(--font-head, "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif);
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    @media (min-width: 768px) {
+      #navbarMain .header-inner {
+        height: var(--header-h, 76px);
+        padding: 0 40px;
       }
-      #navbarMain.menu-open {
-        background-color: #050505 !important;
+      #navbarMain .header-logo {
+        width: min(480px, 36vw);
       }
-      /* One row: logo left; Cart icon and hamburger right */
-      /* !important: store/assets/css/styles.css stacks nav .container-fluid with !important below 576px */
-      #navbarMain .container-fluid {
-        flex-direction: row !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        flex-wrap: nowrap !important;
-        gap: 8px !important;
-        margin: 0 !important;
-        width: 100%;
+      #navbarMain .menu-toggle {
+        display: none;
       }
-      #navbarMain .container-fluid > a {
-        flex: 0 1 auto;
-        min-width: 0;
-        width: auto !important;
-        margin: 0 !important;
-        justify-content: flex-start !important;
+      #navbarMain #siteNav,
+      #navbarMain #siteNav.is-open {
+        display: flex;
+        position: static;
+        flex-direction: row;
+        gap: 32px;
+        margin-left: auto;
+        background: transparent;
+        padding: 0;
       }
-      #navbarMain .container-fluid img.brand {
-        max-height: 35px !important;
-        /* ui.css gives .brand 20px margins and store CSS shifts the container */
-        margin: 0 !important;
+      #navbarMain #siteNav a {
+        border: 0;
+        padding: 8px 0;
+        font-size: 0.95rem;
       }
-      #navbarMain .nav {
-        margin-left: auto !important;
-        width: auto !important;
-        flex: none;
-        flex-wrap: nowrap !important;
-        justify-content: flex-end !important;
-        gap: 0 !important;
-        padding: 0 !important;
-      }
-      #navbarMain .nav-item:not(.nav-cart) {
-        display: none !important;
-      }
-      /* Keep the "Cart" text for screen readers, show only the icon and badge */
-      #navbarMain .nav-label {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-        white-space: nowrap;
-      }
-      #navbarMain .nav-cart .nav-link {
-        font-size: 1.3rem !important;
-        padding: 8px 10px;
-        justify-content: center;
+      #navbarMain .header-cart {
+        margin-left: 32px;
+        width: 24px;
+        font-size: 1.2rem;
       }
       #navbarMain #cart-badge {
-        top: 2px !important;
-        right: 0 !important;
-      }
-      #navbarMain #storeMenuToggle {
-        display: grid;
-        place-items: center;
-        flex: none;
-        width: 44px;
-        height: 44px;
-        min-width: 44px;
-        min-height: 44px;
-        padding: 0;
-        margin: 0 -10px 0 0;
-        background: none;
-        border: 0;
-        color: #fff;
-        cursor: pointer;
-      }
-      #navbarMain .store-menu-bars,
-      #navbarMain .store-menu-bars::before,
-      #navbarMain .store-menu-bars::after {
-        display: block;
-        width: 24px;
-        height: 2px;
-        background: currentColor;
-        content: "";
-        position: relative;
-        transition: transform 0.2s ease;
-      }
-      #navbarMain .store-menu-bars::before {
-        position: absolute;
-        top: -7px;
-      }
-      #navbarMain .store-menu-bars::after {
-        position: absolute;
-        top: 7px;
-      }
-      #navbarMain #storeMenuToggle[aria-expanded="true"] .store-menu-bars {
-        background: transparent;
-      }
-      #navbarMain #storeMenuToggle[aria-expanded="true"] .store-menu-bars::before {
-        transform: translateY(7px) rotate(45deg);
-      }
-      #navbarMain #storeMenuToggle[aria-expanded="true"] .store-menu-bars::after {
-        transform: translateY(-7px) rotate(-45deg);
-      }
-      /* Overlays the page (absolute), so the sticky category bar below the navbar doesn't move */
-      #navbarMain #storeNav {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        flex-direction: column;
-        text-align: left;
-        background: #050505;
-        padding: 8px 20px 20px;
-      }
-      #navbarMain #storeNav.is-open {
-        display: flex;
-      }
-      #navbarMain #storeNav a {
-        padding: 14px 0;
-        font-family: var(--font-head, inherit);
-        font-size: 1.1rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        text-decoration: none;
-        color: #fff;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      }
-      #navbarMain #storeNav a:hover,
-      #navbarMain #storeNav a:focus-visible {
-        color: var(--accent);
+        top: 8px;
+        right: -10px;
       }
     }
+    /* Tablets: five links need the room, so tighten the gaps and the logo */
     @media (min-width: 768px) and (max-width: 991px) {
-      #navbarMain {
-        padding: 15px 20px !important;
+      #navbarMain .header-inner {
+        padding: 0 24px;
       }
-      #navbarMain .container-fluid img.brand {
-        max-height: 35px !important;
+      #navbarMain .header-logo {
+        width: 30vw;
       }
-      #navbarMain .nav {
-        gap: 15px !important;
+      #navbarMain #siteNav {
+        gap: 20px;
       }
-    }
-    @media (min-width: 662px) {
-      #navbarMain .container-fluid {
-        flex-wrap: nowrap !important;
-      }
-      #navbarMain .nav {
-        flex-wrap: nowrap !important;
+      #navbarMain .header-cart {
+        margin-left: 20px;
       }
     }
   </style>
-  <div class="container-fluid" style="display: flex; justify-content: space-between; align-items: center; gap: 20px">
-    <a
-      href="/"
-      style="min-width: 0; max-width: 100%; display: flex; align-items: center"
-      aria-label="Kicked Out of the Sky - Home"
-    >
+  <div class="header-inner">
+    <a href="/" class="brand-link" aria-label="Kicked Out Of The Sky - Home">
       <img
-        class="brand"
+        class="header-logo"
         src="/img/Kicked-Out-Of-The-Sky_transparent.png"
         alt="Kicked Out Of The Sky Logo"
-        style="width: auto; height: auto; max-width: 100%; display: block; max-height: 50px"
+        width="1807"
+        height="151"
       />
     </a>
-    <ul class="nav" style="gap: 30px; display: flex; margin: 0; list-style: none; justify-content: flex-end">
-      <li class="nav-item">
-        <a
-          class="nav-link"
-          href="/store/index.html"
-          style="
-            text-decoration: none;
-            font-size: 1.2rem;
-            display: flex;
-            align-items: center;
-            cursor: pointer;
-            color: white;
-          "
-        >
-          Merch
-        </a>
-      </li>
-      <li class="nav-item nav-cart" style="position: relative">
-        <a
-          class="nav-link"
-          href="/store/cart.html"
-          style="
-            text-decoration: none;
-            font-size: 1.2rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            color: white;
-          "
-        >
-          <i class="fas fa-shopping-cart"></i>
-          <span class="nav-label">Cart</span>
-          <span
-            id="cart-badge"
-            data-testid="cart-count"
-            class="badge"
-            aria-label="Items in cart"
-            style="
-              background-color: var(--accent);
-              color: var(--accent-contrast);
-              position: absolute;
-              top: -5px;
-              right: -10px;
-              display: none;
-              font-size: 0.7rem;
-              width: 20px;
-              height: 20px;
-              border-radius: 50%;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              padding: 0;
-            "
-          >
-            0
-          </span>
-        </a>
-      </li>
-      <li class="nav-item">
-        <a
-          class="nav-link"
-          href="/store/order-status.html"
-          style="
-            text-decoration: none;
-            font-size: 1.2rem;
-            display: flex;
-            align-items: center;
-            cursor: pointer;
-            color: white;
-          "
-        >
-          <i class="fas fa-package"></i>
-          Orders
-        </a>
-      </li>
-    </ul>
-    <button id="storeMenuToggle" type="button" aria-controls="storeNav" aria-expanded="false" aria-label="Toggle menu">
-      <span class="store-menu-bars" aria-hidden="true"></span>
-    </button>
-    <nav id="storeNav" aria-label="Main">
+    <nav id="siteNav" aria-label="Main">
       <a href="/#music">Music</a>
       <a href="/#videos">Videos</a>
       <a href="/store/index.html">Merch</a>
       <a href="/store/order-status.html">Orders</a>
       <a href="/#contact">Contact</a>
     </nav>
+    <a class="header-cart" href="/store/cart.html" aria-label="Cart">
+      <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+      <span id="cart-badge" data-testid="cart-count" class="badge">0</span>
+    </a>
+    <button
+      id="menuToggle"
+      class="menu-toggle"
+      type="button"
+      aria-controls="siteNav"
+      aria-expanded="false"
+      aria-label="Toggle menu"
+    >
+      <span class="menu-bars" aria-hidden="true"></span>
+    </button>
   </div>
-</nav>
+</div>

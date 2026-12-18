@@ -1,4 +1,4 @@
-/* Homepage behaviour: release state, hero media, header, menu, video facades. */
+/* Homepage behaviour: release state, hero media, video facades. */
 (function () {
   "use strict";
 
@@ -203,35 +203,6 @@
   if (reduceMotion && video) video.remove();
   setupHero();
   if (portrait.addEventListener) portrait.addEventListener("change", setupHero);
-
-  // Header turns solid on scroll
-  var header = $("navbarMain");
-  function onScroll() {
-    if (header) header.classList.toggle("is-solid", window.scrollY > 40);
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  // Mobile menu
-  var toggle = $("menuToggle");
-  var nav = $("siteNav");
-  function setMenu(open) {
-    if (!toggle || !nav) return;
-    nav.classList.toggle("is-open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-    if (header) header.classList.toggle("menu-open", open);
-  }
-  if (toggle) {
-    toggle.addEventListener("click", function () {
-      setMenu(toggle.getAttribute("aria-expanded") !== "true");
-    });
-    nav.addEventListener("click", function (e) {
-      if (e.target.closest("a")) setMenu(false);
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") setMenu(false);
-    });
-  }
 
   // maxresdefault doesn't exist for every video: YouTube then errors or serves a 120x90 placeholder.
   document.querySelectorAll('.yt-facade img[src*="/maxresdefault.jpg"]').forEach(function (img) {

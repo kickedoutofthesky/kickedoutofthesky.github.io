@@ -3,13 +3,20 @@
  * Handles path adjustments based on page location
  */
 
+// Start the request straight away so the header is ready as soon as the DOM is
+const navbarRequest = fetch("/navbar.html?v=2f85ad8c6d").then(response => {
+  if (!response.ok) throw new Error("Failed to load navbar");
+  return response.text();
+});
+
+function domReady() {
+  if (document.readyState !== "loading") return Promise.resolve();
+  return new Promise(resolve => document.addEventListener("DOMContentLoaded", resolve, { once: true }));
+}
+
 async function loadNavbar() {
   try {
-    // Fetch the navbar template from root directory
-    const response = await fetch("/navbar.html?v=41dc19e418");
-    if (!response.ok) throw new Error("Failed to load navbar");
-
-    let navbarHtml = await response.text();
+    const [navbarHtml] = await Promise.all([navbarRequest, domReady()]);
 
     // Create a temporary container
     const tempDiv = document.createElement("div");
@@ -18,11 +25,17 @@ async function loadNavbar() {
     // Insert navbar at the beginning of body
     document.body.insertBefore(tempDiv.firstElementChild, document.body.firstChild);
 
+    // The homepage scrolls to its own sections instead of loading "/" again
+    if (isHome()) useInPageLinks();
+
     // Initialize cart badge
     updateCartBadge();
 
     // Hamburger menu for phones
-    initStoreMenu();
+    initMenu();
+
+    // Transparent over the hero, solid after scrolling (homepage only)
+    if (isHome()) initHomeScroll();
 
     // Listen for storage changes (cart updates from other tabs)
     window.addEventListener("storage", updateCartBadge);
@@ -34,14 +47,36 @@ async function loadNavbar() {
   }
 }
 
+function isHome() {
+  return document.body.classList.contains("home");
+}
+
+function useInPageLinks() {
+  document.querySelectorAll('#navbarMain a[href^="/#"]').forEach(a => {
+    a.setAttribute("href", a.getAttribute("href").slice(1));
+  });
+  const logo = document.querySelector("#navbarMain .brand-link");
+  if (logo) logo.setAttribute("href", "#top");
+}
+
 /**
- * Phone menu: same open/close behaviour as the homepage (js/home.js "Mobile menu").
- * Closes on link tap, Escape, the toggle again, or when the screen grows to desktop width.
+ * The header turns solid after scrolling 40px (CSS: body.home #navbarMain.is-solid).
  */
-function initStoreMenu() {
+function initHomeScroll() {
   const header = document.getElementById("navbarMain");
-  const toggle = document.getElementById("storeMenuToggle");
-  const nav = document.getElementById("storeNav");
+  if (!header) return;
+  const onScroll = () => header.classList.toggle("is-solid", window.scrollY > 40);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}
+
+/**
+ * Phone menu. Closes on link tap, Escape, the toggle again, or when the screen grows to desktop width.
+ */
+function initMenu() {
+  const header = document.getElementById("navbarMain");
+  const toggle = document.getElementById("menuToggle");
+  const nav = document.getElementById("siteNav");
   if (!toggle || !nav) return;
 
   function setMenu(open) {
@@ -78,6 +113,13 @@ function updateCartBadge() {
       badge.style.display = totalItems > 0 ? "flex" : "none";
       badge.textContent = totalItems;
     }
+    const cartLink = document.querySelector("#navbarMain .header-cart");
+    if (cartLink) {
+      cartLink.setAttribute(
+        "aria-label",
+        totalItems > 0 ? `Cart, ${totalItems} ${totalItems === 1 ? "item" : "items"}` : "Cart"
+      );
+    }
   } catch (e) {
     console.error("Error updating cart badge:", e);
   }
@@ -103,11 +145,4 @@ function pinCategoryFilter() {
   }
 }
 
-/**
- * Load navbar when DOM is ready
- */
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", loadNavbar);
-} else {
-  loadNavbar();
-}
+loadNavbar();

@@ -38,13 +38,13 @@ describe("Success page", () => {
     // Measure only once the logo has loaded; before that its height is 0 and the comparison is a race
     const navSummary = () =>
       cy
-        .get("#navbarMain img.brand")
+        .get("#navbarMain img.header-logo")
         .should($img => expect($img[0].complete && $img[0].naturalWidth, "logo loaded").to.be.greaterThan(0))
         .then(() =>
           cy.get("#navbarMain").then($nav => ({
-            links: [...$nav.find(".nav-link")].map(a => a.getAttribute("href")),
+            links: [...$nav.find("#siteNav a, .header-cart")].map(a => a.getAttribute("href")),
             homeLabel: $nav.find("a[aria-label]").attr("aria-label"),
-            logoHeight: Math.round($nav.find("img.brand")[0].getBoundingClientRect().height),
+            logoHeight: Math.round($nav.find("img.header-logo")[0].getBoundingClientRect().height),
           }))
         );
 

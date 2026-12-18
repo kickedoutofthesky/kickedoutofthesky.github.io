@@ -123,9 +123,10 @@ Cypress.Commands.add("acceptTerms", () => {
 // Scroll targets to the centre so the sticky navbar never covers them
 Cypress.config("scrollBehavior", "center");
 
-// Ignore cross-origin "Script error." noise from CDN resources (Bootstrap, Font Awesome)
+// Ignore cross-origin "Script error." noise from CDN resources (Bootstrap, Font Awesome), and the benign
+// "ResizeObserver loop limit exceeded" notice Chrome raises when a resize handler changes layout
 Cypress.on("uncaught:exception", err => {
-  if (err.message.includes("Script error")) {
+  if (err.message.includes("Script error") || err.message.includes("ResizeObserver loop")) {
     return false;
   }
   return true;

@@ -8,8 +8,11 @@ const path = require("path");
 const NAVBAR_HTML = fs.readFileSync(path.join(__dirname, "../../navbar.html"), "utf8");
 const LOADER = path.join(__dirname, "../navbar-loader.js");
 
-async function loadNavbarPage() {
+async function loadNavbarPage({ home = false, cart = null } = {}) {
+  document.body.className = home ? "home" : "";
   document.body.innerHTML = '<div id="category-filter"></div>';
+  localStorage.clear();
+  if (cart) localStorage.setItem("kots_cart", JSON.stringify(cart));
   global.fetch = jest.fn().mockResolvedValue({ ok: true, text: () => Promise.resolve(NAVBAR_HTML) });
   jest.isolateModules(() => {
     require(LOADER);
@@ -17,19 +20,19 @@ async function loadNavbarPage() {
   await new Promise(resolve => setTimeout(resolve, 0));
 }
 
-describe("Store navbar hamburger menu", () => {
+describe("Shared navbar hamburger menu", () => {
   let toggle;
   let nav;
 
   beforeEach(async () => {
     await loadNavbarPage();
-    toggle = document.getElementById("storeMenuToggle");
-    nav = document.getElementById("storeNav");
+    toggle = document.getElementById("menuToggle");
+    nav = document.getElementById("siteNav");
   });
 
   test("renders the toggle closed with the Music, Videos, Merch, Orders, Contact links in order", () => {
     expect(toggle.getAttribute("aria-label")).toBe("Toggle menu");
-    expect(toggle.getAttribute("aria-controls")).toBe("storeNav");
+    expect(toggle.getAttribute("aria-controls")).toBe("siteNav");
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
     expect(nav.classList.contains("is-open")).toBe(false);
     expect([...nav.querySelectorAll("a")].map(a => a.getAttribute("href"))).toEqual([
@@ -42,9 +45,8 @@ describe("Store navbar hamburger menu", () => {
   });
 
   test("keeps the cart badge in the bar rather than in the menu", () => {
-    expect(document.querySelector("#navbarMain #cart-badge")).not.toBeNull();
+    expect(document.querySelector("#navbarMain .header-cart #cart-badge")).not.toBeNull();
     expect(nav.querySelector("#cart-badge")).toBeNull();
-    expect(document.querySelectorAll("#navbarMain .nav-link")).toHaveLength(3);
   });
 
   test("opens on toggle click and closes on a second click", () => {
@@ -78,5 +80,51 @@ describe("Store navbar hamburger menu", () => {
     toggle.click();
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "a" }));
     expect(nav.classList.contains("is-open")).toBe(true);
+  });
+});
+
+describe("Shared navbar on the homepage and cart count", () => {
+  test("homepage uses in-page links and turns solid after scrolling 40px", async () => {
+    await loadNavbarPage({ home: true });
+    const header = document.getElementById("navbarMain");
+    expect([...document.querySelectorAll("#siteNav a")].map(a => a.getAttribute("href"))).toEqual([
+      "#music",
+      "#videos",
+      "/store/index.html",
+      "/store/order-status.html",
+      "#contact",
+    ]);
+    expect(document.querySelector(".brand-link").getAttribute("href")).toBe("#top");
+    expect(header.classList.contains("is-solid")).toBe(false);
+
+    window.scrollY = 41;
+    window.dispatchEvent(new Event("scroll"));
+    expect(header.classList.contains("is-solid")).toBe(true);
+    window.scrollY = 0;
+    window.dispatchEvent(new Event("scroll"));
+    expect(header.classList.contains("is-solid")).toBe(false);
+  });
+
+  test("store pages keep root links and never get is-solid", async () => {
+    await loadNavbarPage();
+    expect(document.querySelector("#siteNav a").getAttribute("href")).toBe("/#music");
+    expect(document.querySelector(".brand-link").getAttribute("href")).toBe("/");
+    window.scrollY = 100;
+    window.dispatchEvent(new Event("scroll"));
+    expect(document.getElementById("navbarMain").classList.contains("is-solid")).toBe(false);
+  });
+
+  test("shows the cart count and labels the cart link", async () => {
+    await loadNavbarPage({ cart: [{ quantity: 2 }, { quantity: 1 }] });
+    const badge = document.getElementById("cart-badge");
+    expect(badge.textContent).toBe("3");
+    expect(badge.style.display).toBe("flex");
+    expect(document.querySelector(".header-cart").getAttribute("aria-label")).toBe("Cart, 3 items");
+  });
+
+  test("labels the cart link with no count when the cart is empty", async () => {
+    await loadNavbarPage();
+    expect(document.getElementById("cart-badge").style.display).toBe("none");
+    expect(document.querySelector(".header-cart").getAttribute("aria-label")).toBe("Cart");
   });
 });

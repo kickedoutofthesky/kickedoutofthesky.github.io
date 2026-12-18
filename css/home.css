@@ -87,102 +87,6 @@ body.home {
   outline-offset: 3px;
 }
 
-/* Header */
-.site-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  background: transparent;
-  transition:
-    background 0.3s ease,
-    box-shadow 0.3s ease;
-}
-.site-header.is-solid,
-.site-header.menu-open {
-  background: #050505;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-.header-inner {
-  max-width: 1400px;
-  margin: 0 auto;
-  height: var(--header-h);
-  padding: 0 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.home .brand {
-  display: block;
-  flex: none;
-  width: min(300px, calc(100vw - 112px));
-  max-width: none;
-  height: auto;
-}
-.site-nav {
-  display: none;
-  position: absolute;
-  top: var(--header-h);
-  left: 0;
-  right: 0;
-  flex-direction: column;
-  background: #050505;
-  padding: 8px 20px 20px;
-}
-.site-nav.is-open {
-  display: flex;
-}
-.site-nav a {
-  padding: 14px 0;
-  font-family: var(--font-head);
-  font-size: 1.1rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-.site-nav a:hover {
-  color: var(--accent-2);
-}
-.menu-toggle {
-  background: none;
-  border: 0;
-  width: 44px;
-  height: 44px;
-  cursor: pointer;
-  color: var(--text);
-  display: grid;
-  place-items: center;
-}
-.menu-bars,
-.menu-bars::before,
-.menu-bars::after {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background: currentColor;
-  content: "";
-  position: relative;
-  transition: transform 0.2s ease;
-}
-.menu-bars::before {
-  position: absolute;
-  top: -7px;
-}
-.menu-bars::after {
-  position: absolute;
-  top: 7px;
-}
-.menu-toggle[aria-expanded="true"] .menu-bars {
-  background: transparent;
-}
-.menu-toggle[aria-expanded="true"] .menu-bars::before {
-  transform: translateY(7px) rotate(45deg);
-}
-.menu-toggle[aria-expanded="true"] .menu-bars::after {
-  transform: translateY(-7px) rotate(-45deg);
-}
-
 /* Hero */
 .hero {
   position: relative;
@@ -881,30 +785,9 @@ body.home {
   :root {
     --header-h: 76px;
   }
-  .home .brand {
-    width: min(480px, 36vw);
-  }
-  .menu-toggle {
-    display: none;
-  }
-  .site-nav,
-  .site-nav.is-open {
-    display: flex;
-    position: static;
-    flex-direction: row;
-    gap: 32px;
-    background: transparent;
-    padding: 0;
-  }
-  .site-nav a {
-    border: 0;
-    padding: 8px 0;
-    font-size: 0.95rem;
-  }
   .section {
     padding: 112px 40px;
   }
-  .header-inner,
   .hero-content {
     padding-left: 40px;
     padding-right: 40px;
