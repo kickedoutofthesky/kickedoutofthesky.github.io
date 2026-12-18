@@ -62,11 +62,12 @@ describe("Main site", () => {
       cy.get("link[rel='icon']").should("have.attr", "href", "/img/star-64.ico");
       cy.get("meta[property='og:title']").should("have.attr", "content").and("eq", "Kicked Out Of The Sky");
       const DESCRIPTION =
-        "Pop punk from Los Angeles songwriter Matt Bachman. New single Not Alone out December 11 — pre-save now.";
+        "Pop punk from Los Angeles songwriter Matt Bachman. New single Happy Ever After out January 15 — pre-save now.";
       cy.get("meta[name='description']").should("have.attr", "content", DESCRIPTION);
       cy.get("meta[name='keywords']")
         .should("have.attr", "content")
         .and("include", "Not Alone")
+        .and("include", "Happy Ever After")
         .and("not.include", "Better Part Of Me");
       cy.get("meta[property='og:description']").should("have.attr", "content", DESCRIPTION);
       cy.get("meta[name='twitter:description']").should("have.attr", "content", DESCRIPTION);
@@ -124,9 +125,9 @@ describe("Main site", () => {
       });
     });
 
-    describe("Not Alone hero", () => {
-      const NOT_ALONE_URL = "https://listen.kickedoutofthesky.com/notalone";
-      const RELEASE_AT = "2026-12-11T00:00:00Z";
+    describe("Happy Ever After hero", () => {
+      const HAPPY_EVER_AFTER_URL = "https://listen.kickedoutofthesky.com/happyeverafter";
+      const RELEASE_AT = "2027-01-15T00:00:00Z";
       // Only Date is faked so timers (video, fades) keep running
       const visitAt = iso => {
         cy.clock(new Date(iso).getTime(), ["Date"]);
@@ -135,36 +136,36 @@ describe("Main site", () => {
       const tickerText = () => cy.get("#tickerTrack span").first().invoke("text");
 
       it("shows the pre-save state before release", () => {
-        visitAt("2026-12-10T23:59:00Z");
+        visitAt("2027-01-14T23:59:00Z");
         cy.get("#heroLabel").should("have.text", "NEW SINGLE");
-        cy.get("#heroTitle").should("have.text", "NOT ALONE");
-        cy.get("#heroDate").should("be.visible").and("have.text", "OUT DECEMBER 11");
+        cy.get("#heroTitle").should("have.text", "HAPPY EVER AFTER");
+        cy.get("#heroDate").should("be.visible").and("have.text", "OUT JANUARY 15");
         cy.accentRgb().then(accent => cy.get("#heroDate").should("have.css", "color", accent));
         cy.get("#hero .hero-actions a").should("have.length", 1);
-        cy.get("#heroCta").should("have.attr", "href", NOT_ALONE_URL).and("have.text", "Pre-save");
+        cy.get("#heroCta").should("have.attr", "href", HAPPY_EVER_AFTER_URL).and("have.text", "Pre-save");
         cy.get("#hero .social-row a").should("have.length.at.least", 5);
         cy.get("#hero .social-row a[aria-label='Discord']")
           .should("have.attr", "href", "https://www.kickedoutofthesky.com/discord")
           .and("have.attr", "target", "_blank");
         cy.get("#countdown").should("be.visible");
-        tickerText().should("include", "NOT ALONE \u2736 OUT 11.12.2026 \u2736 PRE-SAVE NOW \u2736");
+        tickerText().should("include", "HAPPY EVER AFTER \u2736 OUT 15.01.2027 \u2736 PRE-SAVE NOW \u2736");
       });
 
       it("switches to the out-now state from release", () => {
-        visitAt("2026-12-11T00:00:00Z");
+        visitAt("2027-01-15T00:00:00Z");
         cy.get("#heroLabel").should("have.text", "OUT NOW");
-        cy.get("#heroTitle").should("have.text", "NOT ALONE");
+        cy.get("#heroTitle").should("have.text", "HAPPY EVER AFTER");
         cy.get("#heroDate").should("not.be.visible");
         cy.get("#hero .hero-actions a").should("have.length", 1);
-        cy.get("#heroCta").should("have.attr", "href", NOT_ALONE_URL).and("have.text", "Listen");
-        tickerText().should("include", "NOT ALONE \u2736 OUT NOW \u2736").and("not.include", "PRE-SAVE");
+        cy.get("#heroCta").should("have.attr", "href", HAPPY_EVER_AFTER_URL).and("have.text", "Listen");
+        tickerText().should("include", "HAPPY EVER AFTER \u2736 OUT NOW \u2736").and("not.include", "PRE-SAVE");
       });
 
       const digits = () =>
         cy.get("#countdown .countdown-digits span").then($s => [...$s].map(el => el.textContent).join(":"));
 
       it("counts down to release with a screen-reader sentence instead of ticking digits", () => {
-        cy.clock(new Date("2026-12-07T21:56:55Z").getTime(), ["Date", "setTimeout", "clearTimeout"]);
+        cy.clock(new Date("2027-01-11T21:56:55Z").getTime(), ["Date", "setTimeout", "clearTimeout"]);
         cy.visitWith("/");
         cy.get("#countdown").should("be.visible");
         cy.get("#countdown .countdown-digits").should("have.attr", "aria-hidden", "true");
@@ -172,7 +173,9 @@ describe("Main site", () => {
           expect([...$l].map(el => el.textContent)).to.deep.eq(["DAYS", "HRS", "MIN", "SEC"])
         );
         digits().should("eq", "03:02:03:05");
-        cy.get("#countdownText").should("have.text", "Not Alone is out in 3 days").and("not.have.attr", "aria-live");
+        cy.get("#countdownText")
+          .should("have.text", "Happy Ever After is out in 3 days")
+          .and("not.have.attr", "aria-live");
         cy.tick(5000);
         digits().should("eq", "03:02:03:00");
         // The countdown sits between the date line and the Pre-save button
@@ -181,7 +184,7 @@ describe("Main site", () => {
       });
 
       it("rolls over to OUT NOW at release without a reload", () => {
-        cy.clock(new Date("2026-12-10T23:59:57Z").getTime(), ["Date", "setTimeout", "clearTimeout"]);
+        cy.clock(new Date("2027-01-14T23:59:57Z").getTime(), ["Date", "setTimeout", "clearTimeout"]);
         cy.visitWith("/");
         digits().should("eq", "00:00:00:03");
         cy.tick(2000);
@@ -194,7 +197,7 @@ describe("Main site", () => {
       });
 
       it("has no countdown after release", () => {
-        visitAt("2026-12-11T09:00:00Z");
+        visitAt("2027-01-15T09:00:00Z");
         cy.get("#heroCta").should("have.text", "Listen");
         cy.get("#countdown").should("not.be.visible");
       });
@@ -212,7 +215,7 @@ describe("Main site", () => {
           const when = withBanner ? "with the cookie banner open" : "after consent";
           it(`keeps the hero compact with Pre-save on the first screen at ${width}x${height} ${when}`, () => {
             cy.viewport(width, height);
-            cy.clock(new Date("2026-12-01T12:00:00Z").getTime(), ["Date"]);
+            cy.clock(new Date("2027-01-05T12:00:00Z").getTime(), ["Date"]);
             cy.visitWith("/", { consent: withBanner ? null : "declined" });
             cy.get("#countdown").should("be.visible");
             if (withBanner) cy.get("#cookie-consent-banner").should("be.visible");
@@ -256,7 +259,7 @@ describe("Main site", () => {
 
       it("uses tablet sizes at 768x1024", () => {
         cy.viewport(768, 1024);
-        visitAt("2026-12-01T12:00:00Z");
+        visitAt("2027-01-05T12:00:00Z");
         cy.get("#heroTitle").should($t => expect(parseFloat(getComputedStyle($t[0]).fontSize)).to.be.at.most(45));
         rectOf("#heroCover").then(cover => {
           rectOf("#heroTitle").then(title => {
@@ -278,7 +281,7 @@ describe("Main site", () => {
       ].forEach(([width, height]) => {
         it(`lines the cover up with the label and Pre-save, right-aligned with the nav, at ${width}x${height}`, () => {
           cy.viewport(width, height);
-          visitAt("2026-12-01T12:00:00Z");
+          visitAt("2027-01-05T12:00:00Z");
           // home.js sizes the cover once the text has laid out
           cy.document().should(doc => {
             const r = sel => doc.querySelector(sel).getBoundingClientRect();
@@ -314,19 +317,19 @@ describe("Main site", () => {
 
       it("scales the hero up on big screens", () => {
         cy.viewport(1920, 1080);
-        visitAt("2026-12-01T12:00:00Z");
+        visitAt("2027-01-05T12:00:00Z");
         cy.get("#heroTitle").should($t => expect(parseFloat(getComputedStyle($t[0]).fontSize)).to.be.at.least(64));
         cy.get("#heroCover").should($c => expect($c[0].getBoundingClientRect().width).to.be.at.least(320));
       });
 
-      ["2026-12-01T12:00:00Z", "2026-12-11T09:00:00Z"].forEach(iso => {
-        it(`links the cover to the Not Alone page (${iso < RELEASE_AT ? "before" : "after"} release)`, () => {
+      ["2027-01-05T12:00:00Z", "2027-01-15T09:00:00Z"].forEach(iso => {
+        it(`links the cover to the Happy Ever After pre-save (${iso < RELEASE_AT ? "before" : "after"} release)`, () => {
           visitAt(iso);
           cy.get("#heroCover")
-            .should("have.attr", "href", NOT_ALONE_URL)
-            .and("have.attr", "aria-label", "Pre-save Not Alone");
+            .should("have.attr", "href", HAPPY_EVER_AFTER_URL)
+            .and("have.attr", "aria-label", "Pre-save Happy Ever After");
           cy.get("#heroCover img")
-            .should("have.attr", "alt", "Not Alone single cover art")
+            .should("have.attr", "alt", "Happy Ever After single cover art")
             .and($img => expect($img[0].naturalWidth, "loaded").to.be.greaterThan(0));
         });
       });
@@ -344,7 +347,7 @@ describe("Main site", () => {
       });
 
       it("lists every single in one Out now grid with four store buttons each", () => {
-        visitAt("2026-12-10T12:00:00Z");
+        visitAt("2027-01-14T12:00:00Z");
         cy.get("#music .feature").should("not.exist");
         cy.get("#music .releases .release").should("have.length", 5);
         cy.get("#music .releases .release h4").first().should("have.text", "Not Alone");
