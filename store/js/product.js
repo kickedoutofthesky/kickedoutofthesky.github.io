@@ -523,6 +523,43 @@ function generateGarmentSection(product) {
   `;
 }
 
+function escapeHtml(value) {
+  return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+// Shown when the key isn't in the catalog (e.g. a retired design): the first few current products, same cards as the store grid
+function renderRetiredProduct(products, limit = 6) {
+  const section = document.getElementById("retired");
+  const grid = document.getElementById("retired-grid");
+  if (!section || !grid) return;
+
+  grid.innerHTML = products
+    .slice(0, limit)
+    .map(product => {
+      const name = escapeHtml(product.display_name || product.title);
+      const isSticker = product.title.toLowerCase().includes("sticker");
+      return `
+        <div class="product-card" data-testid="product-card" style="cursor: pointer">
+          <div class="product-image" data-testid="product-image">
+            <img loading="lazy" src="${escapeHtml(product.image)}" alt="${name}" style="${isSticker ? "transform: scale(1.75);" : ""}">
+          </div>
+          <div class="product-info">
+            <h3 class="product-name" data-testid="product-title">${name}</h3>
+            <p class="product-price" data-testid="product-price">${getPriceDisplay(product)}</p>
+            <a href="product.html?key=${encodeURIComponent(product.product_key)}" class="btn btn-warning btn-sm">
+              View Details
+            </a>
+          </div>
+        </div>`;
+    })
+    .join("");
+  grid.onclick = event => {
+    const link = event.target.closest(".product-card")?.querySelector("a");
+    if (link && !event.target.closest("a")) window.location.href = link.href;
+  };
+  section.hidden = false;
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   const detail = document.getElementById("product-detail");
   const loading = document.getElementById("loading");
@@ -562,8 +599,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       );
       loading.style.display = "none";
       detail.style.display = "none";
-      errorEl.style.display = "block";
-      errorEl.querySelector("p").textContent = "Product not found. Please return to the store.";
+      renderRetiredProduct(products);
       return;
     }
 
@@ -1082,6 +1118,7 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     getPriceDisplay,
     getPriceRange,
+    renderRetiredProduct,
     checkFormComplete,
     isSticker,
     resetZoom,

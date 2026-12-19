@@ -3,7 +3,7 @@
  * Tests the real price functions exported from store/js/product.js: getPriceDisplay, getPriceRange
  */
 
-import { getPriceDisplay, getPriceRange } from "../product";
+import { getPriceDisplay, getPriceRange, renderRetiredProduct } from "../product";
 
 describe("Product Page - Price Functions", () => {
   describe("getPriceDisplay", () => {
@@ -390,5 +390,40 @@ describe("Product Page - Price Functions", () => {
       expect(priceRange.min).toBe(34.99);
       expect(priceRange.max).toBe(39.99);
     });
+  });
+});
+
+describe("Product Page - retired product", () => {
+  const makeProducts = count =>
+    Array.from({ length: count }, (_, i) => ({
+      product_key: `product_${i}`,
+      title: `Tee ${i}`,
+      display_name: i === 0 ? "Tee <0>" : undefined,
+      image: `assets/images/${i}.jpg`,
+      display_price: "$30.00",
+      variants: {},
+    }));
+
+  beforeEach(() => {
+    document.body.innerHTML = `
+      <section id="retired" hidden>
+        <h2>This design has been retired</h2>
+        <div id="retired-grid"></div>
+      </section>`;
+  });
+
+  it("shows the first 6 products as store cards and reveals the section", () => {
+    renderRetiredProduct(makeProducts(10));
+
+    const cards = document.querySelectorAll("#retired-grid .product-card");
+    expect(cards).toHaveLength(6);
+    expect(cards[1].querySelector("a").getAttribute("href")).toBe("product.html?key=product_1");
+    expect(cards[0].querySelector(".product-name").textContent).toBe("Tee <0>");
+    expect(document.getElementById("retired").hidden).toBe(false);
+  });
+
+  it("shows fewer cards when the store has fewer than 6 products", () => {
+    renderRetiredProduct(makeProducts(2));
+    expect(document.querySelectorAll("#retired-grid .product-card")).toHaveLength(2);
   });
 });

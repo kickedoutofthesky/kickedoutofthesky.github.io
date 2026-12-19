@@ -54,11 +54,16 @@ describe("Product page", () => {
         });
     });
 
-    it("shows an error for an unknown or missing product key", () => {
+    it("shows the retired-design page with current merch for an unknown key", () => {
       cy.visitWith("/store/product.html?key=product_does_not_exist");
-      cy.get("#error").should("be.visible").and("contain", "Product not found. Please return to the store.");
+      cy.get("#retired").should("be.visible").and("contain", "This design has been retired");
+      cy.get("#retired-grid .product-card").should("have.length.at.most", 6).and("have.length.greaterThan", 0);
+      cy.get("#retired").contains("a", "Shop all merch").should("have.attr", "href", "/store/");
       cy.get("#product-detail").should("not.be.visible");
+      cy.get("#error").should("not.be.visible");
+    });
 
+    it("shows an error for a missing product key", () => {
       cy.visitWith("/store/product.html");
       cy.get("#error").should("be.visible").and("contain", "Product not found");
     });
