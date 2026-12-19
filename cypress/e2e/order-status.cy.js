@@ -67,7 +67,7 @@ describe("Order status page", () => {
       cy.get("[data-testid='order-status-page']").should("be.visible");
       cy.get("label[for='printful-order-id']").should("contain", "Order number").and("contain", "*");
       cy.get("label[for='email']").should("contain", "Email Address").and("contain", "*");
-      cy.get("#printful-order-id").should("have.attr", "placeholder", "e.g., PF123456789");
+      cy.get("#printful-order-id").should("have.attr", "placeholder", "e.g., 123456789");
       cy.get("#email").should("have.attr", "placeholder", "your@example.com");
       cy.get("#search-btn").should("be.disabled").and("contain", "Track Order").and("not.have.class", "active");
     });
@@ -220,7 +220,7 @@ describe("Order status page", () => {
       {
         statusCode: 404,
         body: { error: "Not found" },
-        message: "Order not found. Please check your Order ID and email address.",
+        message: "Order not found. Please check your order number and email address.",
       },
       {
         statusCode: 403,
