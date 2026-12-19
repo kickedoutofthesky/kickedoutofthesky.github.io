@@ -43,7 +43,7 @@ describe("Product page", () => {
     it("updates the document title and adds Product schema markup", () => {
       visitProduct(TEE);
 
-      cy.title().should("eq", "Text Tee | Kicked Out of the Sky Store");
+      cy.title().should("eq", "Text Tee | Kicked Out Of The Sky Store");
       cy.get("script[type='application/ld+json']")
         .then($scripts => [...$scripts].map(s => JSON.parse(s.textContent)).find(d => d["@type"] === "Product"))
         .should(schema => {
@@ -61,6 +61,7 @@ describe("Product page", () => {
       cy.get("#retired").contains("a", "Shop all merch").should("have.attr", "href", "/store/");
       cy.get("#product-detail").should("not.be.visible");
       cy.get("#error").should("not.be.visible");
+      cy.title().should("eq", "Design retired | Kicked Out Of The Sky Store");
     });
 
     it("shows an error for a missing product key", () => {

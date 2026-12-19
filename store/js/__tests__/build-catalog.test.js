@@ -302,7 +302,7 @@ describe("generated files match a fresh build (edit merch.config.json, not the o
   test("store/p share pages use the display names", () => {
     for (const product of fresh.products.products) {
       const html = fs.readFileSync(path.join(ROOT, "store", "p", product.product_key, "index.html"), "utf8");
-      expect(html).toContain(`<title>${product.display_name} - Kicked Out of the Sky</title>`);
+      expect(html).toContain(`<title>${product.display_name} - Kicked Out Of The Sky</title>`);
     }
   });
 

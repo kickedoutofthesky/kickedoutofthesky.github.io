@@ -600,6 +600,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       loading.style.display = "none";
       detail.style.display = "none";
       renderRetiredProduct(products);
+      document.title = "Design retired | Kicked Out Of The Sky Store";
       return;
     }
 
@@ -618,11 +619,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         "@context": "https://schema.org/",
         "@type": "Product",
         name: schemaName,
-        description: `${schemaName} - Official Kicked Out of the Sky merchandise. Available in multiple colors and sizes.`,
+        description: `${schemaName} - Official Kicked Out Of The Sky merchandise. Available in multiple sizes.`,
         image: `https://www.kickedoutofthesky.com/store/${encodeURI(product.image)}`,
         brand: {
           "@type": "Brand",
-          name: "Kicked Out of the Sky",
+          name: "Kicked Out Of The Sky",
         },
         offers: {
           "@type": "AggregateOffer",
@@ -644,22 +645,22 @@ document.addEventListener("DOMContentLoaded", async () => {
       const productUrl = `${baseUrl}p/${product.product_key}/`;
       const canonicalUrl = `https://www.kickedoutofthesky.com/store/product.html?key=${encodeURIComponent(product.product_key)}`;
       const productImageUrl = `${baseUrl}${encodeURI(product.image)}`;
-      const productDescription = `${product.title} - Official Kicked Out of the Sky merchandise. Available in multiple colors and sizes.`;
+      const productDescription = `${product.title} - Official Kicked Out Of The Sky merchandise. Available in multiple sizes.`;
 
-      document.title = `${product.display_name || product.title} | Kicked Out of the Sky Store`;
+      document.title = `${product.display_name || product.title} | Kicked Out Of The Sky Store`;
 
       const metaUpdates = {
         'meta[name="description"]': { attr: "content", value: productDescription },
         'meta[property="og:title"]': {
           attr: "content",
-          value: `${product.display_name || product.title} | Kicked Out of the Sky Store`,
+          value: `${product.display_name || product.title} | Kicked Out Of The Sky Store`,
         },
         'meta[property="og:description"]': { attr: "content", value: productDescription },
         'meta[property="og:url"]': { attr: "content", value: productUrl },
         'meta[property="og:image"]': { attr: "content", value: productImageUrl },
         'meta[name="twitter:title"]': {
           attr: "content",
-          value: `${product.display_name || product.title} | Kicked Out of the Sky Store`,
+          value: `${product.display_name || product.title} | Kicked Out Of The Sky Store`,
         },
         'meta[name="twitter:description"]': { attr: "content", value: productDescription },
         'link[rel="canonical"]': { attr: "href", value: canonicalUrl },

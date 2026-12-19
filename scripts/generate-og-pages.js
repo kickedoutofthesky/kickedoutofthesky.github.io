@@ -113,8 +113,8 @@ for (const product of products) {
   const shareUrl = `${BASE_URL}/store/p/${product.product_key}/`;
 
   const html = buildPage({
-    title: `${product.display_name || product.title} - Kicked Out of the Sky`,
-    description: `Shop ${product.title}. Official Kicked Out of the Sky merchandise.`,
+    title: `${product.display_name || product.title} - Kicked Out Of The Sky`,
+    description: `Shop ${product.title}. Official Kicked Out Of The Sky merchandise.`,
     url: shareUrl,
     imageUrl,
     redirectUrl,

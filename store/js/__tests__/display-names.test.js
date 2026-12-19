@@ -85,9 +85,9 @@ describe("Consistent, shorter product names (Item 6)", () => {
 
     test("OG page title should include display_name", () => {
       const displayName = "Long Sleeve Tee Singles Color Block";
-      const title = `${displayName} | Kicked Out of the Sky Store`;
+      const title = `${displayName} | Kicked Out Of The Sky Store`;
 
-      expect(title).toBe("Long Sleeve Tee Singles Color Block | Kicked Out of the Sky Store");
+      expect(title).toBe("Long Sleeve Tee Singles Color Block | Kicked Out Of The Sky Store");
       expect(title).not.toContain("Unisex");
       expect(title).not.toContain("w/");
     });
