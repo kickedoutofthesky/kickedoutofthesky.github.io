@@ -87,6 +87,18 @@ function buildPage({ title, description, url, imageUrl, redirectUrl, productKey 
 </html>`;
 }
 
+// Remove OG pages for products that are no longer in the catalog
+const currentKeys = new Set(products.map(product => product.product_key));
+const ogRoot = path.join(ROOT, "store", "p");
+if (fs.existsSync(ogRoot)) {
+  for (const entry of fs.readdirSync(ogRoot, { withFileTypes: true })) {
+    if (entry.isDirectory() && !currentKeys.has(entry.name)) {
+      fs.rmSync(path.join(ogRoot, entry.name), { recursive: true, force: true });
+      console.log(`🗑️  Removed retired product page: store/p/${entry.name}/`);
+    }
+  }
+}
+
 let generated = 0;
 
 // Generate per-product pages: store/p/{product_key}/index.html

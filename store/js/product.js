@@ -606,6 +606,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     try {
       const baseUrl = `${window.location.protocol}//${window.location.host}/store/`;
       const productUrl = `${baseUrl}p/${product.product_key}/`;
+      const canonicalUrl = `https://www.kickedoutofthesky.com/store/product.html?key=${encodeURIComponent(product.product_key)}`;
       const productImageUrl = `${baseUrl}${encodeURI(product.image)}`;
       const productDescription = `${product.title} - Official Kicked Out of the Sky merchandise. Available in multiple colors and sizes.`;
 
@@ -625,7 +626,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           value: `${product.display_name || product.title} | Kicked Out of the Sky Store`,
         },
         'meta[name="twitter:description"]': { attr: "content", value: productDescription },
-        'link[rel="canonical"]': { attr: "href", value: productUrl },
+        'link[rel="canonical"]': { attr: "href", value: canonicalUrl },
       };
 
       for (const [selector, update] of Object.entries(metaUpdates)) {
