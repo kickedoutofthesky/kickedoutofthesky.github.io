@@ -198,19 +198,25 @@
         right: -10px;
       }
     }
-    /* Tablets: five links need the room, so tighten the gaps and the logo */
+    /* Tablets and small laptops: six links need the room, so tighten the gaps, type and logo */
     @media (min-width: 768px) and (max-width: 991px) {
       #navbarMain .header-inner {
         padding: 0 24px;
       }
+    }
+    @media (min-width: 768px) and (max-width: 1199px) {
       #navbarMain .header-logo {
-        width: 30vw;
+        width: 26vw;
       }
       #navbarMain #siteNav {
-        gap: 20px;
+        gap: 16px;
+      }
+      #navbarMain #siteNav a {
+        font-size: 0.8rem;
+        letter-spacing: 0.06em;
       }
       #navbarMain .header-cart {
-        margin-left: 20px;
+        margin-left: 16px;
       }
     }
   </style>
@@ -227,6 +233,7 @@
     <nav id="siteNav" aria-label="Main">
       <a href="/#music">Music</a>
       <a href="/#videos">Videos</a>
+      <a href="/#about">About</a>
       <a href="/store/index.html">Merch</a>
       <a href="/store/order-status.html">Orders</a>
       <a href="/#contact">Contact</a>

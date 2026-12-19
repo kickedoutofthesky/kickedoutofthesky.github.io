@@ -30,7 +30,7 @@ describe("Shared navbar hamburger menu", () => {
     nav = document.getElementById("siteNav");
   });
 
-  test("renders the toggle closed with the Music, Videos, Merch, Orders, Contact links in order", () => {
+  test("renders the toggle closed with the Music, Videos, About, Merch, Orders, Contact links in order", () => {
     expect(toggle.getAttribute("aria-label")).toBe("Toggle menu");
     expect(toggle.getAttribute("aria-controls")).toBe("siteNav");
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
@@ -38,6 +38,7 @@ describe("Shared navbar hamburger menu", () => {
     expect([...nav.querySelectorAll("a")].map(a => a.getAttribute("href"))).toEqual([
       "/#music",
       "/#videos",
+      "/#about",
       "/store/index.html",
       "/store/order-status.html",
       "/#contact",
@@ -90,6 +91,7 @@ describe("Shared navbar on the homepage and cart count", () => {
     expect([...document.querySelectorAll("#siteNav a")].map(a => a.getAttribute("href"))).toEqual([
       "#music",
       "#videos",
+      "#about",
       "/store/index.html",
       "/store/order-status.html",
       "#contact",

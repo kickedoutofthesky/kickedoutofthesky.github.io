@@ -1317,6 +1317,7 @@ body.home {
 /* Full-bleed dotted background; content stays in the 1120px column */
 .home .music,
 .home .videos,
+.home .about,
 .home .contact {
   max-width: none;
   padding-left: max(20px, calc((100% - 1120px) / 2));
@@ -1325,8 +1326,68 @@ body.home {
 @media (min-width: 768px) {
   .home .music,
   .home .videos,
+  .home .about,
   .home .contact {
     padding-left: max(40px, calc((100% - 1120px) / 2));
     padding-right: max(40px, calc((100% - 1120px) / 2));
   }
+}
+
+/* About */
+.about-photo {
+  margin: 0 auto 32px;
+  max-width: 70ch;
+  font-size: 1.05rem;
+}
+.about-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.about-photo figcaption {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--muted, #bbb);
+  text-align: right;
+}
+.about-body {
+  max-width: 70ch;
+  margin: 0 auto;
+  font-size: 1.05rem;
+}
+.about-body p {
+  margin: 0 0 1.2em;
+  font-size: 1em;
+  line-height: 1.7;
+}
+.about-body .about-press {
+  font-size: 0.9rem;
+  color: var(--muted, #bbb);
+}
+.about-press ul {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.about-press li {
+  display: inline;
+}
+.about-press li + li::before {
+  content: " · ";
+  white-space: pre;
+}
+.about-body .about-press a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--rhodamine);
+  text-underline-offset: 3px;
+}
+.about-body .about-press a:hover {
+  color: var(--rhodamine);
+}
+.about-actions {
+  margin-top: 28px;
 }

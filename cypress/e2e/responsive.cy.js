@@ -136,7 +136,7 @@ describe("Store header", () => {
         cy.visitWith(path, { cart: CART });
         cy.get(ready).should("be.visible");
         expectNoHorizontalOverflow(path);
-        cy.get("#navbarMain #siteNav a").should("have.length", 5);
+        cy.get("#navbarMain #siteNav a").should("have.length", 6);
         cy.get("#navbarMain #siteNav a, #navbarMain .header-cart, #navbarMain .header-logo").each($el => {
           if ($el[0].getBoundingClientRect().width === 0) return; // menu links are hidden on phones until opened
           const rect = $el[0].getBoundingClientRect();
@@ -151,7 +151,7 @@ describe("Store header", () => {
           cy.get("#navbarMain").should($nav => expect($nav[0].offsetHeight, `${path} navbar height`).to.be.below(80));
         } else {
           cy.get("#menuToggle").should("not.be.visible");
-          cy.get("#navbarMain #siteNav a:visible").should("have.length", 5);
+          cy.get("#navbarMain #siteNav a:visible").should("have.length", 6);
         }
       });
     });
@@ -291,6 +291,7 @@ describe("Layout at every width", () => {
         expect([...$links].map(a => a.textContent.trim())).to.deep.equal([
           "Music",
           "Videos",
+          "About",
           "Merch",
           "Orders",
           "Contact",

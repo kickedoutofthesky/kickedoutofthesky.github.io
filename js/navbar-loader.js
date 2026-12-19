@@ -4,7 +4,7 @@
  */
 
 // Start the request straight away so the header is ready as soon as the DOM is
-const navbarRequest = fetch("/navbar.html?v=9bb92adbeb").then(response => {
+const navbarRequest = fetch("/navbar.html?v=6bd81710eb").then(response => {
   if (!response.ok) throw new Error("Failed to load navbar");
   return response.text();
 });
@@ -78,7 +78,13 @@ function initHomeScroll() {
   const header = document.getElementById("navbarMain");
   if (!header) return;
   // Menu link for each homepage section (Merch leads to the store page)
-  const sectionLinks = { music: "#music", videos: "#videos", merch: "/store/index.html", contact: "#contact" };
+  const sectionLinks = {
+    music: "#music",
+    videos: "#videos",
+    about: "#about",
+    merch: "/store/index.html",
+    contact: "#contact",
+  };
   const sections = Object.keys(sectionLinks)
     .map(id => ({ el: document.getElementById(id), href: sectionLinks[id] }))
     .filter(s => s.el);

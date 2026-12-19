@@ -113,10 +113,81 @@ describe("Main site", () => {
       cy.get("meta[property='og:type']").should("have.attr", "content", "website");
     });
 
+    describe("About section", () => {
+      const PRESS = [
+        "https://idioteq.com/pop-punk-sober-kicked-out-of-the-sky-better-part-of-me/",
+        "https://shoutoutla.com/meet-matt-bachman-musician-producer-music-craftsman/",
+        "https://voyagela.com/interview/check-out-matt-bachmans-story",
+        "https://girlattherockshows.com/2021/05/25/an-interview-with-kicked-out-of-the-sky/",
+        "https://www.musicconnection.com/new-music-critique-kicked-out-of-the-sky/",
+      ];
+
+      it("sits between Videos and Merch with the bio, photo and caption", () => {
+        cy.visitWith("/");
+        cy.get("#videos + #about + #merch").should("exist");
+        cy.get("#about h2.section-title").should("have.text", "About");
+        cy.get("#about .about-body > p").should("have.length.at.least", 3);
+        cy.get("#about-release-line").should("contain.text", "Happy Ever After out January 15");
+        cy.get("#about picture img")
+          .should("have.attr", "alt", "Matt Bachman of Kicked Out Of The Sky")
+          .and("have.attr", "loading", "lazy")
+          .and("have.attr", "width", "1200");
+        cy.get("#about figcaption").should("have.text", "Photo: Christa Bachman / Let Go Media");
+      });
+
+      it("keeps the photo in 3:2 and as wide as the text below it", () => {
+        cy.viewport(1280, 800);
+        cy.visitWith("/");
+        cy.get("#about picture img")
+          .scrollIntoView()
+          .should($img => {
+            const { width, height } = $img[0].getBoundingClientRect();
+            expect(Math.abs(width / height - 1.5)).to.be.lessThan(0.01);
+          });
+        cy.get("#about picture img").then($img =>
+          cy.get("#about .about-body").then($v => {
+            expect(Math.round($img[0].getBoundingClientRect().width)).to.equal(
+              Math.round($v[0].getBoundingClientRect().width)
+            );
+          })
+        );
+      });
+
+      it("links the five press features and the two buttons", () => {
+        cy.visitWith("/");
+        PRESS.forEach(href =>
+          cy
+            .get(`#about .about-press a[href='${href}']`)
+            .should("have.attr", "target", "_blank")
+            .and("have.attr", "rel", "noopener noreferrer")
+        );
+        cy.get("#about .btn-outline")
+          .should("contain.text", "Press kit")
+          .and("have.attr", "href", "https://drive.google.com/drive/folders/1C8A_wV6N0bkMGu8PyKBRZKOWm0b--EZ2")
+          .and("have.attr", "target", "_blank");
+        cy.get("#about .btn-main").should("contain.text", "Press & booking").and("have.attr", "href", "#contact");
+      });
+
+      it("has an About link in the menu on the homepage and on the store", () => {
+        cy.viewport(1280, 800);
+        cy.visitWith("/");
+        cy.get("#siteNav a[href='#about']").should("have.text", "About");
+        cy.visitWith("/store/index.html");
+        cy.get("#siteNav a[href='/#about']").should("have.text", "About");
+      });
+
+      it("highlights About in the menu when scrolled to it", () => {
+        cy.viewport(1280, 800);
+        cy.visitWith("/");
+        cy.get("#about").scrollIntoView();
+        cy.get("#siteNav a[href='#about']").should("have.attr", "aria-current", "true");
+      });
+    });
+
     it("shows the main sections with in-page navigation", () => {
       cy.visitWith("/");
-      ["Music", "Videos", "Merch", "Contact"].forEach(section => cy.contains("h2", section).should("exist"));
-      ["#music", "#videos", "#contact"].forEach(anchor => {
+      ["Music", "Videos", "About", "Merch", "Contact"].forEach(section => cy.contains("h2", section).should("exist"));
+      ["#music", "#videos", "#about", "#contact"].forEach(anchor => {
         cy.get(`#siteNav a[href='${anchor}']`).should("exist");
         cy.get(anchor).should("exist");
       });
@@ -124,14 +195,18 @@ describe("Main site", () => {
       cy.get("h1").should("contain.text", "Pop Punk / Alt Rock");
     });
 
-    it("uses the same menu as the store: four links plus the cart icon", () => {
+    it("uses the same menu as the store: six links plus the cart icon", () => {
       const menu = () =>
         cy.get("#navbarMain").then($nav => ({
           links: [...$nav.find("#siteNav a")].map(a => a.textContent.trim()),
           cart: $nav.find(".header-cart").attr("href"),
           badge: $nav.find("[data-testid='cart-count']").length,
         }));
-      const expected = { links: ["Music", "Videos", "Merch", "Orders", "Contact"], cart: "/store/cart.html", badge: 1 };
+      const expected = {
+        links: ["Music", "Videos", "About", "Merch", "Orders", "Contact"],
+        cart: "/store/cart.html",
+        badge: 1,
+      };
 
       cy.viewport(1280, 800);
       cy.visitWith("/");
@@ -147,7 +222,7 @@ describe("Main site", () => {
         cy.get("#navbarMain .header-cart").should("be.visible");
         cy.get("#menuToggle").click().should("have.attr", "aria-expanded", "true");
         menu().should("deep.equal", expected);
-        cy.get("#siteNav a:visible").should("have.length", 5);
+        cy.get("#siteNav a:visible").should("have.length", 6);
       });
     });
 
