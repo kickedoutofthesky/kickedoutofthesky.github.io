@@ -61,6 +61,24 @@ describe("Success page", () => {
     });
   });
 
+  it("shows the catalog display name when Stripe sends a Printful-style title", () => {
+    cy.intercept("GET", "**/api/order-details?session_id=*", {
+      statusCode: 200,
+      body: {
+        ...ORDER_DETAILS,
+        lineItems: [{ name: "Unisex Tee w/ Text - Black / S", quantity: 1, unitPrice: 2500, amount: 2500 }],
+      },
+    });
+    visitSuccess();
+    cy.get("#order-items > div")
+      .should("have.length", 1)
+      .first()
+      .should("contain", "Text Tee")
+      .and("not.contain", "Unisex Tee")
+      .find("img")
+      .shouldShowImage("Unisex Tee w Text - Front - Black.jpg");
+  });
+
   it("finds the product image when Stripe sends the catalog display name", () => {
     cy.intercept("GET", "**/api/order-details?session_id=*", {
       statusCode: 200,
@@ -138,7 +156,8 @@ describe("Success page", () => {
       cy.get("#order-items > div").should("have.length", 2);
       cy.get("#order-items > div")
         .eq(0)
-        .should("contain", "Unisex Tee w/ Text")
+        .should("contain", "Text Tee")
+        .and("not.contain", "Unisex")
         .and("not.contain", "Black / S")
         .and("contain", "Qty: 2 × $25.00")
         .and("contain", "$50.00")
@@ -268,7 +287,7 @@ describe("Success page", () => {
     visitSuccess();
     cy.wait("@orderDetails");
 
-    cy.get("#order-items").should("contain", "Die-cut Sticker w/ Text").and("contain", "$16.50");
+    cy.get("#order-items").should("contain", "Text Sticker").and("contain", "$16.50");
     cy.get("#customer-name").should("have.text", "Ana Fan");
     cy.get("#shipping-address").should("contain", "10 Queen St").and("contain", "Canada");
     cy.get("#summary-total").should("have.text", "$31.50");

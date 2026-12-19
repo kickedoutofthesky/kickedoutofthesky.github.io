@@ -634,7 +634,7 @@
 
                 itemHtml += `<div style="flex: 1; min-width: 0;">
                   <div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px">
-                    <div style="color: #fff; font-weight: bold">${productTitle || item.name || "Item"}</div>
+                    <div style="color: #fff; font-weight: bold">${product?.display_name || productTitle || item.name || "Item"}</div>
                     <div style="color: var(--accent); font-weight: bold; white-space: nowrap">${currencySymbol}${lineTotal.toFixed(2)}</div>
                   </div>
                   ${details.map(line => `<div style="color: #999; font-size: 0.85rem; line-height: 1.6">${line}</div>`).join("")}
