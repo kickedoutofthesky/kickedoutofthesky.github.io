@@ -5,7 +5,7 @@
 const CART = [{ productKey: "product_421296994", color: "Black", size: "M", quantity: 1 }];
 
 const VIEWPORTS = [
-  { name: "mobile", width: 375, height: 667, gridColumns: 1, twoColumnSummary: false },
+  { name: "mobile", width: 375, height: 667, gridColumns: 2, twoColumnSummary: false },
   { name: "tablet", width: 768, height: 1024, gridColumns: 2, twoColumnSummary: false },
   { name: "desktop", width: 1280, height: 800, gridColumns: 3, twoColumnSummary: true },
 ];

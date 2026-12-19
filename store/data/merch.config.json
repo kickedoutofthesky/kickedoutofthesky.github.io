@@ -182,7 +182,7 @@
       "garment": "Hoodie",
       "garment_details": "hoodie",
       "category": "hoodies",
-      "sort": 30,
+      "sort": 40,
       "hidden": false,
       "size_guide": "Unisex Hoodie",
       "shipping_category": "apparel"
@@ -193,7 +193,7 @@
       "garment": "Crewneck",
       "garment_details": "sweatshirt",
       "category": "sweatshirts",
-      "sort": 40,
+      "sort": 30,
       "hidden": false,
       "size_guide": "Unisex Crewneck Sweatshirt",
       "shipping_category": "apparel"
@@ -205,7 +205,7 @@
       "garment": "Long Sleeve",
       "garment_details": "long-sleeve",
       "category": "long-sleeve",
-      "sort": 120,
+      "sort": 100,
       "hidden": false,
       "size_guide": "Unisex Long Sleeve T-shirt",
       "shipping_category": "apparel"
@@ -217,7 +217,7 @@
       "garment": "Crewneck",
       "garment_details": "sweatshirt",
       "category": "sweatshirts",
-      "sort": 180,
+      "sort": 110,
       "hidden": false,
       "size_guide": "Unisex Crewneck Sweatshirt",
       "shipping_category": "apparel"
@@ -229,7 +229,7 @@
       "garment": "Hoodie",
       "garment_details": "hoodie",
       "category": "hoodies",
-      "sort": 150,
+      "sort": 120,
       "hidden": false,
       "size_guide": "Unisex Hoodie",
       "shipping_category": "apparel"
@@ -241,7 +241,7 @@
       "garment": "Crewneck",
       "garment_details": "sweatshirt",
       "category": "sweatshirts",
-      "sort": 200,
+      "sort": 150,
       "hidden": false,
       "size_guide": "Unisex Crewneck Sweatshirt",
       "shipping_category": "apparel"
@@ -277,7 +277,7 @@
       "garment": "Tee",
       "garment_details": "tee",
       "category": "tees",
-      "sort": 100,
+      "sort": 130,
       "hidden": false,
       "size_guide": "Unisex T-shirt",
       "shipping_category": "apparel"
@@ -301,7 +301,7 @@
       "garment": "Long Sleeve",
       "garment_details": "long-sleeve",
       "category": "long-sleeve",
-      "sort": 130,
+      "sort": 180,
       "hidden": false,
       "size_guide": "Unisex Long Sleeve T-shirt",
       "shipping_category": "apparel"
@@ -313,7 +313,7 @@
       "garment": "Hoodie",
       "garment_details": "hoodie",
       "category": "hoodies",
-      "sort": 170,
+      "sort": 200,
       "hidden": false,
       "size_guide": "Unisex Hoodie",
       "shipping_category": "apparel"
@@ -325,7 +325,7 @@
       "garment": "Tee",
       "garment_details": "tee",
       "category": "tees",
-      "sort": 110,
+      "sort": 170,
       "hidden": false,
       "size_guide": "Unisex T-shirt",
       "shipping_category": "apparel"
@@ -358,7 +358,7 @@
       "garment": "Crewneck",
       "garment_details": "sweatshirt",
       "category": "sweatshirts",
-      "sort": 80,
+      "sort": 70,
       "hidden": false,
       "size_guide": "Unisex Crewneck Sweatshirt",
       "shipping_category": "apparel"
@@ -369,7 +369,7 @@
       "garment": "Hoodie",
       "garment_details": "hoodie",
       "category": "hoodies",
-      "sort": 70,
+      "sort": 80,
       "hidden": false,
       "size_guide": "Unisex Hoodie",
       "shipping_category": "apparel"
