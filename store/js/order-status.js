@@ -133,12 +133,12 @@ async function handleSearch() {
   }
 
   if (!printfulOrderId) {
-    showError("Please enter a Printful Order ID");
+    showError("Please enter your order number");
     return;
   }
 
   if (!isValidPrintfulOrderId(printfulOrderId)) {
-    showError("Printful Order ID must start with 'PF'");
+    showError("Please check your order number. It's in your confirmation email");
     return;
   }
 
@@ -174,7 +174,7 @@ async function handleSearch() {
 
       // Handle specific error codes
       if (response.status === 404) {
-        errorMsg = "Order not found. Please check your Order ID and email address.";
+        errorMsg = "Order not found. Please check your order number and email address.";
       } else if (response.status === 403) {
         errorMsg = "The email address does not match this order. Please verify and try again.";
       }

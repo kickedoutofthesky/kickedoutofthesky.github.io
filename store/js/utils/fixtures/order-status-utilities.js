@@ -332,7 +332,7 @@ export function buildErrorMessage(statusCode, responseData = {}) {
   let message = responseData.error || responseData.message || "Failed to fetch order status";
 
   if (statusCode === 404) {
-    message = "Order not found. Please check your Order ID and email address.";
+    message = "Order not found. Please check your order number and email address.";
   } else if (statusCode === 403) {
     message = "The email address does not match this order. Please verify and try again.";
   } else if (statusCode === 500) {
