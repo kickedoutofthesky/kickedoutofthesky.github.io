@@ -56,6 +56,26 @@ describe("Main site", () => {
       });
     });
 
+    it("captions each thumbnail with its video title", () => {
+      cy.visitWith("/");
+      cy.get(".video-side .video-caption").then($captions =>
+        expect([...$captions].map(c => c.textContent)).to.deep.equal([
+          "Better Part Of Me (Official Lyric Video)",
+          "Wasting My Life Away (Official Music Video)",
+          "Levity of Lies (Official Video)",
+          "Kicked Out Of The Sky (Official Video)",
+        ])
+      );
+    });
+
+    it("keeps section headings clear of the fixed header when jumping to a menu link", () => {
+      cy.visitWith("/");
+      cy.get("section[id]").each($section => {
+        const margin = parseFloat(getComputedStyle($section[0]).scrollMarginTop);
+        cy.get("#navbarMain").then($header => expect(margin).to.be.at.least($header[0].offsetHeight - 1));
+      });
+    });
+
     it("has the title, description, canonical, favicon and social sharing tags", () => {
       cy.visitWith("/");
       cy.title().should("eq", "Kicked Out Of The Sky | Pop Punk / Alt Rock | Official Website");
@@ -152,6 +172,13 @@ describe("Main site", () => {
       cy.visitWith("/");
       cy.get("#siteNav a").contains("Merch").should("have.attr", "href", "/store/index.html");
       cy.get(".merch-tile").should("have.length", 3);
+      cy.get(".merch-tile span").then($names =>
+        expect([...$names].map(n => n.textContent)).to.deep.equal([
+          "Happiness Is Overrated Tee",
+          "Singles Color Block Hoodie",
+          "Happiness Is Overrated Long Sleeve",
+        ])
+      );
     });
 
     it("gives each Out now card one Listen button, matching its cover link", () => {

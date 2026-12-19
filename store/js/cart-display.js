@@ -33,6 +33,7 @@ function getCountryName(code) {
   return code;
 }
 let isCheckingOut = false;
+let currentSubtotalCents = 0;
 let currentShippingCost = null;
 let shippingCalculationTimeout = null;
 let shippingRequestId = 0;
@@ -282,6 +283,7 @@ async function calculateShippingEstimate(country) {
     shippingEl.textContent = "Calculating...";
     shippingEl.style.color = "";
   }
+  setEstimatedTotal(null);
 
   try {
     const backendUrl = window.__API_URL__;
@@ -338,9 +340,16 @@ async function calculateShippingEstimate(country) {
   }
 }
 
+function setEstimatedTotal(shippingCents) {
+  const totalEl = document.getElementById("estimated-total");
+  if (!totalEl) return;
+  totalEl.textContent = shippingCents === null ? "—" : formatUSD(currentSubtotalCents + shippingCents);
+}
+
 function updateShippingEstimateDisplay(message = null, neutralText = null) {
   const shippingEl = document.getElementById("shipping-estimate");
   if (!shippingEl) return;
+  setEstimatedTotal(neutralText || message ? null : currentShippingCost);
 
   if (neutralText) {
     shippingEl.textContent = neutralText;
@@ -613,6 +622,8 @@ function updateSubtotalDisplay() {
   });
 
   subtotalEl.textContent = formatUSD(subtotalCents);
+  currentSubtotalCents = subtotalCents;
+  setEstimatedTotal(currentShippingCost);
 }
 
 function updateCartQuantity(index, quantity) {

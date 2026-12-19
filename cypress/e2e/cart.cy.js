@@ -146,6 +146,19 @@ describe("Cart page", () => {
       cy.get("#shipping-country option[value='US']").should("have.text", "United States");
       cy.get("@calculateShipping.all").should("have.length", 0);
       cy.get("[data-testid='shipping-estimate']").should("have.text", "—");
+      cy.get("[data-testid='estimated-total']").should("have.text", "—");
+    });
+
+    it("shows an estimated total of subtotal plus shipping", () => {
+      cy.get("#shipping-country").select("US");
+      cy.wait("@calculateShipping");
+      cy.get("[data-testid='shipping-estimate']").should("have.text", "$9.99");
+      cy.get("[data-testid='cart-subtotal']")
+        .invoke("text")
+        .then(text => {
+          const total = (parseFloat(text.replace(/[^0-9.]/g, "")) + 9.99).toFixed(2);
+          cy.get("[data-testid='estimated-total']").should("have.text", `$${total}`);
+        });
     });
 
     it("requests a shipping estimate with the cart's variant IDs and shows the result", () => {
