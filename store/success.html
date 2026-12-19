@@ -214,6 +214,28 @@
                   <span id="summary-total">$0.00</span>
                 </div>
               </div>
+
+              <!-- What happens next -->
+              <div
+                id="next-steps"
+                style="
+                  background: #141414;
+                  padding: 20px;
+                  border-radius: 8px;
+                  border: 1px solid #262626;
+                  margin-top: 25px;
+                "
+              >
+                <h4 style="color: #fff; margin-bottom: 10px; margin-top: 0; font-size: 0.95rem">What happens next</h4>
+                <p style="color: #ccc; font-size: 0.9rem; line-height: 1.6; margin: 0">
+                  Your merch is printed to order. You'll get an email with tracking when it ships, usually within 2 to 7
+                  business days.
+                </p>
+              </div>
+              <div id="next-steps-actions" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px">
+                <a href="/store/order-status.html" class="btn btn-primary">Track your order</a>
+                <a href="/store/" class="btn btn-outline-secondary">Continue shopping</a>
+              </div>
             </div>
 
             <!-- RIGHT COLUMN: Customer & Shipping Info -->
@@ -350,7 +372,7 @@
 
       // Find product by title
       function findProductByTitle(title) {
-        return productsData.find(p => p.title === title);
+        return productsData.find(p => p.display_name === title || p.title === title);
       }
 
       // Show/hide loading indicator
@@ -579,7 +601,7 @@
                 // Add product image if available
                 if (imageUrl) {
                   itemHtml += `<div style="flex-shrink: 0; width: 80px; height: 80px; overflow: hidden; border-radius: 4px;">
-                    <img loading="lazy" src="${imageUrl}" alt="${product.display_name || productTitle}" style="width: 100%; height: 100%; object-fit: cover;${itemIsSticker ? " transform: scale(1.75);" : ""}">
+                    <img src="${imageUrl}" alt="${product.display_name || productTitle}" style="width: 100%; height: 100%; object-fit: cover;${itemIsSticker ? " transform: scale(1.75);" : ""}">
                   </div>`;
                 }
 

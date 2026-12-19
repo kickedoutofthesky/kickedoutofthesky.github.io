@@ -60,6 +60,20 @@ describe("Success page", () => {
     });
   });
 
+  it("finds the product image when Stripe sends the catalog display name", () => {
+    cy.intercept("GET", "**/api/order-details?session_id=*", {
+      statusCode: 200,
+      body: {
+        ...ORDER_DETAILS,
+        lineItems: [{ name: "Text Tee - Black / S", quantity: 1, unitPrice: 2500, amount: 2500 }],
+      },
+    });
+    visitSuccess();
+    cy.get("#order-items img")
+      .should("have.attr", "alt", "Text Tee")
+      .shouldShowImage("Unisex Tee w Text - Front - Black.jpg");
+  });
+
   it("hides the Tax line when no tax was charged", () => {
     cy.intercept("GET", "**/api/order-details?session_id=*", {
       statusCode: 200,
@@ -114,6 +128,26 @@ describe("Success page", () => {
           .contains("div", /^\$50\.00$/)
           .should("have.css", "color", accent)
       );
+    });
+
+    it("loads order images eagerly", () => {
+      cy.get("#order-items img").should("have.length", 2).and("not.have.attr", "loading");
+    });
+
+    it("explains what happens next and links to Orders and the store", () => {
+      cy.get("#next-steps")
+        .should("be.visible")
+        .and("contain", "What happens next")
+        .and("contain", "Your merch is printed to order");
+      cy.get("#next-steps-actions a")
+        .should("have.length", 2)
+        .eq(0)
+        .should("have.text", "Track your order")
+        .and("have.attr", "href", "/store/order-status.html");
+      cy.get("#next-steps-actions a")
+        .eq(1)
+        .should("have.text", "Continue shopping")
+        .and("have.attr", "href", "/store/");
     });
 
     it("shows the order summary totals", () => {
