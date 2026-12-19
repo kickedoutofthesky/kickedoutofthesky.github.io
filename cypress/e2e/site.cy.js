@@ -61,9 +61,9 @@ describe("Main site", () => {
       cy.get(".video-side .video-caption").then($captions =>
         expect([...$captions].map(c => c.textContent)).to.deep.equal([
           "Better Part Of Me (Official Lyric Video)",
-          "Wasting My Life Away (Official Music Video)",
-          "Levity of Lies (Official Video)",
+          "How I Feel (Official Video)",
           "Kicked Out Of The Sky (Official Video)",
+          "Rise Above (Official Video)",
         ])
       );
     });
