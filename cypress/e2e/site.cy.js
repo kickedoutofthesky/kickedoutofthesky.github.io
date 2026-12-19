@@ -115,6 +115,7 @@ describe("Main site", () => {
 
     describe("About section", () => {
       const PRESS = [
+        "https://recovery-arts.org/pr-magazine/issue-16/",
         "https://idioteq.com/pop-punk-sober-kicked-out-of-the-sky-better-part-of-me/",
         "https://shoutoutla.com/meet-matt-bachman-musician-producer-music-craftsman/",
         "https://voyagela.com/interview/check-out-matt-bachmans-story",
@@ -153,8 +154,13 @@ describe("Main site", () => {
         );
       });
 
-      it("links the five press features and the EPK button", () => {
+      it("links the six press features and the EPK button", () => {
         cy.visitWith("/");
+        cy.get("#about .about-press li").should("have.length", PRESS.length);
+        cy.get("#about .about-press li a")
+          .first()
+          .should("have.attr", "href", PRESS[0])
+          .and("contain.text", "Performing Recovery (cover story)");
         PRESS.forEach(href =>
           cy
             .get(`#about .about-press a[href='${href}']`)
