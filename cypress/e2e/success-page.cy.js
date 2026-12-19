@@ -6,7 +6,7 @@ const SESSION_ID = "cs_test_success_123";
 const CART = [{ productKey: "product_421296994", color: "Black", size: "S", quantity: 1 }];
 
 const ORDER_DETAILS = {
-  orderId: "ord_123456",
+  orderId: "123456789",
   customer: { name: "John Doe", email: "john@example.com", phone: "+1234567890" },
   shippingAddress: {
     name: "John Doe",
@@ -74,6 +74,15 @@ describe("Success page", () => {
       .shouldShowImage("Unisex Tee w Text - Front - Black.jpg");
   });
 
+  it("leaves out the order number block when the API returns none", () => {
+    const { orderId, ...withoutId } = ORDER_DETAILS;
+    cy.intercept("GET", "**/api/order-details?session_id=*", { statusCode: 200, body: withoutId }).as("orderDetails");
+    visitSuccess();
+    cy.wait("@orderDetails");
+    cy.get("#order-section").should("be.visible");
+    cy.get("#order-number-block").should("not.be.visible");
+  });
+
   it("hides the Tax line when no tax was charged", () => {
     cy.intercept("GET", "**/api/order-details?session_id=*", {
       statusCode: 200,
@@ -109,14 +118,14 @@ describe("Success page", () => {
       cy.get("#order-items > div")
         .eq(0)
         .should("contain", "Unisex Tee w/ Text - Black / S")
-        .and("contain", "Qty: 2 × $25.00 each")
+        .and("contain", "Qty: 2 × $25.00")
         .and("contain", "$50.00")
         .find("img")
         .should("have.attr", "alt", "Text Tee")
         .shouldShowImage("Unisex Tee w Text - Front - Black.jpg");
       cy.get("#order-items > div")
         .eq(1)
-        .should("contain", "Qty: 1 × $45.00 each")
+        .should("contain", "Qty: 1 × $45.00")
         .find("img")
         .should("have.attr", "alt", "Text Hoodie")
         .shouldShowImage();
@@ -134,11 +143,51 @@ describe("Success page", () => {
       cy.get("#order-items img").should("have.length", 2).and("not.have.attr", "loading");
     });
 
-    it("explains what happens next and links to Orders and the store", () => {
-      cy.get("#next-steps")
+    it("shows the order number in pink under the thank-you line", () => {
+      cy.get("#order-number-block").should("be.visible").and("contain", "Order Number");
+      cy.get("#order-number").should("have.text", "123456789");
+      cy.accentRgb().then(accent => cy.get("#order-number").should("have.css", "color", accent));
+    });
+
+    it("shows the made-to-order callout above the items", () => {
+      cy.get("#production-callout")
         .should("be.visible")
-        .and("contain", "What happens next")
-        .and("contain", "Your merch is printed to order");
+        .and("contain", "✓ Custom Made to Order")
+        .and("contain", "Typical production time: 2-5 business days before shipping")
+        .and("have.css", "border-left-width", "4px");
+      cy.get("#production-callout").then($c =>
+        cy
+          .get("#order-items")
+          .then($i => expect($c[0].getBoundingClientRect().top).to.be.lessThan($i[0].getBoundingClientRect().top))
+      );
+      cy.contains("What happens next").should("not.exist");
+    });
+
+    it("shows color, size and quantity on separate lines next to a white image square", () => {
+      cy.get("#order-items > div")
+        .eq(0)
+        .within(() => {
+          cy.contains("div", /^Color: Black$/).should("exist");
+          cy.contains("div", /^Size: S$/).should("exist");
+          cy.contains("div", /^Qty: 2 × \$25\.00$/).should("exist");
+          cy.get(".order-item-image").should("have.css", "background-color", "rgb(255, 255, 255)");
+        });
+    });
+
+    it("notes USD pricing and links duties/VAT to Shipping & Returns", () => {
+      cy.get("#prices-note")
+        .should("contain", "Prices in USD.")
+        .and("contain", "charged on delivery.")
+        .find("a")
+        .should("contain.text", "import duties or VAT")
+        .and("have.attr", "href", "../legal/shipping-policy.html#duties");
+    });
+
+    it("closes with tracking info, a contact link and the two buttons", () => {
+      cy.get("#next-steps")
+        .should("contain", "You'll get tracking info by email once your order ships.")
+        .find("a[href='/#contact']")
+        .should("have.text", "Contact us.");
       cy.get("#next-steps-actions a")
         .should("have.length", 2)
         .eq(0)

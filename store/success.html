@@ -88,17 +88,9 @@
       }
 
       @media (max-width: 576px) {
-        #order-items > div {
-          flex-wrap: wrap;
-        }
-
-        #order-items > div > div:first-child {
-          width: 100%;
-          margin-bottom: 15px;
-        }
-
-        #order-items > div > div:last-child {
-          width: 100%;
+        #order-items .order-item-image {
+          width: 88px !important;
+          height: 88px !important;
         }
       }
     </style>
@@ -116,6 +108,12 @@
           <div style="text-align: center; margin-bottom: 40px">
             <h1 style="color: #fff; margin-bottom: 20px">✓ Order Successful</h1>
             <p style="color: #ccc; margin-bottom: 10px; font-size: 1.1rem">Thank you for your purchase!</p>
+            <div id="order-number-block" style="display: none; margin-top: 20px">
+              <div style="color: #999; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase">
+                Order Number
+              </div>
+              <div id="order-number" style="color: var(--accent); font-size: 1.8rem; font-weight: bold"></div>
+            </div>
           </div>
 
           <!-- Loading Indicator -->
@@ -153,6 +151,22 @@
               id="order-section"
               style="background: #1a1a1a; padding: 30px; border-radius: 8px; border: 1px solid #262626; display: none"
             >
+              <div
+                id="production-callout"
+                style="
+                  border-left: 4px solid var(--accent);
+                  background: #141414;
+                  padding: 14px 18px;
+                  border-radius: 0 6px 6px 0;
+                  margin-bottom: 25px;
+                "
+              >
+                <div style="color: var(--accent); font-weight: bold; margin-bottom: 4px">✓ Custom Made to Order</div>
+                <div style="color: #ccc; font-size: 0.9rem">
+                  Typical production time: 2-5 business days before shipping
+                </div>
+              </div>
+
               <h3 style="color: #fff; margin-bottom: 25px; margin-top: 0">Order Items</h3>
 
               <!-- Order Items List -->
@@ -215,27 +229,13 @@
                 </div>
               </div>
 
-              <!-- What happens next -->
-              <div
-                id="next-steps"
-                style="
-                  background: #141414;
-                  padding: 20px;
-                  border-radius: 8px;
-                  border: 1px solid #262626;
-                  margin-top: 25px;
-                "
-              >
-                <h4 style="color: #fff; margin-bottom: 10px; margin-top: 0; font-size: 0.95rem">What happens next</h4>
-                <p style="color: #ccc; font-size: 0.9rem; line-height: 1.6; margin: 0">
-                  Your merch is printed to order. You'll get an email with tracking when it ships, usually within 2 to 7
-                  business days.
-                </p>
-              </div>
-              <div id="next-steps-actions" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px">
-                <a href="/store/order-status.html" class="btn btn-primary">Track your order</a>
-                <a href="/store/" class="btn btn-outline-secondary">Continue shopping</a>
-              </div>
+              <p id="prices-note" style="margin: 20px 0 0; font-size: 0.85rem; color: #999; line-height: 1.6">
+                Prices in USD. Orders outside the US may be subject to
+                <a href="../legal/shipping-policy.html#duties" style="color: var(--accent); text-decoration: underline">
+                  import duties or VAT
+                </a>
+                charged on delivery.
+              </p>
             </div>
 
             <!-- RIGHT COLUMN: Customer & Shipping Info -->
@@ -270,6 +270,18 @@
                   <div id="shipping-method" style="color: var(--accent); font-weight: 500"></div>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <div id="next-steps" style="text-align: center; margin-bottom: 40px">
+            <p style="color: #ccc; margin: 0 0 8px">You'll get tracking info by email once your order ships.</p>
+            <p style="color: #999; font-size: 0.9rem; margin: 0 0 24px">
+              Questions?
+              <a href="/#contact" style="color: var(--accent); text-decoration: underline">Contact us.</a>
+            </p>
+            <div id="next-steps-actions" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+              <a href="/store/order-status.html" class="btn btn-primary">Track your order</a>
+              <a href="/store/" class="btn btn-outline-secondary">Continue shopping</a>
             </div>
           </div>
         </main>
@@ -435,7 +447,7 @@
 
           const data = await response.json();
 
-          // orderId logged but not displayed on page per user request
+          // the order number (if the API returns one) is shown in displayOrderDetails
 
           // Validate response contains expected data
           // Display if we have any order data (items, summary, shipping, etc)
@@ -522,6 +534,12 @@
           amount: item.amount !== undefined ? item.amount : item.amount_total,
         }));
 
+        const orderNumber = data.orderId || data.orderNumber || data.printfulOrderId || data.printful_order_id;
+        if (orderNumber) {
+          document.getElementById("order-number").textContent = orderNumber;
+          document.getElementById("order-number-block").style.display = "block";
+        }
+
         const currency = data.currency || "USD";
         const currencySymbol = currency === "USD" ? "$" : currency;
 
@@ -595,25 +613,30 @@
                 const imageUrl = product ? getProductImage(product, color) : null;
                 const itemIsSticker = product && product.title.toLowerCase().includes("sticker");
 
-                // Build item HTML with image
-                let itemHtml = `<div style="margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #333; display: flex; gap: 16px; flex-wrap: wrap;">`;
+                // Details lines: garments have Color and Size; stickers only have a size
+                const details = [];
+                if (size) {
+                  if (color) details.push(`Color: ${color}`);
+                  details.push(`Size: ${size}`);
+                } else if (color) {
+                  details.push(itemIsSticker ? `Size: ${color}` : `Color: ${color}`);
+                }
+                details.push(`Qty: ${item.quantity || 1} × ${currencySymbol}${unitPrice.toFixed(2)}`);
 
-                // Add product image if available
+                let itemHtml = `<div style="margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #333; display: flex; gap: 16px; align-items: flex-start;">`;
+
                 if (imageUrl) {
-                  itemHtml += `<div style="flex-shrink: 0; width: 80px; height: 80px; overflow: hidden; border-radius: 4px;">
+                  itemHtml += `<div class="order-item-image" style="flex-shrink: 0; width: 110px; height: 110px; overflow: hidden; border-radius: 12px; background: #fff;">
                     <img src="${imageUrl}" alt="${product.display_name || productTitle}" style="width: 100%; height: 100%; object-fit: cover;${itemIsSticker ? " transform: scale(1.75);" : ""}">
                   </div>`;
                 }
 
-                // Add item details
-                itemHtml += `<div style="flex: 1;">
+                itemHtml += `<div style="flex: 1; min-width: 0;">
                   <div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px">
-                    <div>${item.name || "Item"}</div>
+                    <div style="color: #fff; font-weight: bold">${item.name || "Item"}</div>
                     <div style="color: var(--accent); font-weight: bold; white-space: nowrap">${currencySymbol}${lineTotal.toFixed(2)}</div>
                   </div>
-                  <div style="display: flex; justify-content: space-between; color: #999; font-size: 0.85rem">
-                    <div>Qty: ${item.quantity || 1} × ${currencySymbol}${unitPrice.toFixed(2)} each</div>
-                  </div>
+                  ${details.map(line => `<div style="color: #999; font-size: 0.85rem; line-height: 1.6">${line}</div>`).join("")}
                 </div>
               </div>`;
 
