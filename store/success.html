@@ -447,7 +447,7 @@
 
           const data = await response.json();
 
-          // the order number (if the API returns one) is shown in displayOrderDetails
+          // the numeric printfulOrderId (if the API returns one) is shown in displayOrderDetails
 
           // Validate response contains expected data
           // Display if we have any order data (items, summary, shipping, etc)
@@ -534,8 +534,9 @@
           amount: item.amount !== undefined ? item.amount : item.amount_total,
         }));
 
-        const orderNumber = data.orderId || data.orderNumber || data.printfulOrderId || data.printful_order_id;
-        if (orderNumber) {
+        // Only the numeric Printful order number is shown, never the Stripe session id (cs_...)
+        const orderNumber = String(data.printfulOrderId || "");
+        if (/^\d+$/.test(orderNumber)) {
           document.getElementById("order-number").textContent = orderNumber;
           document.getElementById("order-number-block").style.display = "block";
         }
@@ -633,7 +634,7 @@
 
                 itemHtml += `<div style="flex: 1; min-width: 0;">
                   <div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px">
-                    <div style="color: #fff; font-weight: bold">${item.name || "Item"}</div>
+                    <div style="color: #fff; font-weight: bold">${productTitle || item.name || "Item"}</div>
                     <div style="color: var(--accent); font-weight: bold; white-space: nowrap">${currencySymbol}${lineTotal.toFixed(2)}</div>
                   </div>
                   ${details.map(line => `<div style="color: #999; font-size: 0.85rem; line-height: 1.6">${line}</div>`).join("")}

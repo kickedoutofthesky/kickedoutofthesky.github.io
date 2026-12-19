@@ -6,7 +6,8 @@ const SESSION_ID = "cs_test_success_123";
 const CART = [{ productKey: "product_421296994", color: "Black", size: "S", quantity: 1 }];
 
 const ORDER_DETAILS = {
-  orderId: "123456789",
+  orderId: "cs_test_success_123",
+  printfulOrderId: "123456789",
   customer: { name: "John Doe", email: "john@example.com", phone: "+1234567890" },
   shippingAddress: {
     name: "John Doe",
@@ -75,11 +76,31 @@ describe("Success page", () => {
   });
 
   it("leaves out the order number block when the API returns none", () => {
-    const { orderId, ...withoutId } = ORDER_DETAILS;
+    const { printfulOrderId, ...withoutId } = ORDER_DETAILS;
     cy.intercept("GET", "**/api/order-details?session_id=*", { statusCode: 200, body: withoutId }).as("orderDetails");
     visitSuccess();
     cy.wait("@orderDetails");
     cy.get("#order-section").should("be.visible");
+    cy.get("#order-number-block").should("not.be.visible");
+  });
+
+  it("never shows the Stripe session id as the order number", () => {
+    const { printfulOrderId, ...stripeOnly } = ORDER_DETAILS;
+    cy.intercept("GET", "**/api/order-details?session_id=*", { statusCode: 200, body: stripeOnly }).as("orderDetails");
+    visitSuccess();
+    cy.wait("@orderDetails");
+    cy.get("#order-section").should("be.visible");
+    cy.get("#order-number-block").should("not.be.visible");
+    cy.contains("cs_test_success_123").should("not.exist");
+  });
+
+  it("hides the order number when printfulOrderId is not numeric", () => {
+    cy.intercept("GET", "**/api/order-details?session_id=*", {
+      statusCode: 200,
+      body: { ...ORDER_DETAILS, printfulOrderId: "ord_123456" },
+    }).as("orderDetails");
+    visitSuccess();
+    cy.wait("@orderDetails");
     cy.get("#order-number-block").should("not.be.visible");
   });
 
@@ -117,7 +138,8 @@ describe("Success page", () => {
       cy.get("#order-items > div").should("have.length", 2);
       cy.get("#order-items > div")
         .eq(0)
-        .should("contain", "Unisex Tee w/ Text - Black / S")
+        .should("contain", "Unisex Tee w/ Text")
+        .and("not.contain", "Black / S")
         .and("contain", "Qty: 2 × $25.00")
         .and("contain", "$50.00")
         .find("img")
@@ -246,7 +268,7 @@ describe("Success page", () => {
     visitSuccess();
     cy.wait("@orderDetails");
 
-    cy.get("#order-items").should("contain", "Die-cut Sticker w/ Text - Satin / 3x3").and("contain", "$16.50");
+    cy.get("#order-items").should("contain", "Die-cut Sticker w/ Text").and("contain", "$16.50");
     cy.get("#customer-name").should("have.text", "Ana Fan");
     cy.get("#shipping-address").should("contain", "10 Queen St").and("contain", "Canada");
     cy.get("#summary-total").should("have.text", "$31.50");

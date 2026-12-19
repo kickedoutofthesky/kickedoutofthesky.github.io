@@ -328,7 +328,7 @@ describe("Integration Tests - Live staging API (no mocks)", () => {
       cy.contains("h1", "Order Successful");
       cy.get("#order-items > div").should("have.length", LINES.length);
       LINES.forEach(({ name, quantity, image }, i) => {
-        cy.get("#order-items > div").eq(i).should("contain", name).and("contain", `Qty: ${quantity}`);
+        cy.get("#order-items > div").eq(i).should("contain", name.split(" - ")[0]).and("contain", `Qty: ${quantity}`);
         cy.get("#order-items > div").eq(i).find("img").shouldShowImage(image);
       });
       cy.get("#summary-subtotal").should("have.text", SUBTOTAL);

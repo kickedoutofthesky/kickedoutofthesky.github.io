@@ -203,7 +203,7 @@ describe("Checkout", () => {
     cy.get("#order-items > div").should("have.length", 3);
     [TEE_IMAGE, TEE_IMAGE, STICKER_IMAGE].forEach((image, i) => {
       const { name, quantity } = MULTI_ORDER_DETAILS.lineItems[i];
-      cy.get("#order-items > div").eq(i).should("contain", name).and("contain", `Qty: ${quantity}`);
+      cy.get("#order-items > div").eq(i).should("contain", name.split(" - ")[0]).and("contain", `Qty: ${quantity}`);
       cy.get("#order-items > div").eq(i).find("img").shouldShowImage(image);
     });
     cy.get("#summary-subtotal").should("have.text", "$116.50");
