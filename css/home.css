@@ -1391,3 +1391,19 @@ body.home {
 .about-actions {
   margin-top: 28px;
 }
+
+/* Sections below the hero alternate between the base and soft backgrounds */
+.home .music,
+.home .about,
+.home .signup {
+  background-color: var(--bg);
+}
+.home .videos,
+.home .merch,
+.home .contact {
+  background-color: var(--bg-soft);
+}
+.contact .field input,
+.contact .field textarea {
+  background: var(--bg);
+}

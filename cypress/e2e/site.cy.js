@@ -124,7 +124,7 @@ describe("Main site", () => {
 
       it("sits between Videos and Merch with the bio, photo and caption", () => {
         cy.visitWith("/");
-        cy.get("#videos + #about + #merch").should("exist");
+        cy.get("#music + #videos + #about + #merch + #signup + #contact").should("exist");
         cy.get("#about h2.section-title").should("have.text", "About");
         cy.get("#about .about-body > p").should("have.length.at.least", 3);
         cy.get("#about-release-line").should("contain.text", "Happy Ever After out January 15");
