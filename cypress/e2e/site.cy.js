@@ -153,7 +153,7 @@ describe("Main site", () => {
         );
       });
 
-      it("links the five press features and the two buttons", () => {
+      it("links the five press features and the EPK button", () => {
         cy.visitWith("/");
         PRESS.forEach(href =>
           cy
@@ -161,11 +161,14 @@ describe("Main site", () => {
             .should("have.attr", "target", "_blank")
             .and("have.attr", "rel", "noopener noreferrer")
         );
-        cy.get("#about .btn-outline")
-          .should("contain.text", "Press kit")
-          .and("have.attr", "href", "https://drive.google.com/drive/folders/1C8A_wV6N0bkMGu8PyKBRZKOWm0b--EZ2")
-          .and("have.attr", "target", "_blank");
-        cy.get("#about .btn-main").should("contain.text", "Press & booking").and("have.attr", "href", "#contact");
+        cy.get("#about .about-actions a")
+          .should("have.length", 1)
+          .and("have.class", "btn-main")
+          .and("contain.text", "Download EPK")
+          .and("have.attr", "href", "https://drive.google.com/file/d/1INWfa_4ks2JwLZ37ZgM65aEQi8zSE9FF/view")
+          .and("have.attr", "target", "_blank")
+          .and("have.attr", "rel", "noopener noreferrer")
+          .and("have.attr", "aria-label", "Download the Kicked Out Of The Sky electronic press kit (PDF)");
       });
 
       it("has an About link in the menu on the homepage and on the store", () => {
