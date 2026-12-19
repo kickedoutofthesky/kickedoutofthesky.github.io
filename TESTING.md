@@ -71,9 +71,12 @@ shapes listed in [README.md](README.md#backend-api-separate-repo).
 ## Live staging tests
 
 [cypress/staging/staging-happy-path.cy.js](cypress/staging/staging-happy-path.cy.js) calls the real
-staging API and checks a multi-product, multi-quantity cart line by line (name, quantity, total and product image) on the Stripe page, and completes a test-mode payment with card `4242 4242 4242 4242`. See
+staging API and checks a multi-product, multi-quantity cart line by line (name, quantity, total and product image) on the Stripe page, and stops there. An optional test (`CYPRESS_STAGING_PAY=1`, with `CYPRESS_STAGING_TEST_EMAIL` for the
+email) also pays with card `4242 4242 4242 4242`. See
 [cypress/staging/README.md](cypress/staging/README.md). These tests are kept out of `npm run e2e`
 and CI.
+
+Stripe's hosted payment form can't be automated reliably; to test a real payment, run `npm run dev:staging`, open localhost:3002, check out and pay with card 4242 4242 4242 4242 using your own email.
 
 ## CI (GitHub Actions)
 
