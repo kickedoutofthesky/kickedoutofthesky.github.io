@@ -4,7 +4,7 @@
  * No build step needed - this runs directly in the browser
  *
  * Environment detection:
- * - Port 3000 (localhost) → http://localhost:3001
+ * - localhost → https://api-staging.kickedoutofthesky.com (use ?api=local for http://localhost:3001)
  * - Port 3002 (staging) → https://api-staging.kickedoutofthesky.com
  * - kickedoutofthesky.com (production) → https://api.kickedoutofthesky.com
  * - *.vercel.app (preview) → https://api-staging.kickedoutofthesky.com
@@ -56,11 +56,8 @@
     if (hostname === "localhost" || hostname === "127.0.0.1") {
       // Local development: detect backend by frontend port
       // :3000 = local API, :3002 = staging API (Vercel), :empty = local API
-      if (port === "3002") {
-        backendUrl = STAGING_API;
-      } else {
-        backendUrl = "http://localhost:3001";
-      }
+      // Staging by default; use ?api=local for a backend on :3001
+      backendUrl = STAGING_API;
     } else if (hostname === "kickedoutofthesky.com" || hostname === "www.kickedoutofthesky.com") {
       backendUrl = PROD_API;
     } else if (hostname.endsWith(".vercel.app")) {

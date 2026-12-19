@@ -510,7 +510,7 @@ function generateGarmentSection(product) {
 
   return `
     <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #333;">
-      <h4 style="color: var(--accent); margin-bottom: 15px;">Garment Details</h4>
+      <h4 style="color: #fff; margin-bottom: 15px;">Garment Details</h4>
       <div style="color: #ccc; font-size: 0.95rem; line-height: 1.6;">
         ${garment.name ? `<p style="margin-bottom: 10px;"><strong>${garment.name}</strong></p>` : ""}
         ${garment.material ? `<p style="margin-bottom: 8px;"><strong>Material:</strong> ${garment.material}</p>` : ""}
@@ -764,7 +764,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     sizeGuideModal.innerHTML = `
       <div style="background: #1a1a1a; color: #fff; border-radius: 8px; padding: 32px; max-width: 600px; max-height: 80vh; overflow-y: auto; position: relative;">
         <button data-action="close-size-guide" style="position: absolute; top: 16px; right: 16px; background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; padding: 0; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">×</button>
-        <h2 style="margin-bottom: 24px; color: var(--accent);" id="size-guide-title">Size Guide</h2>
+        <h2 style="margin-bottom: 24px; color: #fff;" id="size-guide-title">Size Guide</h2>
         <div id="size-guide-content"></div>
       </div>
     `;

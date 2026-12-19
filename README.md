@@ -73,12 +73,12 @@ Errors are JSON `{ "error": "message" }` (`calculate-shipping` returns 502 when 
 
 ### Which API each environment uses
 
-| Frontend                                 | API base URL                                |
-| ---------------------------------------- | ------------------------------------------- |
-| `localhost:3000` (`npm run dev`)         | `http://localhost:3001` (local backend)     |
-| `localhost:3002` (`npm run dev:staging`) | `https://api-staging.kickedoutofthesky.com` |
-| `*.vercel.app` previews                  | `https://api-staging.kickedoutofthesky.com` |
-| `kickedoutofthesky.com` / `www`          | `https://api.kickedoutofthesky.com`         |
+| Frontend                                 | API base URL                                                                         |
+| ---------------------------------------- | ------------------------------------------------------------------------------------ |
+| `localhost:3000` (`npm run dev`)         | `https://api-staging.kickedoutofthesky.com` (`?api=local` → `http://localhost:3001`) |
+| `localhost:3002` (`npm run dev:staging`) | `https://api-staging.kickedoutofthesky.com`                                          |
+| `*.vercel.app` previews                  | `https://api-staging.kickedoutofthesky.com`                                          |
+| `kickedoutofthesky.com` / `www`          | `https://api.kickedoutofthesky.com`                                                  |
 
 Override for the current tab with `?api=local`, `?api=staging` or `?api=prod` (kept in
 `sessionStorage`).

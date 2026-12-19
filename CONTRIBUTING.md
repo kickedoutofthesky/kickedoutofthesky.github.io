@@ -9,7 +9,7 @@ Requires **Node.js 20.19+** (ESLint 10) and npm.
 
 ```bash
 npm install
-npm run dev            # http://localhost:3000, API → http://localhost:3001 (backend repo running locally)
+npm run dev            # http://localhost:3000, API → staging (add ?api=local for a backend on http://localhost:3001)
 npm run dev:staging    # http://localhost:3002, API → https://api-staging.kickedoutofthesky.com
 ```
 

@@ -519,9 +519,8 @@ describe("Cart page", () => {
       cy.window().then(win => win.sessionStorage.removeItem("apiTarget"));
     });
 
-    it("picks the API from the frontend port (3002 → staging, otherwise local)", () => {
-      const port = new URL(Cypress.config("baseUrl")).port;
-      const expectedApi = port === "3002" ? "https://api-staging.kickedoutofthesky.com" : "http://localhost:3001";
+    it("defaults to the staging API on localhost", () => {
+      const expectedApi = "https://api-staging.kickedoutofthesky.com";
 
       cy.visitWith("/store/cart.html", {
         cart: [{ ...TEE, quantity: 1 }],

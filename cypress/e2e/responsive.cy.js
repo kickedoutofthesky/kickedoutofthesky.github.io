@@ -245,9 +245,7 @@ describe("Layout at every width", () => {
       cy.get(".release .btn-row").should("have.length.at.least", 1);
       cy.get(".release .btn-row").each($row => {
         const btns = [...$row[0].children];
-        expect(btns, "four release buttons").to.have.length(4);
-        expect(new Set(btns.map(b => Math.round(b.getBoundingClientRect().top))).size, "2x2 grid").to.eq(2);
-        expect(new Set(btns.map(b => Math.round(b.getBoundingClientRect().width))).size, "equal widths").to.eq(1);
+        expect(btns, "one Listen button").to.have.length(1);
         expectOneLine(btns, "release button");
       });
     });

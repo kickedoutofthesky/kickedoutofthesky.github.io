@@ -63,6 +63,13 @@
       cta.textContent = released ? RELEASE.ctaAfter : RELEASE.ctaBefore;
       cta.setAttribute("href", RELEASE.ctaUrl);
     }
+    var featuredCta = $("featuredCta");
+    if (featuredCta) {
+      featuredCta.textContent = released ? RELEASE.ctaAfter : RELEASE.ctaBefore;
+      featuredCta.setAttribute("aria-label", (released ? "Listen to " : "Pre-save ") + RELEASE.name);
+    }
+    var sticker = $("featuredSticker");
+    if (sticker) sticker.hidden = released;
     var track = $("tickerTrack");
     if (track) {
       var text = released ? RELEASE.tickerAfter : RELEASE.tickerBefore;
@@ -99,15 +106,29 @@
     return RELEASE.name + " is out in " + when;
   }
 
+  // Sets a countdown digit and, when it changes, flips the old value away (CSS reads data-prev)
+  function setDigit(id, text) {
+    var el = $(id);
+    if (!el || el.textContent === text) return;
+    var animate = el.dataset.ready === "1";
+    el.dataset.prev = el.textContent;
+    el.textContent = text;
+    el.dataset.ready = "1";
+    if (!animate) return;
+    el.classList.remove("flip");
+    void el.offsetWidth;
+    el.classList.add("flip");
+  }
+
   // Counts whole seconds up (ceil) so the last value shown before release is 00:00:00:01, never 00.
   function tick() {
     if (applyReleaseState()) return;
     var remainingMs = releaseTime - Date.now();
     var secs = Math.ceil(remainingMs / 1000);
-    setText("cdDays", pad(Math.floor(secs / 86400)));
-    setText("cdHours", pad(Math.floor((secs % 86400) / 3600)));
-    setText("cdMins", pad(Math.floor((secs % 3600) / 60)));
-    setText("cdSecs", pad(secs % 60));
+    setDigit("cdDays", pad(Math.floor(secs / 86400)));
+    setDigit("cdHours", pad(Math.floor((secs % 86400) / 3600)));
+    setDigit("cdMins", pad(Math.floor((secs % 3600) / 60)));
+    setDigit("cdSecs", pad(secs % 60));
     var sr = $("countdownText");
     var sentence = countdownSentence(Math.floor(secs / 60));
     if (sr && sr.textContent !== sentence) sr.textContent = sentence;

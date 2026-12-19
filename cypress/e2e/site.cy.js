@@ -32,13 +32,16 @@ describe("Main site", () => {
       cy.intercept("GET", "https://i.ytimg.com/vi/*/hqdefault.jpg", req => req.redirect("/img/og-image.jpg"));
       cy.visitWith("/");
 
-      cy.get(".video-feature .yt-facade[data-id='q2F5YubcJwg'] picture source[type='image/webp']")
+      cy.get(".video-feature .yt-facade[data-id='39Mb_DiXffA'] picture source[type='image/webp']")
         .should("have.attr", "srcset")
-        .and("include", "better-part-of-me-video-1920.webp 1920w");
+        .and("include", "not-alone-video-1920.webp 1920w");
       cy.get(".video-feature .yt-facade img")
-        .should("have.attr", "alt", "Better Part Of Me (Official Lyric Video) thumbnail")
-        .and("have.attr", "src", "img/better-part-of-me-video-960.jpg")
+        .should("have.attr", "alt", "Not Alone (Official Lyric Video) thumbnail")
+        .and("have.attr", "src", "img/not-alone-video-960.jpg")
         .and($img => expect($img[0].currentSrc).to.not.include("ytimg.com"));
+      cy.get(".yt-facade[data-id='q2F5YubcJwg'] img")
+        .should("have.attr", "src", "img/better-part-of-me-video-960.jpg")
+        .and("have.attr", "alt", "Better Part Of Me (Official Lyric Video) thumbnail");
 
       cy.get(".yt-facade[data-id='LFMK7ynZ4wE'] img")
         .should("have.attr", "src", "https://i.ytimg.com/vi/LFMK7ynZ4wE/maxresdefault.jpg")
@@ -151,22 +154,40 @@ describe("Main site", () => {
       cy.get(".merch-tile").should("have.length", 3);
     });
 
-    it("adds a More link to each Out now release card", () => {
+    it("gives each Out now card one Listen button, matching its cover link", () => {
       cy.visitWith("/");
       [
+        ["Not Alone", "notalone"],
+        ["Better Part Of Me", "betterpartofme"],
         ["Wasting My Life Away", "wastingmylifeaway"],
         ["Levity Of Lies", "levityoflies"],
         ["Kicked Out Of The Sky", "kickedoutofthesky"],
       ].forEach(([title, slug]) => {
-        cy.contains(".release", title)
-          .find("a.btn-small")
-          .last()
-          .should($a => expect($a.text().trim()).to.eq("More"))
-          .and("have.attr", "href", `https://listen.kickedoutofthesky.com/${slug}`)
-          .and("have.attr", "aria-label", `More platforms for ${title}`)
-          .and("have.attr", "target", "_blank")
-          .and("have.attr", "rel", "noopener");
+        const url = `https://listen.kickedoutofthesky.com/${slug}`;
+        cy.contains(".release", title).within(() => {
+          cy.get("a.btn-small")
+            .should("have.length", 1)
+            .and("have.attr", "href", url)
+            .and("have.attr", "target", "_blank")
+            .and("have.attr", "rel", "noopener");
+          cy.get("a").first().should("have.attr", "href", url);
+          cy.get(".also-on").should("not.exist");
+        });
       });
+    });
+
+    it("validates the contact form natively and reports send errors next to the button", () => {
+      cy.intercept("POST", "https://formspree.io/f/xqknernz", { statusCode: 500, body: {} }).as("send");
+      cy.visitWith("/");
+      cy.get("#submit").scrollIntoView().click();
+      cy.get("@send.all").should("have.length", 0);
+      cy.get("#name").type("Fan");
+      cy.get("#email").type("fan@example.com");
+      cy.get("#message").type("Hello");
+      cy.get("#submit").click();
+      cy.wait("@send");
+      cy.get("#contactMessage").should("be.visible").and("have.class", "error").and("contain", "Instagram");
+      cy.get("#submit").should("not.be.disabled");
     });
 
     describe("Happy Ever After hero", () => {
@@ -304,7 +325,9 @@ describe("Main site", () => {
       it("uses tablet sizes at 768x1024", () => {
         cy.viewport(768, 1024);
         visitAt("2027-01-05T12:00:00Z");
-        cy.get("#heroTitle").should($t => expect(parseFloat(getComputedStyle($t[0]).fontSize)).to.be.at.most(45));
+        cy.get("#heroTitle").should($t =>
+          expect($t[0].scrollWidth, "title on one line").to.be.at.most($t[0].clientWidth)
+        );
         rectOf("#heroCover").then(cover => {
           rectOf("#heroTitle").then(title => {
             expect(cover.width, "cover size").to.be.within(180, 220);
@@ -362,7 +385,7 @@ describe("Main site", () => {
       it("scales the hero up on big screens", () => {
         cy.viewport(1920, 1080);
         visitAt("2027-01-05T12:00:00Z");
-        cy.get("#heroTitle").should($t => expect(parseFloat(getComputedStyle($t[0]).fontSize)).to.be.at.least(64));
+        cy.get("#heroTitle").should($t => expect(parseFloat(getComputedStyle($t[0]).fontSize)).to.be.at.least(56));
         cy.get("#heroCover").should($c => expect($c[0].getBoundingClientRect().width).to.be.at.least(320));
       });
 
@@ -390,14 +413,19 @@ describe("Main site", () => {
         });
       });
 
-      it("lists every single in one Out now grid with four store buttons each", () => {
+      it("leads the Music grid with Happy Ever After and flips it after release", () => {
         visitAt("2027-01-14T12:00:00Z");
         cy.get("#music .feature").should("not.exist");
-        cy.get("#music .releases .release").should("have.length", 5);
-        cy.get("#music .releases .release h4").first().should("have.text", "Not Alone");
-        cy.get("#music .releases .release").each($card => {
-          cy.wrap($card).find(".btn-small").should("have.length", 4);
-        });
+        cy.get("#music .releases .release").should("have.length", 6);
+        cy.get("#music .releases .release h4").first().should("have.text", "Happy Ever After");
+        cy.get("#featuredCta").should("have.text", "Pre-save").and("have.attr", "href", HAPPY_EVER_AFTER_URL);
+        cy.get("#featuredSticker").should("be.visible");
+      });
+
+      it("flips the featured Music card to Listen after release", () => {
+        visitAt("2027-01-16T12:00:00Z");
+        cy.get("#featuredCta").should("have.text", "Listen");
+        cy.get("#featuredSticker").should("not.be.visible");
       });
     });
 
@@ -433,7 +461,7 @@ describe("Main site", () => {
       cy.visitWith("/");
       cy.get("iframe").should("not.exist");
       cy.get(".yt-facade").first().click();
-      cy.get("iframe.yt-frame").should("have.attr", "src").and("include", "youtube.com/embed/q2F5YubcJwg");
+      cy.get("iframe.yt-frame").should("have.attr", "src").and("include", "youtube.com/embed/39Mb_DiXffA");
     });
 
     it("lists social and streaming links in the footer, opening in a new tab safely", () => {

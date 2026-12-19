@@ -4,7 +4,7 @@
  */
 
 // Start the request straight away so the header is ready as soon as the DOM is
-const navbarRequest = fetch("/navbar.html?v=f35e071248").then(response => {
+const navbarRequest = fetch("/navbar.html?v=9bb92adbeb").then(response => {
   if (!response.ok) throw new Error("Failed to load navbar");
   return response.text();
 });
@@ -33,6 +33,7 @@ async function loadNavbar() {
 
     // Hamburger menu for phones
     initMenu();
+    markCurrentPage();
 
     // Transparent over the hero, solid after scrolling (homepage only)
     if (isHome()) initHomeScroll();
@@ -45,6 +46,17 @@ async function loadNavbar() {
   } catch (error) {
     console.error("Error loading navbar:", error);
   }
+}
+
+// Highlights the menu link for the page being viewed (store pages count as Merch)
+function markCurrentPage() {
+  const path = window.location.pathname;
+  let target = null;
+  if (path.endsWith("/order-status.html")) target = "/store/order-status.html";
+  else if (path.startsWith("/store/") && !path.endsWith("/cart.html")) target = "/store/index.html";
+  if (!target) return;
+  const link = document.querySelector(`#navbarMain #siteNav a[href="${target}"]`);
+  if (link) link.setAttribute("aria-current", "page");
 }
 
 function isHome() {
@@ -65,7 +77,24 @@ function useInPageLinks() {
 function initHomeScroll() {
   const header = document.getElementById("navbarMain");
   if (!header) return;
-  const onScroll = () => header.classList.toggle("is-solid", window.scrollY > 40);
+  // Menu link for each homepage section (Merch leads to the store page)
+  const sectionLinks = { music: "#music", videos: "#videos", merch: "/store/index.html", contact: "#contact" };
+  const sections = Object.keys(sectionLinks)
+    .map(id => ({ el: document.getElementById(id), href: sectionLinks[id] }))
+    .filter(s => s.el);
+  const onScroll = () => {
+    header.classList.toggle("is-solid", window.scrollY > 40);
+    // The section being read is the last one whose top has passed a line a third of the way down
+    const line = window.innerHeight / 3;
+    let active = null;
+    sections.forEach(s => {
+      if (s.el.getBoundingClientRect().top <= line) active = s;
+    });
+    header.querySelectorAll("#siteNav a").forEach(a => {
+      if (active && a.getAttribute("href") === active.href) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 }

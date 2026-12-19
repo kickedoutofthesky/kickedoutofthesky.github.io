@@ -325,7 +325,7 @@ function displayProcessingOrder(orderData) {
       shippingTrackingHTML = `
     <div class="shipping-tracking-grid">
       <div style="background: #1a1a1a; padding: 20px; border-radius: 8px; border: 1px solid #262626;">
-        <h3 style="color: var(--accent); margin-bottom: 15px; font-size: 1.1rem;">Shipping Address</h3>
+        <h3 style="color: #fff; margin-bottom: 15px; font-size: 1.1rem;">Shipping Address</h3>
         <div style="color: #ccc; line-height: 1.6;">
           <div style="color: #fff; font-weight: bold; margin-bottom: 8px;">${recipient.name || "—"}</div>
           <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #262626;">${recipient.email || "—"}</div>
@@ -335,7 +335,7 @@ function displayProcessingOrder(orderData) {
         </div>
       </div>
       <div style="background: #1a1a1a; padding: 20px; border-radius: 8px; border: 1px solid #262626;">
-        <h3 style="color: var(--accent); margin-bottom: 15px; font-size: 1.1rem;">Tracking Information</h3>
+        <h3 style="color: #fff; margin-bottom: 15px; font-size: 1.1rem;">Tracking Information</h3>
         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #262626; color: #ccc;">
           <span>Shipment ID:</span>
           <span style="color: #fff; font-weight: bold;">

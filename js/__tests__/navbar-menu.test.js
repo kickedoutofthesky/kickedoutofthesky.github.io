@@ -128,3 +128,20 @@ describe("Shared navbar on the homepage and cart count", () => {
     expect(document.querySelector(".header-cart").getAttribute("aria-label")).toBe("Cart");
   });
 });
+
+describe("Current page highlight", () => {
+  const current = () =>
+    [...document.querySelectorAll('#siteNav a[aria-current="page"]')].map(a => a.textContent.trim());
+
+  test.each([
+    ["/store/index.html", ["Merch"]],
+    ["/store/product.html", ["Merch"]],
+    ["/store/order-status.html", ["Orders"]],
+    ["/store/cart.html", []],
+    ["/", []],
+  ])("marks the right link at %s", async (url, expected) => {
+    window.history.pushState({}, "", url);
+    await loadNavbarPage();
+    expect(current()).toEqual(expected);
+  });
+});

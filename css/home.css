@@ -1072,3 +1072,230 @@ body.home {
     transition: none;
   }
 }
+
+/* Zine look: typewriter headings, taped section titles, tilted cover prints, photocopy grain */
+@font-face {
+  font-family: "Special Elite";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/special-elite-400-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "Special Elite";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/special-elite-400-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root {
+  --font-zine: "Special Elite", "Courier New", Courier, monospace;
+}
+.home .section:not(.signup) {
+  background-image: radial-gradient(rgba(244, 241, 234, 0.06) 1px, transparent 1.2px);
+  background-size: 7px 7px;
+}
+.home .section-title {
+  font-family: var(--font-zine);
+  font-weight: 400;
+  font-size: clamp(2rem, 7vw, 3.6rem);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
+  margin: 0 auto 40px;
+}
+@media (min-width: 768px) {
+  .music.section {
+    padding-top: 72px;
+  }
+}
+.release h4 {
+  font-family: var(--font-zine);
+  font-weight: 400;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+  margin: 16px 0 12px;
+}
+.releases {
+  gap: 36px 24px;
+}
+.release > a {
+  display: block;
+  position: relative;
+  border: 3px solid var(--text);
+  transform: rotate(-1deg);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.release:nth-child(even) > a {
+  transform: rotate(1.2deg);
+}
+.release > a:hover,
+.release > a:focus-visible {
+  transform: rotate(0) scale(1.02);
+}
+.release > a img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.release .btn-row {
+  display: block;
+}
+.release .btn-small.btn-listen {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  line-height: 32px;
+  font-size: 1rem;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.release .btn-small.btn-listen:hover,
+.release .btn-small.btn-listen:focus-visible {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+.release-featured > a {
+  border-color: var(--accent);
+}
+.release-featured .sticker {
+  position: absolute;
+  top: -12px;
+  right: -6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  color: #000;
+  font-family: var(--font-zine);
+  font-size: 0.8rem;
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+  transform: rotate(12deg);
+}
+.release-featured .sticker[hidden] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .release > a {
+    transition: none;
+  }
+}
+
+/* Contact form feedback and focus */
+.contact-message {
+  display: block;
+}
+.contact-message[hidden] {
+  display: none;
+}
+.contact .field input:user-invalid,
+.contact .field textarea:user-invalid {
+  border-color: #ff6b6b;
+}
+.contact #submit[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.hero-title {
+  font-family: var(--font-zine);
+  font-weight: 400;
+  font-size: min(3.5rem, 6.6vw);
+  white-space: nowrap;
+}
+@media (min-width: 821px), (orientation: landscape) {
+  .hero-title {
+    font-size: min(3.5rem, 3.4vw);
+  }
+}
+@media (max-width: 720px) and (orientation: landscape) {
+  .hero-title {
+    font-size: 2.6vw;
+  }
+}
+
+/* Flip-clock countdown: each unit is a split card; the old top half folds away when the value changes */
+.countdown-digits span {
+  position: relative;
+  padding: 3px 0;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background:
+    linear-gradient(
+      transparent calc(50% - 1px),
+      #000 calc(50% - 1px),
+      #000 calc(50% + 1px),
+      transparent calc(50% + 1px)
+    ),
+    linear-gradient(#262626 50%, #1a1a1a 50%);
+}
+.countdown-digits span {
+  color: var(--accent-2);
+}
+.countdown-digits span::before,
+.countdown-digits span::after {
+  content: attr(data-prev);
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  border-radius: inherit;
+  line-height: inherit;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+}
+.countdown-digits span::before {
+  background: linear-gradient(transparent calc(100% - 1px), #000 calc(100% - 1px)), #262626;
+  clip-path: inset(0 0 50% 0);
+  transform-origin: 50% 100%;
+}
+.countdown-digits span::after {
+  background: #1a1a1a;
+  clip-path: inset(50% 0 0 0);
+}
+.countdown-digits span.flip::before {
+  animation: flip-top 0.45s cubic-bezier(0.55, 0, 1, 0.45) both;
+}
+.countdown-digits span.flip::after {
+  animation: flip-bottom 0.45s steps(1, end) both;
+}
+@keyframes flip-top {
+  from {
+    opacity: 1;
+    transform: perspective(200px) rotateX(0);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(200px) rotateX(-90deg);
+  }
+}
+@keyframes flip-bottom {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .countdown-digits span.flip::before,
+  .countdown-digits span.flip::after {
+    animation: none;
+  }
+}

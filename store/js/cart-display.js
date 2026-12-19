@@ -649,6 +649,20 @@ function setupCheckout() {
   }
 }
 
+// Coming back from Stripe can restore this page from the back/forward cache with the "Processing..." state frozen in
+window.addEventListener("pageshow", event => {
+  if (!event.persisted || !isCheckingOut) return;
+  isCheckingOut = false;
+  const countrySelect = document.getElementById("shipping-country");
+  if (countrySelect) countrySelect.disabled = false;
+  const checkoutBtn = document.getElementById("checkout-btn");
+  if (checkoutBtn) {
+    checkoutBtn.disabled = false;
+    checkoutBtn.textContent = "Proceed to Checkout";
+  }
+  updateCheckoutButtonState();
+});
+
 function showCheckoutError(errorMessage) {
   const errorEl = document.getElementById("checkout-error");
   const errorTextEl = document.getElementById("checkout-error-text");
