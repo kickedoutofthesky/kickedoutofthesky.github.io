@@ -1112,7 +1112,7 @@ body.home {
 :root {
   --font-zine: "Special Elite", "Courier New", Courier, monospace;
 }
-.home .section:not(.signup) {
+.home .section {
   background-image: radial-gradient(rgba(244, 241, 234, 0.06) 1px, transparent 1.2px);
   background-size: 7px 7px;
 }
@@ -1311,5 +1311,22 @@ body.home {
   .countdown-digits span.flip::before,
   .countdown-digits span.flip::after {
     animation: none;
+  }
+}
+
+/* Full-bleed dotted background; content stays in the 1120px column */
+.home .music,
+.home .videos,
+.home .contact {
+  max-width: none;
+  padding-left: max(20px, calc((100% - 1120px) / 2));
+  padding-right: max(20px, calc((100% - 1120px) / 2));
+}
+@media (min-width: 768px) {
+  .home .music,
+  .home .videos,
+  .home .contact {
+    padding-left: max(40px, calc((100% - 1120px) / 2));
+    padding-right: max(40px, calc((100% - 1120px) / 2));
   }
 }
